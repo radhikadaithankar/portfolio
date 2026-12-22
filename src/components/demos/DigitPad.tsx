@@ -21,9 +21,10 @@ const sample: Point[] = Array.from({ length: 61 }, (_, i): Point => {
   const a = lower
     ? -Math.PI * 0.42 + k * Math.PI * 1.25
     : -Math.PI * 0.86 + k * Math.PI * 1.28;
+  // Sized to stay clear of the Clear button and the hint.
   return lower
-    ? [0.46 + Math.cos(a) * 0.19, 0.64 + Math.sin(a) * 0.185]
-    : [0.47 + Math.cos(a) * 0.155, 0.31 + Math.sin(a) * 0.15];
+    ? [0.47 + Math.cos(a) * 0.16, 0.56 + Math.sin(a) * 0.155]
+    : [0.48 + Math.cos(a) * 0.13, 0.285 + Math.sin(a) * 0.125];
 });
 const titles = {
   residual: "With skip connections, like ResNet",

@@ -162,7 +162,7 @@ export const roles: Role[] = [
     contribution:
       "Built interfaces for the web and contributed to mobile application development.",
     highlights: [
-      "Developed responsive websites using Bootstrap and modern frontend technologies, adapting layouts for different screen sizes.",
+      "Developed responsive websites using Bootstrap and modern front-end technologies, adapting layouts for different screen sizes.",
       "Worked on cross-platform mobile applications using Flutter.",
     ],
     tags: ["Flutter", "Bootstrap"],

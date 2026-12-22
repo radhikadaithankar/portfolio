@@ -120,7 +120,7 @@ The `www` hostname redirects to the root domain with status 301, preserving path
 
 `https://cv.radhikakd.com/` serves a responsive web CV through a separate static Pages project, `radhikakd-cv`. The portfolio's CV navigation link opens it in a new browser tab. Experience, education, projects and skills are semantic HTML in `cv-site/index.html`. Styles and print rules live in `cv-site/styles.css`; `site.js` adds section highlighting and the print button. It uses the portfolio's font, colours and two themes. `cv-site/styles.css` repeats the colour tokens from `src/app/globals.css`, so change both together. `theme.js` reads the shared `theme` cookie before first paint, and `site.js` holds the switch. Print is always black on white. The original PDF remains available as a download.
 
-To update the web CV, edit its HTML content. Print CV prints this current web content; Original PDF downloads the supplied document, which is maintained separately. To update that document, replace `cv-site/Radhika-Daithankar-CV.pdf`, keeping its filename. Publish the CV separately:
+To update the web CV, edit its HTML content. Print CV prints this current web content. Download PDF serves `cv-site/Radhika-Daithankar-CV.pdf`, which is that same page printed to A4 with headless Chrome, so print it again after changing the CV and keep the filename. Publish the CV separately:
 
 ```bash
 npx wrangler@4.143.0 pages deploy cv-site --project-name radhikakd-cv --branch main --commit-dirty=true
@@ -132,7 +132,27 @@ The CV stylesheet and script use versioned URLs. Bump their `v` query value when
 
 ## Content still to supply
 
-These slots are comments and undefined values, never public placeholder text.
+Only Radhika can supply these. The slots are comments and undefined values, never public placeholder text.
 
-- [ ] Confirm the year of each project: `src/data/projects.ts`, `TODO(project-years)`.
-- [ ] Supply YORI hours saved or forecast accuracy with baseline, period and method: `src/data/site.ts`, `TODO(yori-impact)`.
+Project facts, in `src/data/projects.ts`:
+
+- [ ] The year of each project: `TODO(project-years)`.
+- [ ] ResNet18 and VGG13: the test accuracy of each network and what the comparison showed. The page asks the question and does not yet answer it.
+- [ ] Panda robot: whether it ran in simulation or on a real arm, and where the work was done.
+- [ ] Gesture-controlled wheelchair: which sensor and which classifier, and whether a wheelchair or a model was driven.
+- [ ] Code or photos for the three projects above. Only the GAN links to its code.
+- [ ] Eve Compass: why 7,162 attendance marks over 59 days is fewer than 290 students a day would give, for example a phased rollout.
+- [ ] Eve Compass: how a student reaches the AI assistant, since only teachers, parents and office staff sign in.
+- [ ] Whether Atlas and VisionTrack should become full projects, and in what words. They are listed under More on GitHub in the words of their own READMEs.
+
+Roles, in `src/data/site.ts`:
+
+- [ ] YORI hours saved or forecast accuracy, with baseline, period and method: `TODO(yori-impact)`.
+- [ ] Location, or remote and part-time, for the two data science internships. They overlap the London job.
+
+Media:
+
+- [ ] A portrait she is happy with. The site uses her GitHub profile photo.
+- [ ] Photos for My story, which uses drawings.
+- [ ] A sharper Eve Compass video, and a capture of the AI assistant after its greeting is fixed: see `docs/eve-app-screens.md`.
+- [ ] A testimonial from the school, if she wants one.

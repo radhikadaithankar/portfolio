@@ -66,8 +66,8 @@ export function HeroScreens() {
             <Image
               src={`/images/eve-${role}-home.webp`}
               alt=""
-              width={520}
-              height={1125}
+              width={600}
+              height={1352}
               priority
               sizes="(max-width: 700px) 46vw, 320px"
             />

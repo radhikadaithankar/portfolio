@@ -68,11 +68,18 @@ export function createStage(
     const dpr = canvas.width / width;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    if (
-      draw({ ctx, width, height, dt, palette, still: prefersReducedMotion() })
-    )
-      frame = requestAnimationFrame(tick);
-    else last = 0;
+    const more = draw({
+      ctx,
+      width,
+      height,
+      dt,
+      palette,
+      still: prefersReducedMotion(),
+    });
+    // `draw` may have called `wake`, which has then booked the next frame.
+    // Booking a second would run every frame twice from here on.
+    if (more && !frame) frame = requestAnimationFrame(tick);
+    if (!frame) last = 0;
   }
   function wake() {
     if (!frame && visible) frame = requestAnimationFrame(tick);

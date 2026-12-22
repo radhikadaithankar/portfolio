@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { journey } from "@/data/journey";
+import { tidy } from "@/lib/typography";
 import { StoryScene } from "../StoryScene";
 import styles from "./Story.module.css";
 
@@ -24,11 +25,11 @@ export function Story() {
               </p>
             </div>
             <div className={styles.text}>
-              <h3>{chapter.title}</h3>
+              <h3>{tidy(chapter.title)}</h3>
               {chapter.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-              <p className={styles.note}>{chapter.note}</p>
+              <p className={styles.note}>{tidy(chapter.note)}</p>
               <p>
                 {chapter.link.href.startsWith("http") ? (
                   <a

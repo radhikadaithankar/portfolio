@@ -454,7 +454,7 @@ function grow(
     ...grow(nx, ny, angle + spread, length * 0.8, depth - 1, seed * 2 + 2),
   ];
 }
-const tree = grow(400, 330, -Math.PI / 2, 66, 5, 1);
+const tree = grow(400, 250, -Math.PI / 2, 62, 5, 1);
 
 /** Evaradh: a tree growing out of the first product. */
 function Evaradh() {
@@ -466,7 +466,7 @@ function Evaradh() {
           key={r}
           className={styles.far}
           cx="400"
-          cy="210"
+          cy="150"
           r={r}
           fill={mint}
           opacity=".075"
@@ -491,25 +491,35 @@ function Evaradh() {
         )}
       </g>
       <g className={styles.near}>
-        <rect
-          x="318"
-          y="322"
-          width="164"
-          height="330"
-          rx="28"
-          fill="#0a1112"
-          stroke="#55706a"
-          strokeWidth="3"
-        />
-        <rect x="328" y="332" width="144" height="310" rx="20" fill="#f7f6f2" />
-        <rect x="342" y="352" width="26" height="26" rx="7" fill="#24473d" />
-        <path d="M355 357l3.5 8 3.5 0-7 8-7-8 3.5 0z" fill={amber} />
-        <rect x="376" y="361" width="62" height="8" rx="4" fill="#10202b" />
-        <rect x="342" y="394" width="88" height="9" rx="4.5" fill="#10202b" />
-        <rect x="342" y="416" width="116" height="26" rx="8" fill="#24473d" />
-        <rect x="342" y="452" width="116" height="34" rx="8" fill="#dfe9e2" />
-        <rect x="342" y="496" width="54" height="50" rx="8" fill="#e6ebe6" />
-        <rect x="404" y="496" width="54" height="50" rx="8" fill="#e6ebe6" />
+        {/* Lifted so the phone ends above the caption. */}
+        <g transform="translate(0 -80)">
+          <rect
+            x="318"
+            y="322"
+            width="164"
+            height="238"
+            rx="28"
+            fill="#0a1112"
+            stroke="#55706a"
+            strokeWidth="3"
+          />
+          <rect
+            x="328"
+            y="332"
+            width="144"
+            height="218"
+            rx="20"
+            fill="#f7f6f2"
+          />
+          <rect x="342" y="352" width="26" height="26" rx="7" fill="#24473d" />
+          <path d="M355 357l3.5 8 3.5 0-7 8-7-8 3.5 0z" fill={amber} />
+          <rect x="376" y="361" width="62" height="8" rx="4" fill="#10202b" />
+          <rect x="342" y="394" width="88" height="9" rx="4.5" fill="#10202b" />
+          <rect x="342" y="416" width="116" height="26" rx="8" fill="#24473d" />
+          <rect x="342" y="452" width="116" height="34" rx="8" fill="#dfe9e2" />
+          <rect x="342" y="496" width="54" height="50" rx="8" fill="#e6ebe6" />
+          <rect x="404" y="496" width="54" height="50" rx="8" fill="#e6ebe6" />
+        </g>
       </g>
     </>
   );

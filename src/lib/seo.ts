@@ -141,7 +141,7 @@ export function profileStructuredData() {
         itemListElement: projects.map((project, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          name: project.shortTitle,
+          name: project.title,
           url: absoluteUrl(`/work/${project.slug}`),
         })),
       },
@@ -158,7 +158,7 @@ export function projectStructuredData(project: Project) {
         "@type": "WebPage",
         "@id": url,
         url,
-        name: `${project.shortTitle} | ${identity.fullName}`,
+        name: `${project.title} | ${identity.fullName}`,
         description: project.summary,
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": `${url}#project` },
@@ -167,7 +167,7 @@ export function projectStructuredData(project: Project) {
       {
         "@type": "CreativeWork",
         "@id": `${url}#project`,
-        name: project.shortTitle,
+        name: project.title,
         url,
         description: `${project.summary} ${project.contribution}`,
         creator: {
@@ -192,7 +192,7 @@ export function projectStructuredData(project: Project) {
           {
             "@type": "ListItem",
             position: 2,
-            name: project.shortTitle,
+            name: project.title,
             item: url,
           },
         ],

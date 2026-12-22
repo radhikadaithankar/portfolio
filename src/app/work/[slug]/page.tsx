@@ -10,6 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 import { projects, type Project, type ProjectDetail } from "@/data/projects";
 import { company, school } from "@/data/site";
 import { absoluteUrl, projectStructuredData, socialImageFor } from "@/lib/seo";
+import { tidy } from "@/lib/typography";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,13 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Search results cut descriptions at about 160 characters.
   const full = [project.summary, project.resultLine].filter(Boolean).join(" ");
   const description = full.length <= 165 ? full : project.summary;
-  const socialImage = socialImageFor(project.slug, project.shortTitle);
+  const socialImage = socialImageFor(project.slug, project.title);
   return {
-    title: `${project.shortTitle} | Radhika Daithankar`,
+    title: `${project.title} | Radhika Daithankar`,
     description,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
-      title: `${project.shortTitle} | Radhika Daithankar`,
+      title: `${project.title} | Radhika Daithankar`,
       description,
       url: absoluteUrl(`/work/${project.slug}`),
       siteName: "Radhika Daithankar",
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.shortTitle} | Radhika Daithankar`,
+      title: `${project.title} | Radhika Daithankar`,
       description,
       images: [socialImage.url],
     },
@@ -154,8 +155,8 @@ export default async function ProjectPage({ params }: Props) {
         <article>
           <header className={styles.head}>
             <Link href="/#projects">All work</Link>
-            <h1 className="lit">{project.title}</h1>
-            <p>{project.caseStudy?.oneLiner ?? project.summary}</p>
+            <h1 className="lit">{tidy(project.title)}</h1>
+            <p>{tidy(project.caseStudy?.oneLiner ?? project.summary)}</p>
           </header>
           <div className={styles.demo}>
             <div
@@ -197,7 +198,7 @@ export default async function ProjectPage({ params }: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View the code on GitHub
+                    View the notebook on GitHub
                   </a>
                 )}
                 {project.visual === "school" && (
@@ -233,7 +234,7 @@ export default async function ProjectPage({ params }: Props) {
         </article>
         <Link className={styles.next} href={`/work/${next.slug}`}>
           <span>Next project</span>
-          <strong>{next.shortTitle}</strong>
+          <strong>{tidy(next.title)}</strong>
         </Link>
         <Contact />
       </main>

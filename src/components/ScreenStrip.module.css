@@ -11,6 +11,7 @@
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--gutter);
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
 }
@@ -62,6 +63,32 @@
   color: var(--ink-soft);
 }
 
-.figure figcaption {
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
   margin-top: 0.5rem;
+}
+
+.steps {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.steps button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.steps button:disabled:hover {
+  border-color: var(--line);
+}
+
+/* A finger swipes the row, so it needs no buttons. */
+@media (pointer: coarse) {
+  .steps {
+    display: none;
+  }
 }

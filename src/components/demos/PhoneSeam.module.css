@@ -76,6 +76,19 @@
   user-select: none;
 }
 
+/* The camera, in the strip left clear at the top of each screen. */
+.screen::after {
+  content: "";
+  position: absolute;
+  top: 2.6%;
+  left: 50%;
+  width: 3.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c1214;
+  transform: translateX(-50%);
+}
+
 .screen img:last-child {
   position: absolute;
   inset: 0;

@@ -33,7 +33,7 @@ export function Contact() {
           </p>
         </div>
         <div>
-          <h3>Want Compass for your school, or a custom build?</h3>
+          <h3>Want Eve Compass for your school, or a custom build?</h3>
           <p>
             <a href={company.url} target="_blank" rel="noopener noreferrer">
               Talk to {company.name}
@@ -62,7 +62,7 @@ export function Contact() {
       </div>
       <footer className={styles.footer}>
         <p>
-          © {new Date().getFullYear()} {identity.fullName}. {identity.location}.
+          © {identity.fullName}. {identity.location}.
         </p>
         <MotionToggle />
       </footer>

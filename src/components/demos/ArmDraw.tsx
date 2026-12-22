@@ -14,6 +14,8 @@ const upper = 1.18;
 const fore = 1.2;
 const pen = 0.42;
 const reach = { x: 1.72, near: -0.78, far: 0.78 };
+/** Where the pen waits between drawings. */
+const rest: Vec = [0.75, 0.35, 0.34];
 
 /** The arm is white with steel joints in both themes. */
 const white = "#ffffff";
@@ -132,7 +134,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
   const strokes = useRef<Point[][]>([]);
   /** How far the pen has got: which stroke, and the distance along it. */
   const progress = useRef({ stroke: 0, point: 0 });
-  const tip = useRef<Vec>([0.75, 0.35, 0.34]);
+  const tip = useRef<Vec>([...rest]);
   const drawing = useRef(false);
   const touchStart = useRef<Point | null>(null);
 
@@ -190,8 +192,16 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
         budget -= step;
       }
       if (strokes.current[place.stroke]) return true;
-      if (at[2] >= 0.3) return false;
-      at[2] = still ? 0.3 : Math.min(0.3, at[2] + dt * 0.8);
+      // Finished: glide back to the rest pose, lifting off the paper on the way.
+      const away = Math.hypot(
+        rest[0] - at[0],
+        rest[1] - at[1],
+        rest[2] - at[2],
+      );
+      const stride = still ? away : Math.min(dt * 1.6, away);
+      if (away < 0.004) return false;
+      for (const axis of [0, 1, 2])
+        at[axis] += ((rest[axis] - at[axis]) / away) * stride;
       return !still;
     }
 

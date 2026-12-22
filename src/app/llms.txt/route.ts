@@ -30,7 +30,7 @@ export function GET() {
     `- [Portfolio](${absoluteUrl("/")}): projects, experience, skills and story`,
     ...projects.map(
       (project) =>
-        `- [${project.shortTitle}](${absoluteUrl(`/work/${project.slug}`)}): ${project.summary}`,
+        `- [${project.title}](${absoluteUrl(`/work/${project.slug}`)}): ${project.summary}`,
     ),
     "- [Web CV](https://cv.radhikakd.com/): experience, education, projects and skills",
     "",

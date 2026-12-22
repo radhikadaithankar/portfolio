@@ -189,6 +189,7 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
             step="any"
             value={value}
             aria-label="Training progress"
+            style={{ "--fill": `${(value / last) * 100}%` } as CSSProperties}
             aria-valuetext={`Epoch ${epoch} of 100`}
             onChange={(event) => {
               taken.current = true;

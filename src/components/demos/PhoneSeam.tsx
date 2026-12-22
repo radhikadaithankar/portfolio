@@ -9,13 +9,13 @@ const views = [
   {
     role: "Teacher",
     src: "/images/eve-teacher-home.webp",
-    alt: "Eve Compass home screen for a teacher: check in, the class happening now, take attendance and today's briefing.",
+    alt: "Eve Compass home screen for a teacher: check in, the next class, take attendance and today's briefing.",
     text: "Marks attendance and sets homework from their phone.",
   },
   {
     role: "Parent",
     src: "/images/eve-parent-home.webp",
-    alt: "Eve Compass home screen for a parent: their child's current lesson, homework to review, attendance and fees.",
+    alt: "Eve Compass home screen for a parent: today's plan, homework to review, attendance and fees.",
     text: "Hears about both as soon as they are recorded.",
   },
 ];
@@ -83,8 +83,8 @@ export function PhoneSeam({ lead = false }: { lead?: boolean }) {
                 key={view.role}
                 src={view.src}
                 alt={view.alt}
-                width={520}
-                height={1125}
+                width={600}
+                height={1352}
                 sizes="(max-width: 700px) 62vw, 340px"
                 priority={lead}
               />

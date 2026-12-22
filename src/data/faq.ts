@@ -18,7 +18,7 @@ export const faq = [
   },
   {
     question: "Can my school use Eve Compass?",
-    answer: `Eve Compass is ${company.name}’s first product. Schools that want Compass, or a custom build for their own workflows, can get in touch through ${company.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}.`,
+    answer: `Eve Compass is ${company.name}’s first product. Schools that want Eve Compass, or a custom build for their own workflows, can get in touch through ${company.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}.`,
   },
   {
     question: `What roles is ${identity.firstName} open to?`,

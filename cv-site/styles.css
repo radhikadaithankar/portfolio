@@ -410,6 +410,7 @@ h1 {
 }
 
 .glance-link {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -758,9 +759,10 @@ h3 {
 
   .glance-actions {
     grid-area: actions;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto auto;
+    justify-content: start;
     align-items: center;
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   .section-nav {
@@ -1004,7 +1006,20 @@ h3 {
   .education-entry,
   .project-entry {
     padding-block: 12px;
+  }
+
+  .role,
+  .current-role,
+  .education-entry,
+  .project-entry > p {
     break-inside: avoid;
+  }
+
+  /* A heading or label never ends a page. */
+  .section-intro,
+  .project-category,
+  h3 {
+    break-after: avoid;
   }
 
   .date,

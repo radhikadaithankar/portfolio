@@ -6,6 +6,7 @@ import {
   type Project,
 } from "@/data/projects";
 import { company, contact, school } from "@/data/site";
+import { tidy } from "@/lib/typography";
 import { ProjectDemo } from "../ProjectDemo";
 import styles from "./Projects.module.css";
 
@@ -16,17 +17,17 @@ function About({ project }: { project: Project }) {
   return (
     <div className={styles.about}>
       <h3>
-        <Link href={`/work/${project.slug}`}>{project.shortTitle}</Link>
+        <Link href={`/work/${project.slug}`}>{tidy(project.title)}</Link>
       </h3>
       <div>
-        <p>{project.summary}</p>
+        <p>{tidy(project.summary)}</p>
         {project.resultLine && (
           <p className={styles.result}>{project.resultLine}</p>
         )}
         <p className={styles.more}>
           <Link href={`/work/${project.slug}`}>
             Read about the project
-            <span className="sr-only">: {project.shortTitle}</span>
+            <span className="sr-only">: {project.title}</span>
           </Link>
           {project.repository && (
             <a
@@ -34,7 +35,7 @@ function About({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              See the notebook
+              View the notebook on GitHub
             </a>
           )}
         </p>
@@ -96,7 +97,7 @@ export function Projects() {
         </article>
       ))}
 
-      <div className={styles.more}>
+      <div className={styles.github}>
         <h3>More on GitHub</h3>
         <ul>
           {moreCode.map((repository) => (

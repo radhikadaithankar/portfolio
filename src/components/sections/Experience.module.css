@@ -14,7 +14,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 10.5rem minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-columns: 12.5rem minmax(0, 4fr) minmax(0, 7fr);
   gap: 0.5rem 2rem;
   padding: 1.75rem 0;
   border-top: 1px solid var(--line);
@@ -32,6 +32,7 @@
 }
 
 .period {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 

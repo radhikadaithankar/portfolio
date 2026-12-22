@@ -91,6 +91,8 @@ export function Wheelchair() {
   const gestureRef = useRef<Gesture>("stop");
   const driven = useRef(false);
   const [gesture, setGesture] = useState<Gesture>("stop");
+  /** The motors are driven but a wall or a table stops the chair. */
+  const [blocked, setBlocked] = useState(false);
   const [tilt, setTilt] = useState<[number, number]>([0, 0]);
 
   function command(next: Gesture, lean?: [number, number]) {
@@ -115,6 +117,8 @@ export function Wheelchair() {
     let step = -1;
     let remaining = 0;
     let touring = false;
+    let stuck = 0;
+    let wasBlocked = false;
 
     function draw({ ctx, width, height, dt, palette, still }: Scene) {
       const unit = Math.min(width, height * 1.5) / 10;
@@ -146,6 +150,7 @@ export function Wheelchair() {
       const py = chair.y * h;
       let nx = px + Math.cos(chair.angle) * speed * dt;
       let ny = py + Math.sin(chair.angle) * speed * dt;
+      const meant = Math.abs(speed * dt);
       chair.angle += turn * dt;
       const body = 0.72;
       nx = Math.max(body, Math.min(w - body, nx));
@@ -157,6 +162,13 @@ export function Wheelchair() {
           nx = table.x + ((nx - table.x) / d) * clear;
           ny = table.y + ((ny - table.y) / d) * clear;
         }
+      }
+      const moved = Math.hypot(nx - px, ny - py);
+      // A frame with no time in it says nothing about being stuck.
+      if (dt) stuck = meant > 1e-4 && moved < meant * 0.35 ? stuck + dt : 0;
+      if (stuck > 0.2 !== wasBlocked) {
+        wasBlocked = !wasBlocked;
+        setBlocked(wasBlocked);
       }
       chair.x = nx / w;
       chair.y = ny / h;
@@ -233,21 +245,25 @@ export function Wheelchair() {
       };
       ctx.strokeStyle = palette.ink;
       ctx.lineWidth = 0.032;
-      box(0.42, -0.27, 0.24, 0.2, 0.05, "#fdfdfb");
-      box(0.42, 0.07, 0.24, 0.2, 0.05, "#fdfdfb");
-      box(-0.34, -0.36, 0.76, 0.72, 0.1, palette.second);
-      box(-0.46, -0.38, 0.15, 0.76, 0.07, palette.deep);
-      box(-0.3, -0.42, 0.6, 0.09, 0.04, "#fdfdfb");
-      box(-0.3, 0.33, 0.6, 0.09, 0.04, "#fdfdfb");
-      for (const y of [-0.56, 0.45]) {
-        box(-0.5, y, 0.9, 0.11, 0.05, palette.ink);
+      // Footplates, seat, backrest, push handles and front casters.
+      box(0.44, -0.25, 0.2, 0.19, 0.04, "#fdfdfb");
+      box(0.44, 0.06, 0.2, 0.19, 0.04, "#fdfdfb");
+      box(-0.3, -0.33, 0.7, 0.66, 0.1, palette.second);
+      box(-0.42, -0.36, 0.14, 0.72, 0.06, palette.deep);
+      box(-0.57, -0.34, 0.17, 0.07, 0.03, palette.ink);
+      box(-0.57, 0.27, 0.17, 0.07, 0.03, palette.ink);
+      box(0.3, -0.42, 0.14, 0.07, 0.03, palette.ink);
+      box(0.3, 0.35, 0.14, 0.07, 0.03, palette.ink);
+      // The two big wheels, with marks that roll as the chair moves.
+      for (const y of [-0.55, 0.45]) {
+        box(-0.4, y, 0.56, 0.1, 0.05, palette.ink);
         ctx.strokeStyle = palette.paper;
         ctx.globalAlpha = 0.7;
-        for (let i = 0; i < 6; i++) {
-          const x = -0.45 + ((((i * 0.14 + chair.roll) % 0.84) + 0.84) % 0.84);
+        for (let i = 0; i < 4; i++) {
+          const x = -0.36 + ((((i * 0.12 + chair.roll) % 0.48) + 0.48) % 0.48);
           ctx.beginPath();
           ctx.moveTo(x, y + 0.03);
-          ctx.lineTo(x, y + 0.08);
+          ctx.lineTo(x, y + 0.07);
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
@@ -386,7 +402,7 @@ export function Wheelchair() {
             <p>
               <strong>{now.label}</strong>
               <br />
-              {now.result}
+              {blocked ? "Blocked" : now.result}
             </p>
             <dl>
               {(["left", "right"] as const).map((side) => (
@@ -403,8 +419,9 @@ export function Wheelchair() {
       </div>
       <figcaption className={styles.caption}>
         <p className="note needs-script">
-          Drag across the hand to tilt it, or use the arrow keys. An
-          illustration of the path from gesture to motor, made for this page.
+          Drag across the hand to tilt it, or use the arrow keys, and steer
+          round the two tables. An illustration of the path from gesture to
+          motor, made for this page.
         </p>
         <p className="note without-script">
           This demo runs in the browser and needs JavaScript.

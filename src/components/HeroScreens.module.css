@@ -3,7 +3,7 @@
   --my: 0;
   --phone: clamp(10.5rem, 21vw, 20rem);
   position: relative;
-  height: calc(var(--phone) * 2.42);
+  height: calc(var(--phone) * 2.52);
   margin-top: clamp(2.75rem, 5vw, 4.5rem);
 }
 
@@ -92,6 +92,19 @@
   border-radius: calc(var(--phone) * 0.14);
 }
 
+/* The camera, in the strip left clear at the top of each screen. */
+.phone::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--phone) * 0.058);
+  left: 50%;
+  width: calc(var(--phone) * 0.036);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c1214;
+  transform: translateX(-50%);
+}
+
 .teacher {
   top: 8%;
   left: 0;
@@ -112,7 +125,7 @@
 @media (max-width: 700px) {
   .stage {
     --phone: 43vw;
-    height: calc(var(--phone) * 2.42 + 31vw);
+    height: calc(var(--phone) * 2.52 + 31vw);
   }
 
   .panel {

@@ -30,7 +30,6 @@ export type SchoolCaseStudy = {
 export type Project = {
   slug: string;
   title: string;
-  shortTitle: string;
   category: "Product" | "AI & ML" | "Robotics";
   discipline: string;
   summary: string;
@@ -78,7 +77,6 @@ export const projects: Project[] = [
   {
     slug: "school-platform",
     title: "Eve Compass",
-    shortTitle: "Eve Compass",
     category: "Product",
     discipline: "School operations · Parent engagement",
     summary:
@@ -144,9 +142,15 @@ export const projects: Project[] = [
         "A teacher’s day in Eve Compass, shown with a demo school and made-up names.",
     },
     // Copied on 23 December 2026 from https://evaradh.com/eve-compass/screens/.
-    // Same demo accounts and date as the two home screens: see
-    // docs/eve-app-screens.md.
+    // From the same set as the two home screens: see docs/eve-app-screens.md.
     screens: [
+      {
+        // A frame of the demo video, at 0:39 of the original recording.
+        src: "/images/eve/teacher-assistant.webp",
+        who: "Teacher",
+        title: "AI assistant",
+        alt: "The AI assistant greeting a teacher, with suggested questions such as Explain photosynthesis simply.",
+      },
       {
         src: "/images/eve/teacher-attendance.webp",
         who: "Teacher",
@@ -166,10 +170,10 @@ export const projects: Project[] = [
         alt: "Homework set for the class, by subject and due date.",
       },
       {
-        src: "/images/eve/parent-fees.webp",
+        src: "/images/eve/parent-timetable.webp",
         who: "Parent",
-        title: "Fees",
-        alt: "Fee ledger with the balance, amount paid and each instalment.",
+        title: "Timetable",
+        alt: "The child's class timetable for the week.",
       },
       {
         src: "/images/eve/teacher-notice.webp",
@@ -210,7 +214,7 @@ export const projects: Project[] = [
     details: [
       {
         title: "A view for each role",
-        text: "Teachers, parents and operations staff use separate experiences within one platform. Access is organised around each role’s responsibilities.",
+        text: "Teachers, parents and office staff use separate experiences within one platform. Access is organised around each role’s responsibilities.",
       },
       {
         title: "Teacher check-in on campus",
@@ -243,8 +247,7 @@ export const projects: Project[] = [
   },
   {
     slug: "panda-manipulator",
-    title: "Cartesian motion for a Panda robot",
-    shortTitle: "Panda robot motion planning",
+    title: "Panda robot motion planning",
     category: "Robotics",
     discipline: "Robotics · Motion planning",
     summary:
@@ -281,7 +284,6 @@ export const projects: Project[] = [
   {
     slug: "gesture-wheelchair",
     title: "Gesture-controlled wheelchair",
-    shortTitle: "Gesture-controlled wheelchair",
     category: "Robotics",
     discipline: "Embedded ML · Assistive technology",
     summary:
@@ -317,8 +319,7 @@ export const projects: Project[] = [
   },
   {
     slug: "image-classification",
-    title: "ResNet18 & VGG13",
-    shortTitle: "Image classification with ResNet18 & VGG13",
+    title: "Image classification with ResNet18 & VGG13",
     category: "AI & ML",
     discipline: "Computer vision · Deep learning",
     summary:
@@ -359,7 +360,6 @@ export const projects: Project[] = [
   {
     slug: "generative-networks",
     title: "Generative adversarial networks",
-    shortTitle: "Generative adversarial networks",
     category: "AI & ML",
     discipline: "Generative models · Unsupervised learning",
     summary:

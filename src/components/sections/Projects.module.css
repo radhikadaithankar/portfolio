@@ -135,47 +135,47 @@
   margin-bottom: 2.25rem;
 }
 
-.more {
+.github {
   margin-top: var(--chapter);
 }
 
-.more h3 {
+.github h3 {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   font-size: var(--text-section);
 }
 
-.more ul {
+.github ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 clamp(2rem, 5vw, 5rem);
   border-bottom: 1px solid var(--line);
 }
 
-.more li {
+.github li {
   padding: 1.5rem 0;
   border-top: 1px solid var(--line);
 }
 
-.more li > a {
+.github li > a {
   font-size: var(--text-lead);
   font-weight: 520;
   letter-spacing: -0.02em;
 }
 
-.more li p {
+.github li p {
   margin-top: 0.4rem;
 }
 
 .tools {
   font-size: var(--text-small);
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 
-.more > p {
+.github > p {
   padding-top: 1rem;
 }
 
-.more > p a {
+.github > p a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -194,7 +194,7 @@
     grid-template-columns: 1fr;
   }
 
-  .more ul {
+  .github ul {
     grid-template-columns: minmax(0, 1fr);
   }
 }
