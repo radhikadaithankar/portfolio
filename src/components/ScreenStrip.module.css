@@ -1,0 +1,67 @@
+.figure {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Bleeds to the page edge, so the next phone shows there is more. */
+.strip {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 1rem var(--gutter) 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.strip:focus-visible {
+  outline-offset: -4px;
+}
+
+.strip li {
+  flex: none;
+  width: min(15.5rem, 62vw);
+  scroll-snap-align: start;
+}
+
+.phone {
+  display: block;
+  padding: 0.4rem;
+  border-radius: 2.2rem;
+  background: linear-gradient(
+    145deg,
+    #55625f,
+    #0d1514 28%,
+    #0d1514 72%,
+    #3b4a47
+  );
+  box-shadow: 0 2rem 3.5rem -1.5rem var(--shadow);
+}
+
+.phone img {
+  width: 100%;
+  border-radius: 1.85rem;
+}
+
+.strip p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-inline: 0.4rem;
+}
+
+.strip strong {
+  font-weight: 560;
+}
+
+.strip span:last-child {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.figure figcaption {
+  margin-top: 0.5rem;
+}

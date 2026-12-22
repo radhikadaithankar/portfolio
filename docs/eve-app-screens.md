@@ -7,3 +7,7 @@ The app ran against the local test database and the local preview server (`schoo
 Saved as `public/images/eve-teacher-home.webp` and `public/images/eve-parent-home.webp`, each 520 × 1125. They replace the older public previews from evaradh.com (`cis-teacher-preview.png` and `cis-parent-preview.png`), which showed the app before it was renamed and restyled.
 
 The case-study video (`public/media/eve-compass-demo.mp4`) was recorded earlier from the same demo school and already shows the Eve Compass name and design.
+
+## More screens on the project page
+
+On 23 December 2026, eight more screens were copied from `https://evaradh.com/eve-compass/screens/` to `public/images/eve/`, each 600 × 1298. They are the attendance, homework, students and notice screens of the teacher app, and the homework, fees, report card and calendar screens of the parent app. They show the same demo teacher, parent and child as the two home screens, on the same date, 20 November 2026. The project page shows them in `ScreenStrip`.

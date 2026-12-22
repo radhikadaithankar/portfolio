@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { ProjectVideo } from "@/components/ProjectVideo";
+import { ScreenStrip } from "@/components/ScreenStrip";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StructuredData } from "@/components/StructuredData";
 import { Contact } from "@/components/sections/Contact";
@@ -164,6 +165,7 @@ export default async function ProjectPage({ params }: Props) {
             >
               <ProjectDemo kind={project.visual} lead />
             </div>
+            {project.screens && <ScreenStrip screens={project.screens} />}
           </div>
           <div className={styles.body}>
             <aside className={styles.side} aria-label="Project facts">

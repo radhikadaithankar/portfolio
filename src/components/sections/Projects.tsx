@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  notebooks,
+  moreCode,
   projects,
   schoolNumbers,
   type Project,
@@ -96,27 +96,28 @@ export function Projects() {
         </article>
       ))}
 
-      <div className={styles.notebooks}>
-        <h3>Notebooks</h3>
+      <div className={styles.more}>
+        <h3>More on GitHub</h3>
         <ul>
-          {notebooks.map((notebook) => (
-            <li key={notebook.url}>
-              <a href={notebook.url} target="_blank" rel="noopener noreferrer">
-                {notebook.title}
+          {moreCode.map((repository) => (
+            <li key={repository.url}>
+              <a
+                href={repository.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {repository.title}
               </a>
-              <p className="note">{notebook.description}</p>
+              <p className="note">{repository.description}</p>
+              <p className={styles.tools}>{repository.tools.join(", ")}</p>
             </li>
           ))}
-          <li>
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="me noopener noreferrer"
-            >
-              Everything on GitHub
-            </a>
-          </li>
         </ul>
+        <p>
+          <a href={contact.github} target="_blank" rel="me noopener noreferrer">
+            Everything on GitHub
+          </a>
+        </p>
       </div>
     </section>
   );

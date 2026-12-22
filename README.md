@@ -23,7 +23,7 @@ npm run start
 Content, in `src/data/`:
 
 - `site.ts`: identity, portrait, contact, roles, education and the toolkit. The portrait is `public/images/radhika-daithankar.webp`, Radhika's GitHub profile photo.
-- `projects.ts`: project facts, the Eve Compass case study and the notebooks.
+- `projects.ts`: project facts, the Eve Compass case study and its extra app screens, and `moreCode`, the other public repositories.
 - `journey.ts`: the six chapters of the story. Unreleased ideas stay labelled as explorations.
 - `faq.ts`: the quick answers, also used for structured data.
 

@@ -10,6 +10,14 @@ export type ProjectMedia = {
 
 export type ProjectDetail = { title: string; text: string };
 
+/** One screen of an app, 600 x 1298. */
+export type AppScreen = {
+  src: string;
+  who: "Teacher" | "Parent";
+  title: string;
+  alt: string;
+};
+
 export type SchoolCaseStudy = {
   oneLiner?: string;
   problem?: string;
@@ -34,6 +42,7 @@ export type Project = {
   resultLine?: string;
   media?: ProjectMedia;
   caseStudy?: SchoolCaseStudy;
+  screens?: AppScreen[];
   scope: string[];
   delivery: { title: string; text: string };
   repository?: string;
@@ -134,6 +143,59 @@ export const projects: Project[] = [
       caption:
         "A teacher’s day in Eve Compass, shown with a demo school and made-up names.",
     },
+    // Copied on 23 December 2026 from https://evaradh.com/eve-compass/screens/.
+    // Same demo accounts and date as the two home screens: see
+    // docs/eve-app-screens.md.
+    screens: [
+      {
+        src: "/images/eve/teacher-attendance.webp",
+        who: "Teacher",
+        title: "Attendance",
+        alt: "Class attendance, with present, absent and leave for each student.",
+      },
+      {
+        src: "/images/eve/parent-homework.webp",
+        who: "Parent",
+        title: "Homework",
+        alt: "A child's homework, by subject and due date.",
+      },
+      {
+        src: "/images/eve/teacher-homework.webp",
+        who: "Teacher",
+        title: "Homework set",
+        alt: "Homework set for the class, by subject and due date.",
+      },
+      {
+        src: "/images/eve/parent-fees.webp",
+        who: "Parent",
+        title: "Fees",
+        alt: "Fee ledger with the balance, amount paid and each instalment.",
+      },
+      {
+        src: "/images/eve/teacher-notice.webp",
+        who: "Teacher",
+        title: "Notices",
+        alt: "Sending a notice or a behaviour update to a parent or the whole class.",
+      },
+      {
+        src: "/images/eve/parent-report-card.webp",
+        who: "Parent",
+        title: "Report card",
+        alt: "Report card with marks, grade and the teacher's remarks.",
+      },
+      {
+        src: "/images/eve/teacher-students.webp",
+        who: "Teacher",
+        title: "Students",
+        alt: "The class teacher's list of students.",
+      },
+      {
+        src: "/images/eve/parent-calendar.webp",
+        who: "Parent",
+        title: "Calendar",
+        alt: "The school calendar with holidays, events and exams.",
+      },
+    ],
     scope: [
       "Public school website",
       "Role-based management app",
@@ -339,9 +401,24 @@ export const projects: Project[] = [
   },
 ];
 
-// Public academic notebooks reviewed on 29 September 2026. These are
-// coursework experiments, not claims of production-ready implementations.
-export const notebooks = [
+// Other public code. The first two are described in the words of their own
+// READMEs, read on 23 December 2026. The notebooks are coursework experiments,
+// reviewed on 29 September 2026, not claims of production-ready work.
+export const moreCode = [
+  {
+    title: "Atlas",
+    description:
+      "A local retrieval-augmented assistant. It ingests PDF, text and Markdown, stores chunks in Postgres with pgvector, and answers from retrieved passages with citations.",
+    tools: ["Python", "FastAPI", "PostgreSQL & pgvector"],
+    url: "https://github.com/radhikadaithankar/atlas-rag-assistant",
+  },
+  {
+    title: "VisionTrack",
+    description:
+      "Object detection and multi-object tracking: YOLO11n detection, ByteTrack tracking and line-crossing counting, behind a command line, a FastAPI service and a Gradio demo.",
+    tools: ["Python", "YOLO11n", "ByteTrack"],
+    url: "https://github.com/radhikadaithankar/visiontrack",
+  },
   {
     title: "Regression & regularisation",
     description:

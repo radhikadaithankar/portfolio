@@ -135,29 +135,52 @@
   margin-bottom: 2.25rem;
 }
 
-.notebooks {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+.more {
   margin-top: var(--chapter);
 }
 
-.notebooks h3 {
-  font-size: var(--text-title);
+.more h3 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: var(--text-section);
 }
 
-.notebooks ul {
+.more ul {
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--line);
 }
 
-.notebooks li > a {
-  font-size: 1.125rem;
-  font-weight: 560;
+.more li {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
 }
 
-.notebooks li p {
-  margin-top: 0.25rem;
+.more li > a {
+  font-size: var(--text-lead);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+
+.more li p {
+  margin-top: 0.4rem;
+}
+
+.tools {
+  font-size: var(--text-small);
+  color: var(--accent);
+}
+
+.more > p {
+  padding-top: 1rem;
+}
+
+.more > p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 540;
 }
 
 @media (max-width: 1000px) {
@@ -167,9 +190,12 @@
 }
 
 @media (max-width: 800px) {
-  .wide .about,
-  .notebooks {
+  .wide .about {
     grid-template-columns: 1fr;
+  }
+
+  .more ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -26,6 +26,6 @@ export const faq = [
   },
   {
     question: `Where can I see ${identity.firstName}’s code?`,
-    answer: `On GitHub at ${contact.github.replace(/^https?:\/\//, "")}, including the public notebooks for the generative adversarial network, regression and Gaussian mixture projects.`,
+    answer: `On GitHub at ${contact.github.replace(/^https?:\/\//, "")}, including Atlas, VisionTrack and the public notebooks for the generative adversarial network, regression and Gaussian mixture projects.`,
   },
 ];

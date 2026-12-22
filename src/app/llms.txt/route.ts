@@ -1,4 +1,4 @@
-import { notebooks, projects } from "@/data/projects";
+import { moreCode, projects } from "@/data/projects";
 import { faq } from "@/data/faq";
 import {
   company,
@@ -49,10 +49,10 @@ export function GET() {
     "## Skills",
     ...toolkit.map((set) => `- ${set.group}: ${set.items.join(", ")}`),
     "",
-    "## Notebooks",
-    ...notebooks.map(
-      (notebook) =>
-        `- [${notebook.title}](${notebook.url}): ${notebook.description}`,
+    "## More code on GitHub",
+    ...moreCode.map(
+      (repository) =>
+        `- [${repository.title}](${repository.url}): ${repository.description}`,
     ),
     "",
     "## Questions and answers",
