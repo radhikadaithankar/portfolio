@@ -7,47 +7,39 @@ import styles from "./SiteHeader.module.css";
 const links = [
   { href: "/#projects", label: "Work" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#about", label: "Story" },
+  { href: "/#about", label: "About" },
   { href: "https://cv.radhikakd.com/", label: "CV", external: true },
   { href: "/#contact", label: "Contact" },
 ];
 
-/** See-through at the top of the page. After that, solid in the colour of what it covers. */
 export function SiteHeader() {
-  const [overSilk, setOverSilk] = useState(true);
-  const [atTop, setAtTop] = useState(true);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const cloths = [...document.querySelectorAll(".on-silk")];
-    function update() {
-      setAtTop(window.scrollY < 48);
-      setOverSilk(
-        cloths.some((cloth) => {
-          const box = cloth.getBoundingClientRect();
-          return box.top <= 36 && box.bottom > 36;
-        }),
-      );
-    }
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-  }, []);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header
-      className={styles.header}
-      data-over-silk={overSilk || undefined}
-      data-at-top={atTop || undefined}
-    >
+    <header className={styles.header}>
       <Link href="/" className={styles.name}>
         Radhika Daithankar
       </Link>
-      <nav aria-label="Main">
-        <ul>
+      <button
+        type="button"
+        className={styles.menu}
+        aria-expanded={open}
+        aria-controls="site-menu"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+      <nav id="site-menu" aria-label="Main" data-open={open || undefined}>
+        <ul onClick={() => setOpen(false)}>
           {links.map((link) => (
             <li key={link.label}>
               {link.external ? (

@@ -5,24 +5,27 @@ import styles from "./Story.module.css";
 export function Story() {
   return (
     <section id="about" className={styles.story} aria-labelledby="story-title">
-      <header className={styles.head}>
-        <h2 id="story-title">
-          Everything <em>can evolve</em>
-        </h2>
+      <div className={styles.side}>
+        <h2 id="story-title">About me</h2>
         <p>
           A computer science classroom. A move to London. Bakery and restaurant
           shifts. A school back home. Each gave me a different reason to build.
         </p>
-      </header>
-      <ol className={styles.chapters}>
-        {journey.map((chapter) => (
-          <li key={chapter.id} id={chapter.id}>
-            <div className={styles.place}>
-              <h3>{chapter.place}</h3>
-              <p>{chapter.period}</p>
-            </div>
+        <p>
+          I love dancing. I also like cooking, trying new recipes, travelling
+          and design. A day can take me from a machine learning problem to a
+          school poster, then into the kitchen to try something new.
+        </p>
+      </div>
+      <div>
+        {journey.map((chapter, index) => (
+          <details key={chapter.id} name="story" open={index === 0}>
+            <summary>
+              <h3>{chapter.title}</h3>
+              <span>{chapter.place}</span>
+              <span>{chapter.period}</span>
+            </summary>
             <div className={styles.text}>
-              <h4>{chapter.title}</h4>
               {chapter.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -41,16 +44,8 @@ export function Story() {
                 )}
               </p>
             </div>
-          </li>
+          </details>
         ))}
-      </ol>
-      <div className={styles.away}>
-        <h3>There’s more than one version of me.</h3>
-        <p>
-          I love dancing. I also like cooking, trying new recipes, travelling
-          and design. A day can take me from a machine learning problem to a
-          school poster, then into the kitchen to try something new.
-        </p>
       </div>
     </section>
   );

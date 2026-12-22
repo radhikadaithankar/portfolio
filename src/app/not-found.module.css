@@ -1,13 +1,11 @@
 .page {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  min-height: 100svh;
-  padding: 6rem var(--gutter) 9rem;
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 75svh;
+  padding: 4rem var(--gutter);
 }
 
 .page h1 {
-  font-size: var(--text-display);
-  font-weight: 300;
+  font-size: var(--text-page);
 }

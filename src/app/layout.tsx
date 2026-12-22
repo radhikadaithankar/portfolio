@@ -1,19 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Ysabeau } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { identity } from "@/data/site";
 import { siteOrigin, siteTitle, siteDescription, socialImage } from "@/lib/seo";
-import { defaultSilk, silks, silkStorageKey } from "@/data/silks";
 
-const ysabeau = Ysabeau({
+const instrumentSans = Instrument_Sans({
   variable: "--font-body",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-/** Runs before first paint, so a saved colour or motion choice never flashes. */
-const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m,s;try{m=localStorage.getItem("portfolio-motion-v1");s=localStorage.getItem("${silkStorageKey}")}catch{}d.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full";if(${JSON.stringify(silks.map((silk) => silk.id))}.includes(s))d.silk=s})()`;
+/** Runs before first paint, so a saved motion choice applies from the start. */
+const applyMotion = `(()=>{let m;try{m=localStorage.getItem("portfolio-motion-v1")}catch{}document.documentElement.dataset.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full"})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -55,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#062f31",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,12 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-silk={defaultSilk}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={ysabeau.variable}
+      className={instrumentSans.variable}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: applyPreferences }} />
+        <script dangerouslySetInnerHTML={{ __html: applyMotion }} />
       </head>
       <body>{children}</body>
     </html>

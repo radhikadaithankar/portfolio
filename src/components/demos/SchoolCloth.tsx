@@ -49,12 +49,12 @@ export function SchoolCloth() {
     const stage = createStage(
       canvas,
       ({ ctx, width, height, dt, palette, still }) => {
-        const rows = Math.max(1, Math.ceil((total * 1.9) / width));
+        const rows = Math.max(1, Math.ceil((total * 1.8) / width));
         const perRow = Math.ceil(total / rows);
         const gap = width / perRow;
         const rowGap = 10;
         const rowHeight = (height - rowGap * (rows - 1)) / rows;
-        const colors = [palette.zari, palette.second, palette.accent];
+        const colors = [palette.third, palette.second, palette.accent];
         if (still) woven = 1;
         else if (started) woven = Math.min(1, woven + dt / 1.9);
         let busy = started && woven < 1;
@@ -188,8 +188,8 @@ export function SchoolCloth() {
           ))}
         </ul>
         <p className="note">
-          One thread for every person at the school. Run a finger or pointer
-          along them.
+          One line for every person at the school. Run a finger or pointer along
+          them.
         </p>
       </figcaption>
     </figure>

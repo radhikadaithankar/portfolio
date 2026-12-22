@@ -1,21 +1,16 @@
 import { company, contact, identity } from "@/data/site";
 import { CopyEmail } from "../CopyEmail";
 import { MotionToggle } from "../MotionToggle";
-import { Silk } from "../silk/Silk";
-import { SilkPicker } from "../silk/SilkPicker";
 import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
     <section
       id="contact"
-      className={`on-silk ${styles.contact}`}
+      className={styles.contact}
       aria-labelledby="contact-title"
     >
-      <Silk border={84} />
-      <h2 id="contact-title" data-woven>
-        Have something in mind?
-      </h2>
+      <h2 id="contact-title">Have something in mind?</h2>
       <p className={styles.email}>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <CopyEmail email={contact.email} />
@@ -68,7 +63,6 @@ export function Contact() {
           © {new Date().getFullYear()} {identity.fullName}. {identity.location}.
         </p>
         <MotionToggle />
-        <SilkPicker name="silk-footer" />
       </footer>
     </section>
   );

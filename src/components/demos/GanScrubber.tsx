@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { prefersReducedMotion } from "@/lib/motion-preference";
-import { currentSilk, subscribeSilk } from "@/lib/silk-preference";
 import history from "@/data/gan-epochs.json";
 import styles from "./demos.module.css";
 
@@ -48,13 +47,10 @@ export function GanScrubber() {
     const mix = step.current - from;
     const a = from * side * side * 4;
     const b = Math.min(last, from + 1) * side * side * 4;
-    const low = channel(
-      getComputedStyle(document.documentElement)
-        .getPropertyValue("--deep")
-        .trim(),
-    );
-    const high = [255, 250, 238];
-    const mid = channel(currentSilk().weft);
+    const css = getComputedStyle(document.documentElement);
+    const low = channel(css.getPropertyValue("--deep").trim());
+    const high = [255, 255, 255];
+    const mid = channel(css.getPropertyValue("--second").trim());
     for (let i = 0; i < side * side * 4; i += 4) {
       const v = (pixels[a + i] * (1 - mix) + pixels[b + i] * mix) / 255;
       for (let c = 0; c < 3; c++)
@@ -117,12 +113,10 @@ export function GanScrubber() {
       { threshold: 0.35 },
     );
     observer.observe(canvas);
-    const stop = subscribeSilk(paint);
     return () => {
       alive = false;
       observer.disconnect();
       cancelAnimationFrame(frame);
-      stop();
     };
   }, []);
 

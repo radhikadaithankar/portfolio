@@ -1,29 +1,33 @@
 .head {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: min(78svh, 46rem);
-  padding: 8rem var(--gutter) 8rem;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 0;
+}
+
+.head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 540;
 }
 
 .head h1 {
-  max-width: 15ch;
-  font-size: var(--text-display);
-  font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin-top: 0.75rem;
+  font-size: var(--text-page);
+  line-height: 1.04;
+  letter-spacing: -0.034em;
 }
 
 .head p {
-  max-width: 46ch;
-  margin-top: 1.5rem;
-  font-size: calc(var(--text) * 1.1);
-  font-weight: 520;
-  line-height: 1.4;
+  max-width: 52ch;
+  margin-top: 1.25rem;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
 .demo {
-  padding: clamp(3.5rem, 7vw, 6.5rem) var(--gutter) 0;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 0;
 }
 
 .narrow {
@@ -70,9 +74,9 @@
 }
 
 .result {
-  color: var(--accent);
   font-size: var(--text-lead);
-  line-height: 1.2;
+  font-weight: 560;
+  line-height: 1.35;
 }
 
 .media {
@@ -133,15 +137,11 @@
   display: block;
   margin-top: 0.4rem;
   font-size: var(--text-title);
-  font-weight: 340;
+  font-weight: 560;
   line-height: 1.05;
 }
 
 @media (max-width: 800px) {
-  .head {
-    padding-top: 6.5rem;
-  }
-
   .body {
     grid-template-columns: 1fr;
   }

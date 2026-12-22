@@ -23,8 +23,7 @@
   height: auto;
   aspect-ratio: 16 / 8.4;
   background: var(--deep);
-  /* Hides a light seam where the canvas ends between two pixels. */
-  clip-path: inset(0 0 1px);
+  border-radius: var(--radius);
   cursor: crosshair;
   touch-action: none;
 }
@@ -35,6 +34,7 @@
     width: calc(100% + 2 * var(--gutter));
     max-width: none;
     margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
   }
 }
 
@@ -42,6 +42,8 @@
 .drive {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  overflow: hidden;
+  border-radius: var(--radius);
   background: var(--field);
 }
 
@@ -106,8 +108,8 @@
 }
 
 .reading strong {
-  font-size: 1.4rem;
-  font-weight: 460;
+  font-size: 1.25rem;
+  font-weight: 560;
 }
 
 .reading dl {
@@ -182,6 +184,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+  border-radius: var(--radius);
   background: var(--field);
   cursor: crosshair;
   touch-action: none;
@@ -204,8 +207,8 @@
 
 .guess > strong {
   min-width: 1ch;
-  font-size: clamp(3rem, 5vw, 4.75rem);
-  font-weight: 340;
+  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  font-weight: 560;
   line-height: 0.85;
   color: var(--own);
 }
@@ -237,6 +240,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+  border-radius: var(--radius);
   background: var(--deep);
   image-rendering: pixelated;
 }

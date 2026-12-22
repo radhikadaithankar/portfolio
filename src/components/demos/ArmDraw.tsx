@@ -15,9 +15,9 @@ const fore = 1.2;
 const pen = 0.42;
 const reach = { x: 1.72, near: -0.78, far: 0.78 };
 
-const ivory = "#fbf6ea";
-/** Zari gold, light enough to read on the dark table. */
-const thread = "#e2b04e";
+const white = "#ffffff";
+/** The accent, light enough to read on the dark table. */
+const ink = "#74d3ac";
 
 const camera = { eye: [0, -3.1, 4.1] as Vec, at: [0, 0.3, 0.2] as Vec };
 
@@ -48,14 +48,14 @@ function project(
   const d = sub(p, camera.eye);
   const depth = dot(d, forward);
   const f = lens(width, height) / depth;
-  return [width / 2 + dot(d, right) * f, height * 0.585 - dot(d, up) * f, f];
+  return [width / 2 + dot(d, right) * f, height * 0.61 - dot(d, up) * f, f];
 }
 
 /** Where a point on the canvas lands on the table. */
 function toTable(x: number, y: number, width: number, height: number): Point {
   const f = lens(width, height);
   const a = (x - width / 2) / f;
-  const b = (height * 0.585 - y) / f;
+  const b = (height * 0.61 - y) / f;
   const ray: Vec = [
     forward[0] + right[0] * a + up[0] * b,
     forward[1] + right[1] * a + up[1] * b,
@@ -202,7 +202,7 @@ export function ArmDraw() {
       ctx.lineCap = ctx.lineJoin = "round";
 
       // The table, ruled like squared paper.
-      ctx.strokeStyle = ivory;
+      ctx.strokeStyle = white;
       ctx.lineWidth = 1;
       ctx.globalAlpha = 0.14;
       for (let i = -9; i <= 9; i++) {
@@ -227,7 +227,7 @@ export function ArmDraw() {
         if (points.length < 2) return;
         const flat = points.map(([x, y]): Vec => [x, y, 0]);
         ctx.globalAlpha = 0.45;
-        ctx.strokeStyle = ivory;
+        ctx.strokeStyle = white;
         ctx.lineWidth = 1.5;
         ctx.setLineDash([2, 6]);
         line(flat);
@@ -235,7 +235,7 @@ export function ArmDraw() {
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
         if (index > stroke || (index === stroke && !point)) return;
-        ctx.strokeStyle = thread;
+        ctx.strokeStyle = ink;
         ctx.lineWidth = Math.max(2.5, width * 0.0042);
         const done = index < stroke ? flat : flat.slice(0, point);
         if (index === stroke) done.push([tip.current[0], tip.current[1], 0]);
@@ -256,7 +256,7 @@ export function ArmDraw() {
       const limb = (a: Vec, b: Vec, thick: number) => {
         for (const [color, extra] of [
           [palette.ink, 2.4],
-          [ivory, 0],
+          [white, 0],
         ] as const) {
           ctx.strokeStyle = color;
           ctx.lineWidth = thick * size + extra;
@@ -270,7 +270,7 @@ export function ArmDraw() {
         ctx.beginPath();
         ctx.arc(x, y, radius * size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = thread;
+        ctx.fillStyle = ink;
         ctx.beginPath();
         ctx.arc(x, y, radius * size * 0.42, 0, Math.PI * 2);
         ctx.fill();
@@ -289,7 +289,7 @@ export function ArmDraw() {
       const hand: Vec = [end[0], end[1], end[2] + pen * 0.52];
       limb(wrist, hand, 0.12);
       joint(wrist, 0.08);
-      ctx.strokeStyle = thread;
+      ctx.strokeStyle = ink;
       ctx.lineWidth = Math.max(2, size * 0.034);
       line([hand, end]);
       ctx.stroke();

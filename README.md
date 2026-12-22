@@ -1,6 +1,6 @@
 # Radhika Daithankar's portfolio
 
-The design is built on shot silk: cloth woven from two colours, so the colour you see changes with the angle. The homepage name is woven into a live piece of it, and each project comes with something to play with.
+A plain, professional layout: white pages, navy text, Eve Compass green as the one accent, and Instrument Sans throughout. The interest comes from the projects, and each one has a small demo to try.
 
 ## Run locally
 
@@ -22,25 +22,25 @@ npm run start
 
 Content, in `src/data/`:
 
-- `site.ts`: identity, contact, roles, education and the toolkit. `from` and `to` on a role or degree place its bar on the timeline. `toolkitUses` says where each tool was used.
+- `site.ts`: identity, contact, roles, education and the toolkit. 
 - `projects.ts`: project facts, the Eve Compass case study and the notebooks.
 - `journey.ts`: the six chapters of the story. Unreleased ideas stay labelled as explorations.
 - `faq.ts`: the quick answers, also used for structured data.
-- `silks.ts`: the four colourways. Page colours for each are in `src/app/globals.css` under the matching `data-silk` value.
 
 Interface, in `src/components/`:
 
-- `silk/`: the cloth. `shader.ts` lights the warp and weft threads separately, `loom.ts` runs it and simulates the pointer pressing on the cloth, and `Silk.tsx` mounts it. Text marked `data-woven` inside the same parent is woven in.
 - `demos/`: one interactive piece per project, chosen in `ProjectDemo.tsx`. The same ones appear on the homepage and the project pages.
 - `sections/`: the homepage, top to bottom.
 
-`src/lib/stage.ts` is the shared canvas helper. It handles sizing, pausing offscreen and colour changes, so each demo only draws.
+Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. `--second` and `--third` are only for demos that need to tell groups apart.
+
+`src/lib/stage.ts` is the shared canvas helper. It handles sizing and pausing offscreen, so each demo only draws.
 
 ## The demos
 
 | Project | What it does | What it is not |
 | --- | --- | --- |
-| Eve Compass | Drag between the teacher and parent screens; one thread for each of the 677 people at the school | Real school data: the screens use a demo school |
+| Eve Compass | Drag between the teacher and parent screens; one line for each of the 677 people at the school | Real school data: the screens use a demo school |
 | Panda robot | A simplified arm follows whatever you draw, using inverse kinematics | The ROS package |
 | Wheelchair | Tilt a hand and see the gesture, the motor command and the chair | The Arduino build or its classifier |
 | ResNet18 & VGG13 | Two tiny networks read a digit as you draw it, one with skip connections and one without | The trained models from the project |
@@ -65,13 +65,9 @@ Projects accept optional `year`, `resultLine` and `media` fields, and roles acce
 
 Comments marked `TODO(...)` identify content awaiting confirmation. Keep drafting notes in comments; the export check rejects visible TODO text.
 
-## Motion, colour and fallbacks
+## Motion and fallbacks
 
-- The footer's Reduce motion button and the operating system setting both stop the cloth, the demos' opening moves and all transitions. The cloth is still drawn, as a still image. The choice is saved as `portfolio-motion-v1`.
-- The chosen colourway is saved as `portfolio-silk-v1`. An inline script in the root layout applies both before first paint.
-- Without WebGL 2 or JavaScript, the silk sections show a gradient with ordinary text. The headings are always real text.
-- The cloth and the canvases pause offscreen. The cloth lowers its resolution if a device cannot keep up.
-- When changing a colourway, check that the small ivory text keeps a contrast of at least 4.5:1 against the brightest folds, on a phone as well as a desktop.
+The only motion is in the demos and small hover changes. The footer's Reduce motion button and the operating system setting both turn off the demos' opening moves and all transitions. The choice is saved as `portfolio-motion-v1`, and an inline script in the root layout applies it before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript.
 
 ## Production metadata
 
@@ -87,9 +83,9 @@ See [the search launch checklist](docs/search-discovery.md) for domain activatio
 
 ## Stack
 
-Next.js, React and TypeScript, with CSS modules and WebGL 2. The font is Ysabeau, self-hosted through `next/font`. There are no animation, 3D or styling libraries.
+Next.js, React and TypeScript, with CSS modules. The font is Instrument Sans, self-hosted through `next/font`. There are no animation, 3D or styling libraries.
 
-`public/social.jpg` is a still of the homepage at 1200 x 630. Replace it if the name, statement or default colourway changes.
+`public/social.jpg` is a still of the homepage at 1200 x 630. Replace it if the name or statement changes.
 
 ## Cloudflare Pages
 

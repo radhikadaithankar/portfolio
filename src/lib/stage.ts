@@ -1,10 +1,9 @@
 "use client";
 
 import { prefersReducedMotion, subscribeMotion } from "./motion-preference";
-import { subscribeSilk } from "./silk-preference";
 
 export type Palette = Record<
-  "ink" | "paper" | "accent" | "second" | "deep" | "zari",
+  "ink" | "paper" | "accent" | "second" | "third" | "deep",
   string
 >;
 
@@ -33,7 +32,7 @@ function readPalette(): Palette {
     accent: read("--accent"),
     second: read("--second"),
     deep: read("--deep"),
-    zari: read("--zari"),
+    third: read("--third"),
   };
 }
 
@@ -50,7 +49,7 @@ export function createStage(
   seen?: () => void,
 ): Stage {
   const ctx = canvas.getContext("2d")!;
-  let palette = readPalette();
+  const palette = readPalette();
   let width = 0;
   let height = 0;
   let visible = false;
@@ -102,10 +101,6 @@ export function createStage(
   resize.observe(canvas);
   near.observe(canvas);
   seenWatch.observe(canvas);
-  const stopSilk = subscribeSilk(() => {
-    palette = readPalette();
-    wake();
-  });
   const stopMotion = subscribeMotion(wake);
 
   return {
@@ -116,7 +111,6 @@ export function createStage(
       resize.disconnect();
       near.disconnect();
       seenWatch.disconnect();
-      stopSilk();
       stopMotion();
     },
   };

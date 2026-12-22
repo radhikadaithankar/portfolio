@@ -1,45 +1,30 @@
 :root {
-  --ink: #14201f;
-  --ink-soft: #46524f;
-  --paper: #f0f2ef;
-  --field: #e2e7e3;
-  --line: #14201f33;
-  --ivory: #fffaee;
-  --zari: #a97c2c;
+  --ink: #0f1c24;
+  --ink-soft: #51606a;
+  --paper: #ffffff;
+  --field: #f2f5f5;
+  --line: #d9e0e2;
+  --deep: #10242e;
+  /* Eve Compass green. The only accent in the interface. */
+  --accent: #1f5c4a;
+  /* Extra colours for the demos, where groups have to be told apart. */
+  --second: #35688f;
+  --third: #a9622f;
+
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0.75rem;
+  --radius-small: 0.5rem;
 
-  /* Set per colourway below. */
-  --accent: #7a1259;
-  --second: #04595c;
-  --deep: #062f31;
-
-  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
-  --chapter: clamp(6rem, 13vw, 12rem);
-  --text-small: 1.0625rem;
-  --text: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
-  --text-lead: clamp(1.5rem, 1.2rem + 1.3vw, 2.375rem);
-  --text-title: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
-  --text-display: clamp(3.1rem, 1.4rem + 7vw, 8rem);
+  --gutter: max(clamp(1.25rem, 4vw, 3rem), (100vw - 77.5rem) / 2);
+  --chapter: clamp(5rem, 9vw, 8rem);
+  --text-small: 0.9375rem;
+  --text: 1.0625rem;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-title: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-section: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-page: clamp(2.6rem, 1.4rem + 5vw, 5.25rem);
 
   color-scheme: light;
-}
-
-[data-silk="pomegranate"] {
-  --accent: #96132f;
-  --second: #8a3f0d;
-  --deep: #3a0a16;
-}
-
-[data-silk="indigo"] {
-  --accent: #842163;
-  --second: #22358f;
-  --deep: #11194a;
-}
-
-[data-silk="leaf"] {
-  --accent: #8e1f49;
-  --second: #315f17;
-  --deep: #18300d;
 }
 
 *,
@@ -61,11 +46,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body), "Gill Sans", Candara, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   font-size: var(--text);
-  font-weight: 460;
-  line-height: 1.5;
-  font-variant-numeric: lining-nums;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
@@ -88,14 +71,14 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 340;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
 p {
-  max-width: 64ch;
+  max-width: 66ch;
   text-wrap: pretty;
 }
 
@@ -121,11 +104,11 @@ a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   transition:
-    text-decoration-color 200ms ease,
-    color 200ms ease;
+    color 160ms ease,
+    text-decoration-color 160ms ease;
 }
 
 a:hover {
@@ -153,12 +136,12 @@ summary::-webkit-details-marker {
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--ivory);
+  color: #fff;
 }
 
 #main:focus {
@@ -181,72 +164,61 @@ summary::-webkit-details-marker {
   top: 0.75rem;
   left: var(--gutter);
   padding: 0.6rem 1rem;
-  background: var(--ivory);
-  color: var(--ink);
+  border-radius: var(--radius-small);
+  background: var(--ink);
+  color: #fff;
   transform: translateY(-200%);
 }
 
 .skip-link:focus {
+  color: #fff;
   transform: none;
 }
 
-/* Cloth sections: light text on silk, with a plain version underneath. */
-.on-silk {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(
-    115deg,
-    var(--deep) 20%,
-    var(--second) 60%,
-    var(--accent) 100%
-  );
-  color: var(--ivory);
-}
-
-.on-silk > canvas {
-  z-index: -1;
-}
-
-/* The plain text stays until the cloth, which carries its own copy, is up. */
-[data-clothed] [data-woven] {
-  color: transparent;
-  transition: color 0s 700ms;
-}
-
-.on-silk a:hover {
-  color: var(--ivory);
-}
-
-.on-silk :focus-visible {
-  outline-color: var(--ivory);
-}
-
-/* Small controls shared by the demos. */
+.button,
 .control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
-  padding: 0.35rem 1.1rem;
   border: 1px solid var(--line);
+  border-radius: var(--radius-small);
   font-size: var(--text-small);
+  font-weight: 540;
+  text-decoration: none;
   transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease;
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
+.button {
+  padding: 0 1.35rem;
+}
+
+.control {
+  padding: 0 1.05rem;
+}
+
+.button:hover,
 .control:hover {
   border-color: var(--ink);
+  color: inherit;
 }
 
-.control[aria-pressed="true"] {
-  background: var(--ink);
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.button.primary:hover {
   border-color: var(--ink);
-  color: var(--paper);
+  background: var(--ink);
 }
 
 .note {
   font-size: var(--text-small);
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 

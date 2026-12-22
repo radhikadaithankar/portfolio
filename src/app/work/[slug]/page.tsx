@@ -6,7 +6,6 @@ import { ProjectVideo } from "@/components/ProjectVideo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StructuredData } from "@/components/StructuredData";
 import { Contact } from "@/components/sections/Contact";
-import { Silk } from "@/components/silk/Silk";
 import { projects, type Project, type ProjectDetail } from "@/data/projects";
 import { company, school } from "@/data/site";
 import { absoluteUrl, projectStructuredData, socialImage } from "@/lib/seo";
@@ -157,9 +156,9 @@ export default async function ProjectPage({ params }: Props) {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <article>
-          <header className={`on-silk ${styles.head}`}>
-            <Silk border={60} />
-            <h1 data-woven>{project.title}</h1>
+          <header className={styles.head}>
+            <Link href="/#projects">All work</Link>
+            <h1>{project.title}</h1>
             <p>{project.caseStudy?.oneLiner ?? project.summary}</p>
           </header>
           <div className={styles.demo}>

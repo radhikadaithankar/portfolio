@@ -44,16 +44,10 @@ export function Projects() {
   return (
     <section id="projects" className={styles.work} aria-labelledby="work-title">
       <div className={styles.intro}>
-        <h2 id="work-title">
-          From a <Link href="#eve-compass">school app</Link> teachers and
-          parents use every day to a{" "}
-          <Link href="#panda-manipulator">robot arm</Link> that draws on its
-          own, I build things end to end: the model, the interface and the
-          workflow around it.
-        </h2>
+        <h2 id="work-title">Selected work</h2>
         <p>
-          Now I do it through {company.name}, starting with problems I can see
-          up close. Everything below is yours to play with.
+          Products, models and machines, each built independently. Every project
+          has a small demo you can try.
         </p>
       </div>
 

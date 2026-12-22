@@ -10,13 +10,15 @@
   width: 2.4rem;
   height: 1.3rem;
   border: 1px solid currentColor;
+  border-radius: 1rem;
 }
 
 .toggle span::after {
   content: "";
   position: absolute;
   inset: 3px auto 3px 3px;
-  width: 1rem;
+  width: 0.9rem;
+  border-radius: 50%;
   background: currentColor;
   opacity: 0.6;
   transition: transform 200ms var(--ease);
