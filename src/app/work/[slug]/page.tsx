@@ -8,7 +8,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { Contact } from "@/components/sections/Contact";
 import { projects, type Project, type ProjectDetail } from "@/data/projects";
 import { company, school } from "@/data/site";
-import { absoluteUrl, projectStructuredData, socialImage } from "@/lib/seo";
+import { absoluteUrl, projectStructuredData, socialImageFor } from "@/lib/seo";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Search results cut descriptions at about 160 characters.
   const full = [project.summary, project.resultLine].filter(Boolean).join(" ");
   const description = full.length <= 165 ? full : project.summary;
+  const socialImage = socialImageFor(project.slug, project.shortTitle);
   return {
     title: `${project.shortTitle} | Radhika Daithankar`,
     description,

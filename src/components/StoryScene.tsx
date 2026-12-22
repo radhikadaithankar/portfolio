@@ -264,7 +264,7 @@ function Bakery() {
         {times(3, (i) => (
           <g key={i} transform={`translate(${170 + i * 230} 0)`}>
             <path d="M-120 420L-26 124H26L120 420Z" fill="url(#lamp)" />
-            <path d="M-1.500 0h3v92h-3z" fill="#5b4334" />
+            <path d="M-1.5 0h3v92h-3z" fill="#5b4334" />
             <path d="M-34 124c0-22 15-34 34-34s34 12 34 34z" fill="#3a271c" />
             <ellipse cx="0" cy="124" rx="34" ry="5" fill="#ffe3b3" />
           </g>
@@ -285,7 +285,7 @@ function Bakery() {
               y="-92"
               width="15"
               height="92"
-              rx="7.500"
+              rx="7.5"
               fill={i % 2 ? "#b8722f" : "#d39250"}
             />
           </g>
@@ -503,9 +503,9 @@ function Evaradh() {
         />
         <rect x="328" y="332" width="144" height="310" rx="20" fill="#f7f6f2" />
         <rect x="342" y="352" width="26" height="26" rx="7" fill="#24473d" />
-        <path d="M355 357l3.500 8 3.500 0-7 8-7-8 3.500 0z" fill={amber} />
+        <path d="M355 357l3.5 8 3.5 0-7 8-7-8 3.5 0z" fill={amber} />
         <rect x="376" y="361" width="62" height="8" rx="4" fill="#10202b" />
-        <rect x="342" y="394" width="88" height="9" rx="4.500" fill="#10202b" />
+        <rect x="342" y="394" width="88" height="9" rx="4.5" fill="#10202b" />
         <rect x="342" y="416" width="116" height="26" rx="8" fill="#24473d" />
         <rect x="342" y="452" width="116" height="34" rx="8" fill="#dfe9e2" />
         <rect x="342" y="496" width="54" height="50" rx="8" fill="#e6ebe6" />
@@ -555,7 +555,7 @@ function Next() {
         />
         <path d="M400 452V318h76v134z" fill="#fff3d9" />
         <path d="M400 318l-46-16v164l46-14z" fill="#2c4d50" />
-        <circle cx="392" cy="388" r="3.500" fill={amber} />
+        <circle cx="392" cy="388" r="3.5" fill={amber} />
         <path
           d="M396 452V314h84v138"
           fill="none"

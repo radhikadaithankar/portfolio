@@ -13,6 +13,9 @@
 /site.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/theme.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /Radhika-Daithankar-CV.pdf
   ! Content-Security-Policy
   Content-Type: application/pdf

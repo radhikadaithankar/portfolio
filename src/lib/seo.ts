@@ -3,6 +3,7 @@ import {
   contact,
   education,
   identity,
+  portrait,
   positioning,
   school,
   toolkit,
@@ -17,12 +18,16 @@ export const absoluteUrl = (path: string) =>
   new URL(path, `${siteOrigin}/`).href;
 export const siteTitle = "Radhika Daithankar | AI Engineer & Evaradh Founder";
 export const siteDescription = positioning.description;
-export const socialImage = {
-  url: absoluteUrl("/social.jpg"),
+/** The link preview for a page: the homepage's, or a project's own. */
+export const socialImageFor = (slug?: string, title?: string) => ({
+  url: absoluteUrl(slug ? `/social/${slug}.jpg` : "/social.jpg"),
   width: 1200,
   height: 630,
-  alt: `Radhika Daithankar. ${positioning.statement}`,
-};
+  alt: title
+    ? `${title}, a project by Radhika Daithankar`
+    : `Radhika Daithankar. ${positioning.statement}`,
+});
+export const socialImage = socialImageFor();
 
 const personId = absoluteUrl("/#person");
 const websiteId = absoluteUrl("/#website");
@@ -57,6 +62,7 @@ export function profileStructuredData() {
         givenName: identity.firstName,
         familyName: identity.lastName,
         url: absoluteUrl("/"),
+        image: absoluteUrl(portrait.src),
         description: siteDescription,
         jobTitle: [
           "AI engineer",

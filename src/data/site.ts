@@ -10,6 +10,9 @@ export const identity = {
   currentRole: "Managing Director, CIS",
 };
 
+/** Radhika's GitHub profile photo, 460 px square. */
+export const portrait = { src: "/images/radhika-daithankar.jpg", size: 460 };
+
 export const contact = {
   email: "radhikadaithankar@gmail.com",
   linkedin: "https://www.linkedin.com/in/radhika-daithankar-5411161b3",

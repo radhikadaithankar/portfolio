@@ -26,11 +26,11 @@ export function ThemeToggle() {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <g className={styles.sun}>
           <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2.5v2.4M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700" />
+          <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" />
         </g>
         <path
           className={styles.moon}
-          d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z"
+          d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"
         />
       </svg>
     </button>

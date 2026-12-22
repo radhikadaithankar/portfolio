@@ -11,7 +11,7 @@ const geist = Geist({
 });
 
 /** Runs before first paint, so saved motion and theme choices apply from the start. */
-const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m,t;try{m=localStorage.getItem("portfolio-motion-v1");t=localStorage.getItem("portfolio-theme-v1")}catch{}d.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full";d.theme=t==="light"?"light":"dark"})()`;
+const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m;try{m=localStorage.getItem("portfolio-motion-v1")}catch{}const t=(document.cookie.match(/(?:^|; )theme=(light|dark)/)||[])[1];d.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full";d.theme=t==="light"?"light":"dark"})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),

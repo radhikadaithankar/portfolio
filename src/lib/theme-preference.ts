@@ -5,7 +5,6 @@ import { prefersReducedMotion } from "./motion-preference";
 
 export type Theme = "dark" | "light";
 
-const key = "portfolio-theme-v1";
 /** Browser bar colour for each theme. Same values as `--paper`. */
 const chrome: Record<Theme, string> = { dark: "#080d10", light: "#f3f6f4" };
 const listeners = new Set<() => void>();
@@ -30,11 +29,12 @@ export function syncBrowserBar() {
 
 function apply(theme: Theme) {
   document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem(key, theme);
-  } catch {
-    /* The choice still works for this visit. */
-  }
+  // A cookie, not localStorage, so that cv.radhikakd.com opens in the same
+  // theme. cv-site/theme.js reads it and cv-site/site.js writes it.
+  const shared = location.hostname.endsWith("radhikakd.com")
+    ? "; domain=radhikakd.com; secure"
+    : "";
+  document.cookie = `theme=${theme}; path=/; max-age=31536000; samesite=lax${shared}`;
   syncBrowserBar();
   listeners.forEach((listener) => listener());
 }

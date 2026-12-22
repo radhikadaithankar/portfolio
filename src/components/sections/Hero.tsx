@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { company, identity, positioning, school } from "@/data/site";
+import { company, identity, portrait, positioning, school } from "@/data/site";
 import { HeroScreens } from "../HeroScreens";
 import styles from "./Hero.module.css";
 
@@ -12,7 +13,17 @@ export function Hero() {
         <HeroScreens />
       </section>
       <section className={styles.intro} aria-label="Introduction">
-        <p className={styles.supporting}>{positioning.supporting}</p>
+        <div>
+          <Image
+            className={styles.portrait}
+            src={portrait.src}
+            alt={identity.fullName}
+            width={portrait.size}
+            height={portrait.size}
+            sizes="(max-width: 900px) 5.5rem, 7.5rem"
+          />
+          <p className={styles.supporting}>{positioning.supporting}</p>
+        </div>
         <div className={styles.facts}>
           <dl>
             <div>

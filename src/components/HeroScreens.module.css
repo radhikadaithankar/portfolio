@@ -104,13 +104,28 @@
     rotate(3deg);
 }
 
+/* Phones: the arm and the digits sit under the two phones, tucked behind them. */
 @media (max-width: 700px) {
   .stage {
     --phone: 43vw;
+    height: calc(var(--phone) * 2.42 + 31vw);
   }
 
   .panel {
-    display: none;
+    top: auto;
+    bottom: 0;
+    width: 47vw;
+    border-radius: 0.9rem;
+  }
+
+  .arm {
+    left: 2vw;
+    transform: perspective(900px) rotateY(16deg) rotate(-2deg);
+  }
+
+  .digits {
+    right: 2vw;
+    transform: perspective(900px) rotateY(-16deg) rotate(2deg);
   }
 
   .stage::before {

@@ -22,14 +22,14 @@ npm run start
 
 Content, in `src/data/`:
 
-- `site.ts`: identity, contact, roles, education and the toolkit. 
+- `site.ts`: identity, portrait, contact, roles, education and the toolkit. The portrait is `public/images/radhika-daithankar.jpg`, Radhika's GitHub profile photo.
 - `projects.ts`: project facts, the Eve Compass case study and the notebooks.
 - `journey.ts`: the six chapters of the story. Unreleased ideas stay labelled as explorations.
 - `faq.ts`: the quick answers, also used for structured data.
 
 Interface, in `src/components/`:
 
-- `HeroScreens.tsx`: the opening scene. The robot arm and the generated digits are the real demos in `backdrop` mode, and the screens lean towards the pointer.
+- `HeroScreens.tsx`: the opening scene. The robot arm and the generated digits are the real demos in `backdrop` mode, and the screens lean towards the pointer. On phones the two sit under the app screens.
 - `demos/`: one interactive piece per project, chosen in `ProjectDemo.tsx`. The same ones appear on the homepage and the project pages.
 - `StoryScene.tsx`: the six illustrations in My story, drawn as SVG layers that drift apart on scroll.
 - `Skills.tsx`: the tool tiles. Give each new toolkit item an entry in `src/data/skill-icons.ts`.
@@ -41,13 +41,13 @@ Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. 
 
 ## The demos
 
-| Project | What it does | What it is not |
-| --- | --- | --- |
-| Eve Compass | Drag between the teacher and parent screens | Real school data: the screens use a demo school |
-| Panda robot | A simplified arm follows whatever you draw, using inverse kinematics | The ROS package |
-| Wheelchair | Tilt a hand and see the gesture, the motor command and the chair | The Arduino build or its classifier |
-| ResNet18 & VGG13 | Two tiny networks read a digit as you draw it, one with skip connections and one without | The trained models from the project |
-| GAN | Scrub from noise to digits through 100 epochs | Output saved from the original notebook |
+| Project          | What it does                                                                             | What it is not                                  |
+| ---------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Eve Compass      | Drag between the teacher and parent screens                                              | Real school data: the screens use a demo school |
+| Panda robot      | A simplified arm follows whatever you draw, using inverse kinematics                     | The ROS package                                 |
+| Wheelchair       | Tilt a hand and see the gesture, the motor command and the chair                         | The Arduino build or its classifier             |
+| ResNet18 & VGG13 | Two tiny networks read a digit as you draw it, one with skip connections and one without | The trained models from the project             |
+| GAN              | Scrub from noise to digits through 100 epochs                                            | Output saved from the original notebook         |
 
 Each demo says this on the page too. Keep those notes when changing the copy.
 
@@ -70,7 +70,7 @@ Comments marked `TODO(...)` identify content awaiting confirmation. Keep draftin
 
 ## Themes
 
-Dark is the default. The switch in the header changes to light and saves the choice as `portfolio-theme-v1`. The site does not follow the device's light or dark setting.
+Dark is the default. The switch in the header changes to light and saves the choice in a `theme` cookie. The cookie is set for `radhikakd.com` and its subdomains, so the CV site opens in the same theme. The site does not follow the device's light or dark setting.
 
 Every colour that differs between themes is a token in `src/app/globals.css`: the dark value in `:root` and the light value under `[data-theme="light"]`. Add a colour as a pair in both places, not as a value in a component. The canvas demos read the same tokens through `src/lib/stage.ts` and repaint when the theme changes. The story illustrations and the social image are pictures and stay the same in both themes.
 
@@ -96,7 +96,7 @@ See [the search launch checklist](docs/search-discovery.md) for domain activatio
 
 Next.js, React and TypeScript, with CSS modules. The font is Geist, self-hosted through `next/font`. There are no animation, 3D or styling libraries.
 
-`public/social.jpg` is a still of the homepage at 1200 x 630. Replace it if the name or statement changes.
+`public/social.jpg` is the link preview for the homepage: a still of it at 1200 x 630. Each project has its own in `public/social/<slug>.jpg`, a capture of the top of its page in the dark theme with the site header hidden. Replace them when a name, statement or demo changes.
 
 ## Cloudflare Pages
 
@@ -118,7 +118,7 @@ The `www` hostname redirects to the root domain with status 301, preserving path
 
 ## CV subdomain
 
-`https://cv.radhikakd.com/` serves a responsive web CV through a separate static Pages project, `radhikakd-cv`. The portfolio's CV navigation link opens it in a new browser tab. Experience, education, projects and skills are semantic HTML in `cv-site/index.html`. Styles and print rules live in `cv-site/styles.css`; `site.js` adds section highlighting and the print button. It keeps its own fonts and colours, from the portfolio's earlier design. The original PDF remains available as a download.
+`https://cv.radhikakd.com/` serves a responsive web CV through a separate static Pages project, `radhikakd-cv`. The portfolio's CV navigation link opens it in a new browser tab. Experience, education, projects and skills are semantic HTML in `cv-site/index.html`. Styles and print rules live in `cv-site/styles.css`; `site.js` adds section highlighting and the print button. It uses the portfolio's font, colours and two themes. `cv-site/styles.css` repeats the colour tokens from `src/app/globals.css`, so change both together. `theme.js` reads the shared `theme` cookie before first paint, and `site.js` holds the switch. Print is always black on white. The original PDF remains available as a download.
 
 To update the web CV, edit its HTML content. Print CV prints this current web content; Original PDF downloads the supplied document, which is maintained separately. To update that document, replace `cv-site/Radhika-Daithankar-CV.pdf`, keeping its filename. Publish the CV separately:
 
