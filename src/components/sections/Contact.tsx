@@ -10,7 +10,9 @@ export function Contact() {
       className={styles.contact}
       aria-labelledby="contact-title"
     >
-      <h2 id="contact-title">Have something in mind?</h2>
+      <h2 id="contact-title" className="lit">
+        Have something in mind?
+      </h2>
       <p className={styles.email}>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <CopyEmail email={contact.email} />

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { education, roles, toolkit } from "@/data/site";
+import { education, roles } from "@/data/site";
+import { Skills } from "../Skills";
 import styles from "./Experience.module.css";
 
 export function Experience() {
@@ -58,20 +59,7 @@ export function Experience() {
       </ul>
 
       <h2>Skills</h2>
-      <dl className={styles.skills}>
-        {toolkit.map((set) => (
-          <div key={set.group}>
-            <dt>{set.group}</dt>
-            <dd>
-              <ul>
-                {set.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <Skills />
     </section>
   );
 }

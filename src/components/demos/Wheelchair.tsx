@@ -201,7 +201,7 @@ export function Wheelchair() {
 
       ctx.lineWidth = 0.028;
       for (const table of tables) {
-        ctx.fillStyle = palette.paper;
+        ctx.fillStyle = "#24363d";
         ctx.strokeStyle = palette.ink;
         ctx.beginPath();
         ctx.arc(table.x, table.y, table.r, 0, Math.PI * 2);
@@ -301,7 +301,7 @@ export function Wheelchair() {
   const now = gestures[gesture];
   return (
     <figure>
-      <div className={styles.drive}>
+      <div className={`scene ${styles.drive}`}>
         <canvas ref={canvasRef} className={styles.floor} aria-hidden="true" />
         <div className={styles.glove}>
           <div

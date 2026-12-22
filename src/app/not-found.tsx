@@ -13,7 +13,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main id="main" className={styles.page}>
-        <h1>This page isn’t here.</h1>
+        <h1 className="lit">This page isn’t here.</h1>
         <p>
           The link may be old. <Link href="/#projects">See the projects</Link>{" "}
           or <Link href="/">go to the homepage</Link>.

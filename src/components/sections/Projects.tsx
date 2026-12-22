@@ -1,8 +1,12 @@
 import Link from "next/link";
-import { notebooks, projects, type Project } from "@/data/projects";
+import {
+  notebooks,
+  projects,
+  schoolNumbers,
+  type Project,
+} from "@/data/projects";
 import { company, contact, school } from "@/data/site";
 import { ProjectDemo } from "../ProjectDemo";
-import { SchoolCloth } from "../demos/SchoolCloth";
 import styles from "./Projects.module.css";
 
 const find = (slug: string) =>
@@ -56,8 +60,25 @@ export function Projects() {
           <About project={compass} />
           <ProjectDemo kind={compass.visual} />
         </div>
-        <SchoolCloth />
-        <p className={styles.measured}>{compass.caseStudy?.measurableResult}</p>
+        <div className={`scene ${styles.numbers}`}>
+          <dl className={styles.activity}>
+            {schoolNumbers.activity.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd className="lit">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <dl className={styles.people}>
+            {schoolNumbers.people.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="note">{schoolNumbers.period}</p>
+        </div>
         <p className={styles.more}>
           <a href={school.url} target="_blank" rel="noopener noreferrer">
             Visit the school website
@@ -68,21 +89,12 @@ export function Projects() {
         </p>
       </article>
 
-      {["panda-manipulator", "gesture-wheelchair"].map((slug) => (
-        <article key={slug} id={slug} className={styles.wide}>
-          <About project={find(slug)} />
-          <ProjectDemo kind={find(slug).visual} />
+      {projects.slice(1).map((project) => (
+        <article key={project.slug} id={project.slug} className={styles.wide}>
+          <About project={project} />
+          <ProjectDemo kind={project.visual} />
         </article>
       ))}
-
-      <div className={styles.pair}>
-        {["image-classification", "generative-networks"].map((slug) => (
-          <article key={slug} id={slug}>
-            <ProjectDemo kind={find(slug).visual} />
-            <About project={find(slug)} />
-          </article>
-        ))}
-      </div>
 
       <div className={styles.notebooks}>
         <h3>Notebooks</h3>

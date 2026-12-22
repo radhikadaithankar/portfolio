@@ -44,12 +44,20 @@ export type Project = {
   visual: "school" | "networks" | "gan" | "robot" | "gesture";
 };
 
-/** Who Eve Compass serves at Chintamani. Same totals as `resultLine` below. */
-export const schoolPeople = [
-  { label: "teachers", count: 28 },
-  { label: "students", count: 290 },
-  { label: "parents", count: 359 },
-];
+/** Eve Compass in numbers. Same totals as its `resultLine` and `measurableResult`. */
+export const schoolNumbers = {
+  period: "20 July to 29 October 2026, across 59 school days",
+  activity: [
+    { value: "18,038", label: "notifications sent to parents" },
+    { value: "7,162", label: "attendance marks recorded by teachers" },
+  ],
+  people: [
+    { value: "359", label: "parents" },
+    { value: "290", label: "students" },
+    { value: "28", label: "teachers" },
+    { value: "20", label: "classes" },
+  ],
+};
 
 // Project facts were checked against Radhika's supplied CV. On 28 September
 // 2026, she confirmed sole authorship of all five projects, including both

@@ -7,6 +7,10 @@ import styles from "./demos.module.css";
 
 const { frames, losses } = history as { frames: number[]; losses: number[][] };
 const side = 140;
+const tile = 28;
+/** Space between samples, in sample pixels. */
+const gap = 3;
+const shown = side + gap * 4;
 const last = frames.length - 1;
 /** The slider moves evenly through the saved grids, which crowd the early epochs. */
 const place = (epoch: number) => {
@@ -26,11 +30,13 @@ const path = (column: number) =>
     .join("");
 const paths = [path(1), path(0)];
 
-const channel = (hex: string) =>
-  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** Dark, middle and bright tones for the samples. */
+const low = [19, 32, 37];
+const mid = [71, 153, 126];
+const high = [255, 255, 255];
 
 /** The 5 x 5 sample grid at each stage of training, from noise to digits. */
-export function GanScrubber() {
+export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sheet = useRef<Uint8ClampedArray | null>(null);
   const step = useRef(0);
@@ -42,24 +48,28 @@ export function GanScrubber() {
     const pixels = sheet.current;
     if (!canvas || !pixels) return;
     const ctx = canvas.getContext("2d")!;
-    const image = ctx.createImageData(side, side);
+    const image = ctx.createImageData(shown, shown);
     const from = Math.floor(step.current);
     const mix = step.current - from;
-    const a = from * side * side * 4;
-    const b = Math.min(last, from + 1) * side * side * 4;
-    const css = getComputedStyle(document.documentElement);
-    const low = channel(css.getPropertyValue("--deep").trim());
-    const high = [255, 255, 255];
-    const mid = channel(css.getPropertyValue("--second").trim());
-    for (let i = 0; i < side * side * 4; i += 4) {
-      const v = (pixels[a + i] * (1 - mix) + pixels[b + i] * mix) / 255;
-      for (let c = 0; c < 3; c++)
-        image.data[i + c] =
-          v < 0.5
-            ? low[c] + (mid[c] - low[c]) * v * 2
-            : mid[c] + (high[c] - mid[c]) * (v * 2 - 1);
-      image.data[i + 3] = 255;
-    }
+    const a = from * side * side;
+    const b = Math.min(last, from + 1) * side * side;
+    for (let y = 0; y < side; y++)
+      for (let x = 0; x < side; x++) {
+        const i = y * side + x;
+        const v =
+          (pixels[(a + i) * 4] * (1 - mix) + pixels[(b + i) * 4] * mix) / 255;
+        const to =
+          ((y + Math.floor(y / tile) * gap) * shown +
+            x +
+            Math.floor(x / tile) * gap) *
+          4;
+        for (let c = 0; c < 3; c++)
+          image.data[to + c] =
+            v < 0.5
+              ? low[c] + (mid[c] - low[c]) * v * 2
+              : mid[c] + (high[c] - mid[c]) * (v * 2 - 1);
+        image.data[to + 3] = 255;
+      }
     ctx.putImageData(image, 0, 0);
   }
 
@@ -120,6 +130,11 @@ export function GanScrubber() {
     };
   }, []);
 
+  if (backdrop)
+    return (
+      <canvas ref={canvasRef} width={shown} height={shown} aria-hidden="true" />
+    );
+
   const from = Math.floor(value);
   const epoch = Math.round(
     frames[from] +
@@ -127,50 +142,58 @@ export function GanScrubber() {
   );
   return (
     <figure>
-      <canvas
-        ref={canvasRef}
-        width={side}
-        height={side}
-        className={styles.samples}
-        role="img"
-        aria-label={`Twenty-five generated images after epoch ${epoch} of 100.`}
-      />
-      <div className={styles.epochs}>
-        <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d={paths[0]} stroke="var(--accent)" />
-          <path d={paths[1]} stroke="var(--second)" />
-          <path
-            d={`M${(value / last) * 100} 0V60`}
-            stroke="var(--ink)"
-            style={{ strokeWidth: 1 }}
+      <div className={`scene ${styles.split}`}>
+        <div className={styles.board}>
+          <canvas
+            ref={canvasRef}
+            width={shown}
+            height={shown}
+            className={styles.samples}
+            role="img"
+            aria-label={`Twenty-five generated images after epoch ${epoch} of 100.`}
           />
-        </svg>
-        <input
-          type="range"
-          min={0}
-          max={last}
-          step="any"
-          value={value}
-          aria-label="Training progress"
-          aria-valuetext={`Epoch ${epoch} of 100`}
-          onChange={(event) => {
-            taken.current = true;
-            step.current = Number(event.target.value);
-            setValue(step.current);
-            paint();
-          }}
-        />
-        <p className={styles.legend}>
-          <strong>
-            {epoch === 0 ? "Untrained: only noise" : `Epoch ${epoch} of 100`}
-          </strong>
-          <span style={{ "--own": "var(--accent)" } as CSSProperties}>
-            Generator loss
-          </span>
-          <span style={{ "--own": "var(--second)" } as CSSProperties}>
-            Discriminator loss
-          </span>
-        </p>
+        </div>
+        <div className={styles.epochs}>
+          <p className={styles.epoch}>
+            Epoch <strong>{epoch}</strong> <span>of 100</span>
+          </p>
+          <svg
+            viewBox="0 0 100 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d={paths[0]} stroke="var(--accent)" />
+            <path d={paths[1]} stroke="var(--second)" />
+            <path
+              d={`M${(value / last) * 100} 0V60`}
+              stroke="var(--ink)"
+              style={{ strokeWidth: 1 }}
+            />
+          </svg>
+          <input
+            type="range"
+            min={0}
+            max={last}
+            step="any"
+            value={value}
+            aria-label="Training progress"
+            aria-valuetext={`Epoch ${epoch} of 100`}
+            onChange={(event) => {
+              taken.current = true;
+              step.current = Number(event.target.value);
+              setValue(step.current);
+              paint();
+            }}
+          />
+          <p className={styles.legend}>
+            <span style={{ "--own": "var(--accent)" } as CSSProperties}>
+              Generator loss
+            </span>
+            <span style={{ "--own": "var(--second)" } as CSSProperties}>
+              Discriminator loss
+            </span>
+          </p>
+        </div>
       </div>
       <figcaption className={styles.caption}>
         <p className="note">

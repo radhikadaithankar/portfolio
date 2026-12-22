@@ -16,6 +16,7 @@ const pen = 0.42;
 const reach = { x: 1.72, near: -0.78, far: 0.78 };
 
 const white = "#ffffff";
+const steel = "#21343a";
 /** The accent, light enough to read on the dark table. */
 const ink = "#74d3ac";
 
@@ -122,8 +123,11 @@ const shapes: { name: string; at: (t: number) => Point }[] = [
 const trace = (shape: (typeof shapes)[number]): Point[] =>
   Array.from({ length: 361 }, (_, i) => shape.at(i / 360));
 
-/** Draw on the table and the arm follows with the pen. */
-export function ArmDraw() {
+/**
+ * Draw on the table and the arm follows with the pen. As a `backdrop` it is
+ * scenery: only the canvas, drawing one shape after another.
+ */
+export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
   const strokes = useRef<Point[][]>([]);
@@ -141,6 +145,9 @@ export function ArmDraw() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+
+    let encore: ReturnType<typeof setTimeout> | undefined;
+    let turn = 1;
 
     /** Moves the tip along the strokes. Returns true while there is work left. */
     function advance(dt: number, still: boolean) {
@@ -188,7 +195,7 @@ export function ArmDraw() {
       return !still;
     }
 
-    function draw({ ctx, width, height, dt, palette, still }: Scene) {
+    function draw({ ctx, width, height, dt, still }: Scene) {
       const busy = advance(dt, still);
       const at = (p: Vec) => project(p, width, height);
       const line = (points: Vec[]) => {
@@ -255,7 +262,7 @@ export function ArmDraw() {
 
       const limb = (a: Vec, b: Vec, thick: number) => {
         for (const [color, extra] of [
-          [palette.ink, 2.4],
+          [steel, 2.4],
           [white, 0],
         ] as const) {
           ctx.strokeStyle = color;
@@ -266,7 +273,7 @@ export function ArmDraw() {
       };
       const joint = (p: Vec, radius: number) => {
         const [x, y] = at(p);
-        ctx.fillStyle = palette.ink;
+        ctx.fillStyle = steel;
         ctx.beginPath();
         ctx.arc(x, y, radius * size, 0, Math.PI * 2);
         ctx.fill();
@@ -277,7 +284,7 @@ export function ArmDraw() {
       };
       const [foot, shoulder, elbow, wrist, end] = joints;
       const [fx, fy, fs] = at(foot);
-      ctx.fillStyle = palette.ink;
+      ctx.fillStyle = steel;
       ctx.beginPath();
       ctx.ellipse(fx, fy, fs * 0.27, fs * 0.17, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -293,14 +300,24 @@ export function ArmDraw() {
       ctx.lineWidth = Math.max(2, size * 0.034);
       line([hand, end]);
       ctx.stroke();
+      if (backdrop && !busy && !still && strokes.current.length && !encore)
+        encore = setTimeout(() => {
+          encore = undefined;
+          set([trace(shapes[++turn % shapes.length])]);
+        }, 1800);
       return busy;
     }
 
     stage.current = createStage(canvas, draw, () => {
       if (!strokes.current.length) set([trace(shapes[1])]);
     });
-    return () => stage.current?.destroy();
-  }, []);
+    return () => {
+      clearTimeout(encore);
+      stage.current?.destroy();
+    };
+  }, [backdrop]);
+
+  if (backdrop) return <canvas ref={canvasRef} aria-hidden="true" />;
 
   function locate(event: PointerEvent<HTMLCanvasElement>): Point {
     const box = event.currentTarget.getBoundingClientRect();
@@ -316,7 +333,7 @@ export function ArmDraw() {
     <figure>
       <canvas
         ref={canvasRef}
-        className={styles.table}
+        className={`scene ${styles.table}`}
         role="img"
         aria-label="A simplified robot arm at a table, drawing the chosen shape with a pen."
         onPointerDown={(event) => {

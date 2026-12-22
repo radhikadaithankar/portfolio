@@ -22,7 +22,13 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 8.4;
-  background: var(--deep);
+  border: 1px solid var(--line);
+  background: radial-gradient(
+    75% 90% at 50% 62%,
+    #1c4a43,
+    #11292b 48%,
+    var(--deep)
+  );
   border-radius: var(--radius);
   cursor: crosshair;
   touch-action: none;
@@ -34,6 +40,7 @@
     width: calc(100% + 2 * var(--gutter));
     max-width: none;
     margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
     border-radius: 0;
   }
 }
@@ -44,7 +51,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
   overflow: hidden;
   border-radius: var(--radius);
-  background: var(--field);
+  border: 1px solid var(--line);
+  background: radial-gradient(70% 100% at 36% 50%, #1a2a31, var(--field));
 }
 
 .floor {
@@ -81,7 +89,7 @@
 }
 
 .hand {
-  stroke: var(--ink);
+  stroke: var(--paper);
   stroke-width: 4;
 }
 
@@ -91,12 +99,12 @@
 
 .sensor {
   stroke: none;
-  fill: var(--accent);
+  fill: #1f8a66;
 }
 
 .wire {
   fill: none;
-  stroke: var(--accent);
+  stroke: #1f8a66;
   stroke-width: 3;
 }
 
@@ -173,92 +181,140 @@
   }
 }
 
-/* Digits */
-.digits {
+/* Digits and samples: a square board beside its readings. */
+.split {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(1rem, 2vw, 2rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(
+    70% 110% at 20% 50%,
+    #1c4a43,
+    #11292b 50%,
+    var(--field)
+  );
+}
+
+.board {
+  position: relative;
+  border-right: 1px solid var(--line);
+}
+
+.board button {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: var(--field);
 }
 
 .slate {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  border-radius: var(--radius);
-  background: var(--field);
   cursor: crosshair;
   touch-action: none;
 }
 
-.guesses {
+.samples {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  image-rendering: pixelated;
+}
+
+.guesses,
+.epochs {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .guess {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: end;
-  font-size: var(--text-small);
-  line-height: 1.25;
+  gap: 1rem;
 }
 
 .guess > strong {
   min-width: 1ch;
-  font-size: clamp(2.75rem, 4vw, 3.75rem);
-  font-weight: 560;
-  line-height: 0.85;
+  font-size: clamp(3.5rem, 5.5vw, 5.25rem);
+  font-weight: 520;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-align: right;
   color: var(--own);
 }
 
+/* Each bar stands on a rule and grows with the network's confidence. */
 .bars {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  gap: 3px;
-  margin-top: 0.6rem;
+  gap: clamp(0.25rem, 0.8vw, 0.75rem);
 }
 
 .bars li {
   text-align: center;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.bars li[data-best] {
+  font-weight: 600;
+  color: var(--own);
 }
 
 .bars i {
   display: block;
-  height: 3.25rem;
-  background:
-    linear-gradient(var(--own), var(--own)) bottom / 100% calc(var(--p) * 100%)
-      no-repeat,
-    var(--field);
+  height: 3.5rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 2px solid rgb(255 255 255 / 0.22);
+  background: linear-gradient(var(--own), var(--own)) bottom / 100%
+    calc(var(--p) * 100%) no-repeat;
   transition: background-size 180ms ease;
 }
 
-/* GAN */
-.samples {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: var(--radius);
-  background: var(--deep);
-  image-rendering: pixelated;
+.bars li[data-best] i {
+  border-color: var(--own);
 }
 
 .epochs {
-  position: relative;
-  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.epoch {
+  margin-bottom: 1rem;
+  font-size: var(--text-lead);
+  color: var(--ink-soft);
+}
+
+.epoch strong {
+  display: inline-block;
+  min-width: 1.9ch;
+  padding: 0 0.1em;
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
+  font-weight: 520;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
 }
 
 .epochs svg {
   width: 100%;
-  height: 4.5rem;
+  height: clamp(5rem, 10vw, 8.5rem);
   overflow: visible;
 }
 
 .epochs path {
   fill: none;
-  stroke-width: 1.75;
+  stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 
@@ -273,9 +329,9 @@
 .legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1.5rem;
+  gap: 0 2rem;
   font-size: var(--text-small);
+  color: var(--ink-soft);
 }
 
 .legend span::before {
@@ -283,13 +339,18 @@
   display: inline-block;
   width: 1.1rem;
   height: 2px;
-  margin-right: 0.45rem;
+  margin-right: 0.5rem;
   vertical-align: 0.28em;
   background: var(--own);
 }
 
-@media (max-width: 480px) {
-  .digits {
+@media (max-width: 800px) {
+  .split {
     grid-template-columns: 1fr;
+  }
+
+  .board {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 }

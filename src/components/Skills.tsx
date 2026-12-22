@@ -1,0 +1,42 @@
+import { skillIcons } from "@/data/skill-icons";
+import { toolkit } from "@/data/site";
+import { Spotlight } from "./Spotlight";
+import styles from "./Skills.module.css";
+
+export function Skills() {
+  return (
+    <Spotlight className={styles.skills}>
+      {toolkit.map((set) => (
+        <section key={set.group}>
+          <h3>{set.group}</h3>
+          <ul>
+            {set.items.map((item) => {
+              const icon = skillIcons[item];
+              return (
+                <li key={item}>
+                  {icon && (
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      {icon.fill ? (
+                        <path d={icon.fill} fill="currentColor" />
+                      ) : (
+                        <path
+                          d={icon.stroke}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      )}
+                    </svg>
+                  )}
+                  {item}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </Spotlight>
+  );
+}

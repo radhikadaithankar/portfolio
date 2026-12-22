@@ -1,0 +1,33 @@
+.scene {
+  width: 100%;
+  height: 100%;
+}
+
+@supports (animation-timeline: view()) {
+  :global(html[data-motion="full"]) :is(.far, .mid, .near) {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+
+  .far {
+    --drift: -26px;
+  }
+
+  .mid {
+    --drift: 8px;
+  }
+
+  .near {
+    --drift: 34px;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 var(--drift);
+  }
+
+  to {
+    translate: 0 calc(var(--drift) * -1);
+  }
+}

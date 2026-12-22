@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { identity } from "@/data/site";
 import { siteOrigin, siteTitle, siteDescription, socialImage } from "@/lib/seo";
 
-const instrumentSans = Instrument_Sans({
+const geist = Geist({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#080d10",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={instrumentSans.variable}
+      className={geist.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyMotion }} />

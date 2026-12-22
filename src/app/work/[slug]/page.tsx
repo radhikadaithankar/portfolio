@@ -133,12 +133,6 @@ function ProductStory({ project }: { project: Project }) {
   );
 }
 
-const demoWidth: Partial<Record<Project["visual"], string>> = {
-  school: styles.narrow,
-  networks: styles.narrow,
-  gan: styles.square,
-};
-
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const index = projects.findIndex((project) => project.slug === slug);
@@ -158,11 +152,15 @@ export default async function ProjectPage({ params }: Props) {
         <article>
           <header className={styles.head}>
             <Link href="/#projects">All work</Link>
-            <h1>{project.title}</h1>
+            <h1 className="lit">{project.title}</h1>
             <p>{project.caseStudy?.oneLiner ?? project.summary}</p>
           </header>
           <div className={styles.demo}>
-            <div className={demoWidth[project.visual]}>
+            <div
+              className={
+                project.visual === "school" ? styles.narrow : undefined
+              }
+            >
               <ProjectDemo kind={project.visual} />
             </div>
           </div>

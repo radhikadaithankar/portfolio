@@ -1,6 +1,6 @@
 # Radhika Daithankar's portfolio
 
-A plain, professional layout: white pages, navy text, Eve Compass green as the one accent, and Instrument Sans throughout. The interest comes from the projects, and each one has a small demo to try.
+A dark, cinematic site: near-black pages, one mint accent, Geist throughout, and a green stage light behind the project screens. The opening scene shows real projects running, and each project below has a demo to try.
 
 ## Run locally
 
@@ -29,10 +29,13 @@ Content, in `src/data/`:
 
 Interface, in `src/components/`:
 
+- `HeroScreens.tsx`: the opening scene. The robot arm and the generated digits are the real demos in `backdrop` mode, and the screens lean towards the pointer.
 - `demos/`: one interactive piece per project, chosen in `ProjectDemo.tsx`. The same ones appear on the homepage and the project pages.
+- `StoryScene.tsx`: the six illustrations in My story, drawn as SVG layers that drift apart on scroll.
+- `Skills.tsx`: the tool tiles. Give each new toolkit item an entry in `src/data/skill-icons.ts`.
 - `sections/`: the homepage, top to bottom.
 
-Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. `--second` and `--third` are only for demos that need to tell groups apart.
+Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. `--second` and `--third` are only for demos that need to tell groups apart, and `--glow` is the stage light.
 
 `src/lib/stage.ts` is the shared canvas helper. It handles sizing and pausing offscreen, so each demo only draws.
 
@@ -40,7 +43,7 @@ Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. 
 
 | Project | What it does | What it is not |
 | --- | --- | --- |
-| Eve Compass | Drag between the teacher and parent screens; one line for each of the 677 people at the school | Real school data: the screens use a demo school |
+| Eve Compass | Drag between the teacher and parent screens | Real school data: the screens use a demo school |
 | Panda robot | A simplified arm follows whatever you draw, using inverse kinematics | The ROS package |
 | Wheelchair | Tilt a hand and see the gesture, the motor command and the chair | The Arduino build or its classifier |
 | ResNet18 & VGG13 | Two tiny networks read a digit as you draw it, one with skip connections and one without | The trained models from the project |
@@ -61,13 +64,13 @@ python scripts/train/gan.py <mnist folder> <output folder>
 
 ## Updating project evidence
 
-Projects accept optional `year`, `resultLine` and `media` fields, and roles accept an optional `impact` line. Leave unknown values undefined and the page omits them. Use verified outcomes, and include a baseline, period and source with any measured result. `schoolPeople` in `projects.ts` must match the totals in Eve Compass's `resultLine`.
+Projects accept optional `year`, `resultLine` and `media` fields, and roles accept an optional `impact` line. Leave unknown values undefined and the page omits them. Use verified outcomes, and include a baseline, period and source with any measured result. `schoolNumbers` in `projects.ts` must match the totals in Eve Compass's `resultLine` and `measurableResult`.
 
 Comments marked `TODO(...)` identify content awaiting confirmation. Keep drafting notes in comments; the export check rejects visible TODO text.
 
 ## Motion and fallbacks
 
-The only motion is in the demos and small hover changes. The footer's Reduce motion button and the operating system setting both turn off the demos' opening moves and all transitions. The choice is saved as `portfolio-motion-v1`, and an inline script in the root layout applies it before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript.
+The opening scene rises into the light, the screens follow the pointer, and each demo brightens as it scrolls into view. The footer's Reduce motion button and the operating system setting both turn all of this off, along with the demos' opening moves. The choice is saved as `portfolio-motion-v1`, and an inline script in the root layout applies it before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript.
 
 ## Production metadata
 
@@ -83,7 +86,7 @@ See [the search launch checklist](docs/search-discovery.md) for domain activatio
 
 ## Stack
 
-Next.js, React and TypeScript, with CSS modules. The font is Instrument Sans, self-hosted through `next/font`. There are no animation, 3D or styling libraries.
+Next.js, React and TypeScript, with CSS modules. The font is Geist, self-hosted through `next/font`. There are no animation, 3D or styling libraries.
 
 `public/social.jpg` is a still of the homepage at 1200 x 630. Replace it if the name or statement changes.
 

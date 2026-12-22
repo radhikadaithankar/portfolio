@@ -129,28 +129,33 @@ export function DigitPad() {
 
   return (
     <figure>
-      <div className={styles.digits}>
-        <canvas
-          ref={canvasRef}
-          className={styles.slate}
-          role="img"
-          aria-label="Drawing area for a digit from 0 to 9."
-          onPointerDown={(event) => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            if (untouched.current) clear();
-            drawing.current = true;
-            strokes.current.push([locate(event)]);
-            stage.current?.wake();
-          }}
-          onPointerMove={(event) => {
-            if (!drawing.current) return;
-            strokes.current.at(-1)!.push(locate(event));
-            stage.current?.wake();
-            read();
-          }}
-          onPointerUp={finish}
-          onPointerCancel={finish}
-        />
+      <div className={`scene ${styles.split}`}>
+        <div className={styles.board}>
+          <canvas
+            ref={canvasRef}
+            className={styles.slate}
+            role="img"
+            aria-label="Drawing area for a digit from 0 to 9."
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              if (untouched.current) clear();
+              drawing.current = true;
+              strokes.current.push([locate(event)]);
+              stage.current?.wake();
+            }}
+            onPointerMove={(event) => {
+              if (!drawing.current) return;
+              strokes.current.at(-1)!.push(locate(event));
+              stage.current?.wake();
+              read();
+            }}
+            onPointerUp={finish}
+            onPointerCancel={finish}
+          />
+          <button type="button" className="control" onClick={clear}>
+            Clear
+          </button>
+        </div>
         <div className={styles.guesses}>
           {["residual", "sequential"].map((name, index) => {
             const scores = results?.[index];
@@ -171,6 +176,7 @@ export function DigitPad() {
                   {Array.from({ length: 10 }, (_, digit) => (
                     <li
                       key={digit}
+                      data-best={digit === best || undefined}
                       style={{ "--p": scores?.[digit] ?? 0 } as CSSProperties}
                     >
                       <i />
@@ -189,9 +195,6 @@ export function DigitPad() {
             ? "The networks could not load. The project page explains the comparison."
             : "Draw a digit. These two tiny networks were trained for this page and run in your browser. They are not the ResNet18 and VGG13 from the project."}
         </p>
-        <button type="button" className="control" onClick={clear}>
-          Clear
-        </button>
       </figcaption>
     </figure>
   );

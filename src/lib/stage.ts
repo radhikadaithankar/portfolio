@@ -49,7 +49,7 @@ export function createStage(
   seen?: () => void,
 ): Stage {
   const ctx = canvas.getContext("2d")!;
-  const palette = readPalette();
+  let palette = readPalette();
   let width = 0;
   let height = 0;
   let visible = false;
@@ -85,6 +85,7 @@ export function createStage(
   });
   const near = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    palette = readPalette();
     last = 0;
     wake();
   });

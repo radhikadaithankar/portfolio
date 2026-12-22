@@ -1,10 +1,9 @@
 .section {
-  padding: var(--chapter) var(--gutter);
-  background: var(--field);
+  padding: 0 var(--gutter) var(--chapter);
 }
 
 .section h2 {
-  margin-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
   font-size: var(--text-section);
 }
 
@@ -22,9 +21,9 @@
 }
 
 .row h3 {
-  font-size: 1.1875rem;
+  font-size: 1.375rem;
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .period,
@@ -61,26 +60,6 @@
   font-weight: 540;
 }
 
-.skills {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.skills > div {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.skills dt {
-  margin-bottom: 0.6rem;
-  font-weight: 560;
-}
-
-.skills li {
-  line-height: 1.85;
-}
-
 @media (max-width: 900px) {
   .row {
     grid-template-columns: 1fr;
@@ -88,15 +67,5 @@
 
   .text {
     margin-top: 0.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .skills {
-    grid-template-columns: 1fr;
-  }
-
-  .skills ul {
-    columns: 2;
   }
 }

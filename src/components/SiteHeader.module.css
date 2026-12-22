@@ -7,8 +7,8 @@
   justify-content: space-between;
   min-height: 4.25rem;
   padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: rgb(8 13 16 / 0.94);
+  backdrop-filter: blur(16px);
   font-size: var(--text-small);
 }
 
@@ -25,8 +25,21 @@
   letter-spacing: -0.01em;
 }
 
+.header a[data-lead] {
+  padding: 0 1.15rem;
+  border-radius: 99px;
+  background: var(--light);
+  color: var(--paper);
+  font-weight: 540;
+}
+
+.header a[data-lead]:hover {
+  background: var(--accent);
+}
+
 .header ul {
   display: flex;
+  align-items: center;
   gap: clamp(1.5rem, 2.6vw, 2.25rem);
 }
 
@@ -62,6 +75,11 @@
     display: flex;
     min-height: 3rem;
     font-size: 1.125rem;
+  }
+
+  .header a[data-lead] {
+    justify-content: center;
+    margin-top: 0.75rem;
   }
 }
 

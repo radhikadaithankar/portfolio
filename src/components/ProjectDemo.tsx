@@ -11,7 +11,10 @@ const demos = {
   gesture: Wheelchair,
   networks: DigitPad,
   gan: GanScrubber,
-} satisfies Record<Project["visual"], () => React.ReactNode>;
+} satisfies Record<
+  Project["visual"],
+  (props: { backdrop?: boolean }) => React.ReactNode
+>;
 
 export function ProjectDemo({ kind }: { kind: Project["visual"] }) {
   const Demo = demos[kind];

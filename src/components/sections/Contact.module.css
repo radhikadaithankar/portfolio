@@ -1,25 +1,36 @@
 .contact {
-  padding: var(--chapter) var(--gutter) 1.75rem;
-  background: var(--deep);
-  color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(6rem, 13vw, 12rem) var(--gutter) 1.75rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
-.contact a:hover {
-  color: #fff;
-}
-
-.contact :focus-visible {
-  outline-color: #fff;
+/* The same stage light as the opening, now from below. */
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -46%;
+  width: max(110vw, 60rem);
+  height: 130%;
+  background: var(--glow);
+  transform: translateX(-50%);
 }
 
 .contact h2 {
-  font-size: var(--text-section);
+  font-size: clamp(2.75rem, 1rem + 6.6vw, 7.25rem);
+  line-height: 1;
+  letter-spacing: -0.052em;
 }
 
 .email {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem 1.25rem;
   max-width: none;
   margin-top: 1.25rem;
@@ -32,7 +43,7 @@
   min-height: 2.75rem;
   padding: 0 1.05rem;
   border: 1px solid rgb(255 255 255 / 0.4);
-  border-radius: var(--radius-small);
+  border-radius: 99px;
   font-size: var(--text-small);
   font-weight: 540;
   letter-spacing: 0;
@@ -47,7 +58,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.75rem 2.5rem;
-  margin-top: clamp(3rem, 5vw, 4.5rem);
+  margin-top: clamp(4rem, 9vw, 8rem);
+  text-align: left;
 }
 
 .routes h3 {

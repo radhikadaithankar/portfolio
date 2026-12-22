@@ -1,31 +1,30 @@
 import Link from "next/link";
 import { journey } from "@/data/journey";
+import { StoryScene } from "../StoryScene";
 import styles from "./Story.module.css";
 
 export function Story() {
   return (
     <section id="about" className={styles.story} aria-labelledby="story-title">
-      <div className={styles.side}>
-        <h2 id="story-title">About me</h2>
+      <header className={styles.head}>
+        <h2 id="story-title">My story</h2>
         <p>
           A computer science classroom. A move to London. Bakery and restaurant
           shifts. A school back home. Each gave me a different reason to build.
         </p>
-        <p>
-          I love dancing. I also like cooking, trying new recipes, travelling
-          and design. A day can take me from a machine learning problem to a
-          school poster, then into the kitchen to try something new.
-        </p>
-      </div>
-      <div>
-        {journey.map((chapter, index) => (
-          <details key={chapter.id} name="story" open={index === 0}>
-            <summary>
-              <h3>{chapter.title}</h3>
-              <span>{chapter.place}</span>
-              <span>{chapter.period}</span>
-            </summary>
+      </header>
+      <ol>
+        {journey.map((chapter) => (
+          <li key={chapter.id} className={styles.chapter}>
+            <div className={styles.picture}>
+              <StoryScene id={chapter.id} />
+              <p>
+                <strong>{chapter.place}</strong>
+                <span>{chapter.period}</span>
+              </p>
+            </div>
             <div className={styles.text}>
+              <h3>{chapter.title}</h3>
               {chapter.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -44,8 +43,16 @@ export function Story() {
                 )}
               </p>
             </div>
-          </details>
+          </li>
         ))}
+      </ol>
+      <div className={styles.away}>
+        <h3>There’s more than one version of me.</h3>
+        <p>
+          I love dancing. I also like cooking, trying new recipes, travelling
+          and design. A day can take me from a machine learning problem to a
+          school poster, then into the kitchen to try something new.
+        </p>
       </div>
     </section>
   );

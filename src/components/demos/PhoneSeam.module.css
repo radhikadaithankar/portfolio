@@ -1,8 +1,19 @@
 .scene {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(21.5rem, 46%) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* The stage light behind the phone. */
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8%;
+  background: var(--glow);
 }
 
 .role {
@@ -44,8 +55,14 @@
   grid-row: 1;
   padding: 0.55rem;
   border-radius: 3.1rem;
-  background: #0d1514;
-  box-shadow: 0 2.5rem 4.5rem -1.8rem rgb(10 30 30 / 0.5);
+  background: linear-gradient(
+    145deg,
+    #55625f,
+    #0d1514 28%,
+    #0d1514 72%,
+    #3b4a47
+  );
+  box-shadow: 0 3rem 6rem -1.5rem #000;
 }
 
 .screen {
@@ -84,7 +101,8 @@
   height: 2.5rem;
   border: 2px solid var(--accent);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--light);
+  box-shadow: 0 0.4rem 1.4rem rgb(0 0 0 / 0.5);
   transform: translate(-50%, -50%);
 }
 

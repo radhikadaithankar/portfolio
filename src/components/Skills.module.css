@@ -1,0 +1,78 @@
+.skills {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.skills h3 {
+  margin-bottom: 1rem;
+  font-size: var(--text-lead);
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+/* The outer layer is the edge, lit where the pointer is near. */
+.skills li {
+  --px: -30rem;
+  --py: -30rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 8.75rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      15rem circle at var(--px) var(--py),
+      rgb(116 211 172 / 0.95),
+      transparent 70%
+    ),
+    rgb(255 255 255 / 0.12);
+  font-weight: 540;
+  line-height: 1.25;
+}
+
+.skills li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: calc(1rem - 1px);
+  background:
+    radial-gradient(
+      18rem circle at var(--px) var(--py),
+      rgb(58 160 124 / 0.32),
+      transparent 70%
+    ),
+    linear-gradient(160deg, #18252b, #0d1519 70%);
+}
+
+.skills svg {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: #dbe7e3;
+  transition: color 250ms ease;
+}
+
+.skills li:hover svg {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .skills ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills li {
+    min-height: 7.5rem;
+    padding: 1rem;
+  }
+}

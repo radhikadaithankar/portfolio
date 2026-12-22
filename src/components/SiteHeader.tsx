@@ -7,9 +7,9 @@ import styles from "./SiteHeader.module.css";
 const links = [
   { href: "/#projects", label: "Work" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#about", label: "About" },
+  { href: "/#about", label: "My story" },
   { href: "https://cv.radhikakd.com/", label: "CV", external: true },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#contact", label: "Get in touch", lead: true },
 ];
 
 export function SiteHeader() {
@@ -48,7 +48,9 @@ export function SiteHeader() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
-                <Link href={link.href}>{link.label}</Link>
+                <Link href={link.href} data-lead={link.lead}>
+                  {link.label}
+                </Link>
               )}
             </li>
           ))}
