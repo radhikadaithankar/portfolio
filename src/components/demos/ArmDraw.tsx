@@ -15,10 +15,9 @@ const fore = 1.2;
 const pen = 0.42;
 const reach = { x: 1.72, near: -0.78, far: 0.78 };
 
+/** The arm is white with steel joints in both themes. */
 const white = "#ffffff";
 const steel = "#21343a";
-/** The accent, light enough to read on the dark table. */
-const ink = "#74d3ac";
 
 const camera = { eye: [0, -3.1, 4.1] as Vec, at: [0, 0.3, 0.2] as Vec };
 
@@ -195,7 +194,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
       return !still;
     }
 
-    function draw({ ctx, width, height, dt, still }: Scene) {
+    function draw({ ctx, width, height, dt, palette, still }: Scene) {
       const busy = advance(dt, still);
       const at = (p: Vec) => project(p, width, height);
       const line = (points: Vec[]) => {
@@ -209,7 +208,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
       ctx.lineCap = ctx.lineJoin = "round";
 
       // The table, ruled like squared paper.
-      ctx.strokeStyle = white;
+      ctx.strokeStyle = palette.ink;
       ctx.lineWidth = 1;
       ctx.globalAlpha = 0.14;
       for (let i = -9; i <= 9; i++) {
@@ -234,7 +233,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
         if (points.length < 2) return;
         const flat = points.map(([x, y]): Vec => [x, y, 0]);
         ctx.globalAlpha = 0.45;
-        ctx.strokeStyle = white;
+        ctx.strokeStyle = palette.ink;
         ctx.lineWidth = 1.5;
         ctx.setLineDash([2, 6]);
         line(flat);
@@ -242,7 +241,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
         if (index > stroke || (index === stroke && !point)) return;
-        ctx.strokeStyle = ink;
+        ctx.strokeStyle = palette.accent;
         ctx.lineWidth = Math.max(2.5, width * 0.0042);
         const done = index < stroke ? flat : flat.slice(0, point);
         if (index === stroke) done.push([tip.current[0], tip.current[1], 0]);
@@ -253,8 +252,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
       const joints = solve(tip.current);
       const size = at(joints[1])[2];
 
-      ctx.strokeStyle = "#000";
-      ctx.globalAlpha = 0.28;
+      ctx.strokeStyle = palette.shade;
       ctx.lineWidth = size * 0.13;
       line(joints.map(([x, y, z]): Vec => [x + z * 0.24, y + z * 0.1, 0]));
       ctx.stroke();
@@ -277,7 +275,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
         ctx.beginPath();
         ctx.arc(x, y, radius * size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = ink;
+        ctx.fillStyle = palette.accent;
         ctx.beginPath();
         ctx.arc(x, y, radius * size * 0.42, 0, Math.PI * 2);
         ctx.fill();
@@ -296,7 +294,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
       const hand: Vec = [end[0], end[1], end[2] + pen * 0.52];
       limb(wrist, hand, 0.12);
       joint(wrist, 0.08);
-      ctx.strokeStyle = ink;
+      ctx.strokeStyle = palette.accent;
       ctx.lineWidth = Math.max(2, size * 0.034);
       line([hand, end]);
       ctx.stroke();

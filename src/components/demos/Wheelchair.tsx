@@ -201,7 +201,7 @@ export function Wheelchair() {
 
       ctx.lineWidth = 0.028;
       for (const table of tables) {
-        ctx.fillStyle = "#24363d";
+        ctx.fillStyle = palette.prop;
         ctx.strokeStyle = palette.ink;
         ctx.beginPath();
         ctx.arc(table.x, table.y, table.r, 0, Math.PI * 2);

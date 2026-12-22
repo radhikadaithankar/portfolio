@@ -1,6 +1,6 @@
 # Radhika Daithankar's portfolio
 
-A dark, cinematic site: near-black pages, one mint accent, Geist throughout, and a green stage light behind the project screens. The opening scene shows real projects running, and each project below has a demo to try.
+A cinematic site in two themes, dark by default and light on request. Each has one green accent, Geist throughout, and a stage light behind the project screens. The opening scene shows real projects running, and each project below has a demo to try.
 
 ## Run locally
 
@@ -68,9 +68,17 @@ Projects accept optional `year`, `resultLine` and `media` fields, and roles acce
 
 Comments marked `TODO(...)` identify content awaiting confirmation. Keep drafting notes in comments; the export check rejects visible TODO text.
 
+## Themes
+
+Dark is the default. The switch in the header changes to light and saves the choice as `portfolio-theme-v1`. The site does not follow the device's light or dark setting.
+
+Every colour that differs between themes is a token in `src/app/globals.css`: the dark value in `:root` and the light value under `[data-theme="light"]`. Add a colour as a pair in both places, not as a value in a component. The canvas demos read the same tokens through `src/lib/stage.ts` and repaint when the theme changes. The story illustrations and the social image are pictures and stay the same in both themes.
+
+`src/lib/theme-preference.ts` applies the change. Where the browser supports view transitions, the new theme spreads out from the switch.
+
 ## Motion and fallbacks
 
-The opening scene rises into the light, the screens follow the pointer, and each demo brightens as it scrolls into view. The footer's Reduce motion button and the operating system setting both turn all of this off, along with the demos' opening moves. The choice is saved as `portfolio-motion-v1`, and an inline script in the root layout applies it before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript.
+The opening scene rises into the light, the screens follow the pointer, and each demo brightens as it scrolls into view. The footer's Reduce motion button and the operating system setting both turn all of this off, along with the demos' opening moves. The choice is saved as `portfolio-motion-v1`. An inline script in the root layout applies it, and the saved theme, before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript.
 
 ## Production metadata
 
@@ -127,10 +135,4 @@ The CV stylesheet and script use versioned URLs. Bump their `v` query value when
 These slots are comments and undefined values, never public placeholder text.
 
 - [ ] Confirm the year of each project: `src/data/projects.ts`, `TODO(project-years)`.
-- [ ] Describe the previous school workflow and its specific problems: `src/data/projects.ts`, `TODO(cis-problem)`.
-- [ ] Supply a measured CIS result with baseline, period and source: `src/data/projects.ts`, `TODO(cis-results)`.
-- [ ] Confirm AI data access, permissions, retention and safeguards: `src/data/projects.ts`, `TODO(cis-privacy)`.
-- [ ] Confirm CIS Passport's scope and status: `src/data/projects.ts`, `TODO(cis-passport)`.
-- [ ] Confirm the teacher AI training plan and status: `src/data/projects.ts`, `TODO(teacher-ai-training)`.
-- [ ] Supply a walkthrough clip or GIF, still poster and alt text: `src/data/projects.ts`, `TODO(cis-walkthrough)`.
 - [ ] Supply YORI hours saved or forecast accuracy with baseline, period and method: `src/data/site.ts`, `TODO(yori-impact)`.

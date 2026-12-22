@@ -16,7 +16,7 @@
 
 .head p,
 .away p {
-  color: #c0cfcb;
+  color: var(--ink-mid);
 }
 
 .story ol {
@@ -56,6 +56,8 @@
   max-width: none;
   padding: 5rem clamp(1.25rem, 2.4vw, 2rem) clamp(1rem, 2vw, 1.5rem);
   background: linear-gradient(transparent, rgb(5 9 11 / 0.88) 70%);
+  /* On the picture, so the same in both themes. */
+  color: #fff;
 }
 
 .picture strong {

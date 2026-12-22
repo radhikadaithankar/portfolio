@@ -23,10 +23,11 @@
   height: auto;
   aspect-ratio: 16 / 8.4;
   border: 1px solid var(--line);
+  box-shadow: var(--lift);
   background: radial-gradient(
     75% 90% at 50% 62%,
-    #1c4a43,
-    #11292b 48%,
+    var(--stage-a),
+    var(--stage-b) 48%,
     var(--deep)
   );
   border-radius: var(--radius);
@@ -52,7 +53,8 @@
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: radial-gradient(70% 100% at 36% 50%, #1a2a31, var(--field));
+  box-shadow: var(--lift);
+  background: radial-gradient(70% 100% at 36% 50%, var(--floor), var(--field));
 }
 
 .floor {
@@ -89,7 +91,8 @@
 }
 
 .hand {
-  stroke: var(--paper);
+  /* The glove is white in both themes, so its outline stays dark. */
+  stroke: #0c1418;
   stroke-width: 4;
 }
 
@@ -187,11 +190,12 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   overflow: hidden;
   border: 1px solid var(--line);
+  box-shadow: var(--lift);
   border-radius: var(--radius);
   background: radial-gradient(
     70% 110% at 20% 50%,
-    #1c4a43,
-    #11292b 50%,
+    var(--stage-a),
+    var(--stage-b) 50%,
     var(--field)
   );
 }
@@ -273,7 +277,7 @@
   display: block;
   height: 3.5rem;
   margin-bottom: 0.35rem;
-  border-bottom: 2px solid rgb(255 255 255 / 0.22);
+  border-bottom: 2px solid var(--line-strong);
   background: linear-gradient(var(--own), var(--own)) bottom / 100%
     calc(var(--p) * 100%) no-repeat;
   transition: background-size 180ms ease;

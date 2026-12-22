@@ -32,10 +32,11 @@
   background:
     radial-gradient(
       15rem circle at var(--px) var(--py),
-      rgb(116 211 172 / 0.95),
+      var(--spot-edge),
       transparent 70%
     ),
-    rgb(255 255 255 / 0.12);
+    var(--line);
+  box-shadow: var(--lift);
   font-weight: 540;
   line-height: 1.25;
 }
@@ -49,16 +50,16 @@
   background:
     radial-gradient(
       18rem circle at var(--px) var(--py),
-      rgb(58 160 124 / 0.32),
+      var(--spot-fill),
       transparent 70%
     ),
-    linear-gradient(160deg, #18252b, #0d1519 70%);
+    var(--tile);
 }
 
 .skills svg {
   width: 2.1rem;
   height: 2.1rem;
-  color: #dbe7e3;
+  color: var(--tile-icon);
   transition: color 250ms ease;
 }
 

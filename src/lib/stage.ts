@@ -1,11 +1,19 @@
 "use client";
 
 import { prefersReducedMotion, subscribeMotion } from "./motion-preference";
+import { subscribeTheme } from "./theme-preference";
 
-export type Palette = Record<
-  "ink" | "paper" | "accent" | "second" | "third" | "deep",
-  string
->;
+const tokens = [
+  "ink",
+  "paper",
+  "accent",
+  "second",
+  "deep",
+  "prop",
+  "shade",
+] as const;
+/** The current theme's colours, from the tokens in globals.css. */
+export type Palette = Record<(typeof tokens)[number], string>;
 
 export type Scene = {
   ctx: CanvasRenderingContext2D;
@@ -23,22 +31,17 @@ export type Stage = {
   destroy(): void;
 };
 
-function readPalette(): Palette {
+function readPalette() {
   const css = getComputedStyle(document.documentElement);
-  const read = (name: string) => css.getPropertyValue(name).trim();
-  return {
-    ink: read("--ink"),
-    paper: read("--paper"),
-    accent: read("--accent"),
-    second: read("--second"),
-    deep: read("--deep"),
-    third: read("--third"),
-  };
+  return Object.fromEntries(
+    tokens.map((name) => [name, css.getPropertyValue(`--${name}`).trim()]),
+  ) as Palette;
 }
 
 /**
- * Runs a 2D canvas: sharp at any pixel density, resized with its element, and
- * idle whenever it is offscreen or `draw` has nothing left to animate.
+ * Runs a 2D canvas: sharp at any pixel density, resized with its element,
+ * repainted when the theme changes, and idle whenever it is offscreen or
+ * `draw` has nothing left to animate.
  *
  * `draw` returns true to ask for another frame. `seen` runs once, the first
  * time the canvas is properly in view.
@@ -85,7 +88,6 @@ export function createStage(
   });
   const near = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    palette = readPalette();
     last = 0;
     wake();
   });
@@ -103,6 +105,13 @@ export function createStage(
   near.observe(canvas);
   seenWatch.observe(canvas);
   const stopMotion = subscribeMotion(wake);
+  // Repaints at once, so the new colours are in the picture the theme
+  // transition takes of the page.
+  const stopTheme = subscribeTheme(() => {
+    palette = readPalette();
+    cancelAnimationFrame(frame);
+    tick(performance.now());
+  });
 
   return {
     wake,
@@ -113,6 +122,7 @@ export function createStage(
       near.disconnect();
       seenWatch.disconnect();
       stopMotion();
+      stopTheme();
     },
   };
 }

@@ -10,8 +10,8 @@ const geist = Geist({
   display: "swap",
 });
 
-/** Runs before first paint, so a saved motion choice applies from the start. */
-const applyMotion = `(()=>{let m;try{m=localStorage.getItem("portfolio-motion-v1")}catch{}document.documentElement.dataset.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full"})()`;
+/** Runs before first paint, so saved motion and theme choices apply from the start. */
+const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m,t;try{m=localStorage.getItem("portfolio-motion-v1");t=localStorage.getItem("portfolio-theme-v1")}catch{}d.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full";d.theme=t==="light"?"light":"dark"})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -63,11 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      data-theme="dark"
       suppressHydrationWarning
       className={geist.variable}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: applyMotion }} />
+        <script dangerouslySetInnerHTML={{ __html: applyPreferences }} />
       </head>
       <body>{children}</body>
     </html>

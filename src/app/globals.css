@@ -1,17 +1,26 @@
 :root {
   --ink: #f3f6f5;
+  --ink-mid: #c0cfcb;
   --ink-soft: #a0b1ae;
   --paper: #080d10;
+  /* Raised surfaces: panels and tiles. */
   --field: #10181c;
-  --line: rgb(255 255 255 / 0.13);
   --deep: #0c1418;
+  --line: rgb(255 255 255 / 0.13);
+  --line-strong: rgb(255 255 255 / 0.24);
   /* Mint, from the pen the robot arm draws with. The only accent. */
   --accent: #74d3ac;
-  /* Extra colours for the demos, where groups have to be told apart. */
+  /* A second colour for demos that compare two things. */
   --second: #6aa9d6;
-  --third: #e3a36c;
-  --light: #ffffff;
-  /* Green stage light. Used behind the screens and nowhere else. */
+  /* Filled buttons, and the text on them. */
+  --solid: #ffffff;
+  --on-solid: #080d10;
+  --header: rgb(8 13 16 / 0.94);
+  --shadow: #000;
+  /* Panels and tiles sit flat in the dark and lift off the page in daylight. */
+  --lift: 0 0 0 transparent;
+
+  /* Stage light. Used behind the screens and nowhere else. */
   --glow: radial-gradient(
     closest-side,
     rgb(58 160 124 / 0.62),
@@ -19,6 +28,27 @@
     rgb(16 58 60 / 0.24) 62%,
     transparent
   );
+  /* Titles catch that light from above. */
+  --lit: linear-gradient(180deg, #fff 35%, #9cc6b8);
+  /* Lit panels fade from `--stage-a` through `--stage-b` to `--field`. */
+  --stage-a: #1c4a43;
+  --stage-b: #11292b;
+  --floor: #1a2a31;
+
+  /* Skill tiles and the light that follows the pointer across them. */
+  --tile: linear-gradient(160deg, #18252b, #0d1519 70%);
+  --tile-icon: #dbe7e3;
+  --spot-edge: rgb(116 211 172 / 0.95);
+  --spot-fill: rgb(58 160 124 / 0.32);
+
+  /* Read by the canvas demos. The samples need hex: see GanScrubber. */
+  --prop: #24363d;
+  --shade: rgb(0 0 0 / 0.28);
+  --sample-low: #132025;
+  --sample-mid: #47997e;
+  --sample-high: #ffffff;
+
+  color-scheme: dark;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius: 1.25rem;
@@ -31,8 +61,59 @@
   --text-title: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
   --text-section: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
   --text-page: clamp(3rem, 0.9rem + 7.2vw, 8.25rem);
+}
 
-  color-scheme: dark;
+/* Daylight in the same studio. Each value answers one in `:root`. */
+[data-theme="light"] {
+  --ink: #0d1b20;
+  --ink-mid: #33464a;
+  --ink-soft: #55666a;
+  --paper: #f3f6f4;
+  --field: #ffffff;
+  --deep: #e3ebe7;
+  --line: rgb(13 27 32 / 0.13);
+  --line-strong: rgb(13 27 32 / 0.26);
+  --accent: #12705a;
+  --second: #28608f;
+  --solid: #0d1b20;
+  --on-solid: #ffffff;
+  --header: rgb(243 246 244 / 0.97);
+  --shadow: rgb(13 40 34 / 0.3);
+  --lift:
+    0 1px 2px rgb(13 40 34 / 0.05),
+    0 1.25rem 2.5rem -1.5rem rgb(13 40 34 / 0.22);
+
+  --glow: radial-gradient(
+    closest-side,
+    rgb(64 190 142 / 0.62),
+    rgb(120 212 176 / 0.4) 36%,
+    rgb(180 230 210 / 0.2) 64%,
+    transparent
+  );
+  --lit: linear-gradient(180deg, #0d1b20 35%, #1f6b55);
+  --stage-a: #c9ebdc;
+  --stage-b: #e4f3ec;
+  --floor: #e6efeb;
+
+  --tile: linear-gradient(160deg, #ffffff, #f3f8f5 70%);
+  --tile-icon: #1d3238;
+  --spot-edge: rgb(18 112 90 / 0.9);
+  --spot-fill: rgb(84 200 154 / 0.3);
+
+  --prop: #ffffff;
+  --shade: rgb(13 40 34 / 0.14);
+  --sample-low: #ffffff;
+  --sample-mid: #3f8f76;
+  --sample-high: #0d1b20;
+
+  color-scheme: light;
+}
+
+/* The new theme spreads from the switch. See theme-preference.ts. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 *,
@@ -178,13 +259,13 @@ main {
   left: var(--gutter);
   padding: 0.6rem 1rem;
   border-radius: 99px;
-  background: var(--light);
-  color: var(--paper);
+  background: var(--solid);
+  color: var(--on-solid);
   transform: translateY(-200%);
 }
 
 .skip-link:focus {
-  color: var(--paper);
+  color: var(--on-solid);
   transform: none;
 }
 
@@ -219,9 +300,9 @@ main {
 }
 
 .button.primary {
-  border-color: var(--light);
-  background: var(--light);
-  color: var(--paper);
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
 }
 
 .button.primary:hover {
@@ -229,9 +310,8 @@ main {
   background: var(--accent);
 }
 
-/* Titles catch the light from above. */
 .lit {
-  background: linear-gradient(180deg, #fff 35%, #9cc6b8);
+  background: var(--lit);
   background-clip: text;
   color: transparent;
   /* Room for descenders, which the clip would cut off. */

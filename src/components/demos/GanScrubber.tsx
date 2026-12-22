@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { prefersReducedMotion } from "@/lib/motion-preference";
+import { subscribeTheme } from "@/lib/theme-preference";
 import history from "@/data/gan-epochs.json";
 import styles from "./demos.module.css";
 
@@ -30,10 +31,14 @@ const path = (column: number) =>
     .join("");
 const paths = [path(1), path(0)];
 
-/** Dark, middle and bright tones for the samples. */
-const low = [19, 32, 37];
-const mid = [71, 153, 126];
-const high = [255, 255, 255];
+/** Empty, middle and full tones for the samples, from the theme's hex tokens. */
+function readTones() {
+  const css = getComputedStyle(document.documentElement);
+  return ["low", "mid", "high"].map((name) => {
+    const hex = css.getPropertyValue(`--sample-${name}`).trim();
+    return [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  });
+}
 
 /** The 5 x 5 sample grid at each stage of training, from noise to digits. */
 export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
@@ -41,12 +46,14 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
   const sheet = useRef<Uint8ClampedArray | null>(null);
   const step = useRef(0);
   const taken = useRef(false);
+  const tones = useRef<number[][] | null>(null);
   const [value, setValue] = useState(0);
 
   function paint() {
     const canvas = canvasRef.current;
     const pixels = sheet.current;
     if (!canvas || !pixels) return;
+    const [low, mid, high] = (tones.current ??= readTones());
     const ctx = canvas.getContext("2d")!;
     const image = ctx.createImageData(shown, shown);
     const from = Math.floor(step.current);
@@ -123,10 +130,15 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
       { threshold: 0.35 },
     );
     observer.observe(canvas);
+    const stopTheme = subscribeTheme(() => {
+      tones.current = null;
+      paint();
+    });
     return () => {
       alive = false;
       observer.disconnect();
       cancelAnimationFrame(frame);
+      stopTheme();
     };
   }, []);
 

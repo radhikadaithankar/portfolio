@@ -19,7 +19,7 @@
   font-size: var(--text-lead);
   line-height: 1.35;
   letter-spacing: -0.015em;
-  color: #c0cfcb;
+  color: var(--ink-mid);
 }
 
 .intro {

@@ -66,11 +66,12 @@
   overflow: hidden;
   padding: clamp(1.75rem, 4vw, 3.5rem);
   border: 1px solid var(--line);
+  box-shadow: var(--lift);
   border-radius: var(--radius);
   background: radial-gradient(
     80% 130% at 18% 0%,
-    #1c4a43,
-    #11292b 45%,
+    var(--stage-a),
+    var(--stage-b) 45%,
     var(--field)
   );
 }
@@ -81,7 +82,7 @@
 }
 
 .numbers dt {
-  color: #b9cac6;
+  color: var(--ink-mid);
 }
 
 .activity {

@@ -25,10 +25,10 @@
   width: clamp(18rem, 35vw, 36rem);
   aspect-ratio: 1.18;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.18);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--deep);
-  box-shadow: 0 3.5rem 6rem -1.5rem #000;
+  box-shadow: 0 3.5rem 6rem -1.5rem var(--shadow);
   transition: border-color 250ms ease;
 }
 
@@ -43,7 +43,7 @@
 
 .arm {
   left: max(-3vw, 50% - 52rem);
-  background: radial-gradient(80% 80% at 45% 65%, #1c4a43, var(--deep));
+  background: radial-gradient(80% 80% at 45% 65%, var(--stage-a), var(--deep));
   /* Set here and not on the stage, where Safari ignores it. */
   transform: perspective(1900px) rotateY(calc(27deg + var(--mx) * 5deg))
     rotateX(calc(var(--my) * -3deg));
@@ -80,7 +80,7 @@
     #0c1214 72%,
     #40514d
   );
-  box-shadow: 0 4rem 6rem -1.5rem #000;
+  box-shadow: 0 4rem 6rem -1.5rem var(--shadow);
 }
 
 .phone img {

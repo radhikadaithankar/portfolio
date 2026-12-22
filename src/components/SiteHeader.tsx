@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./SiteHeader.module.css";
 
 const links = [
@@ -29,15 +30,6 @@ export function SiteHeader() {
       <Link href="/" className={styles.name}>
         Radhika Daithankar
       </Link>
-      <button
-        type="button"
-        className={styles.menu}
-        aria-expanded={open}
-        aria-controls="site-menu"
-        onClick={() => setOpen(!open)}
-      >
-        {open ? "Close" : "Menu"}
-      </button>
       <nav id="site-menu" aria-label="Main" data-open={open || undefined}>
         <ul onClick={() => setOpen(false)}>
           {links.map((link) => (
@@ -56,6 +48,18 @@ export function SiteHeader() {
           ))}
         </ul>
       </nav>
+      <div className={styles.tools}>
+        <ThemeToggle />
+        <button
+          type="button"
+          className={styles.menu}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
     </header>
   );
 }

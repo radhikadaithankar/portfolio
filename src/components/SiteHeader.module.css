@@ -4,10 +4,10 @@
   top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: clamp(1rem, 2vw, 1.75rem);
   min-height: 4.25rem;
   padding: 0 var(--gutter);
-  background: rgb(8 13 16 / 0.94);
+  background: var(--header);
   backdrop-filter: blur(16px);
   font-size: var(--text-small);
 }
@@ -20,6 +20,7 @@
 }
 
 .name {
+  margin-right: auto;
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -28,13 +29,19 @@
 .header a[data-lead] {
   padding: 0 1.15rem;
   border-radius: 99px;
-  background: var(--light);
-  color: var(--paper);
+  background: var(--solid);
+  color: var(--on-solid);
   font-weight: 540;
 }
 
 .header a[data-lead]:hover {
   background: var(--accent);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .header ul {
