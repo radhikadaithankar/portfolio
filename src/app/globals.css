@@ -318,6 +318,54 @@ main {
   padding-bottom: 0.14em;
 }
 
+/* The demos need scripts. Where none can run, hide the empty stage and say so. */
+.without-script {
+  display: none;
+}
+
+@media (scripting: none) {
+  .needs-script {
+    display: none !important;
+  }
+
+  .without-script {
+    display: block;
+  }
+}
+
+/* Paper: dark text on white whichever theme is on. */
+@media print {
+  :root,
+  [data-theme] {
+    --ink: #111;
+    --ink-mid: #333;
+    --ink-soft: #555;
+    --paper: #fff;
+    --field: #fff;
+    --deep: #fff;
+    --line: #ccc;
+    --line-strong: #999;
+    --accent: #0f5f4c;
+    --second: #28608f;
+    --solid: #111;
+    --on-solid: #fff;
+    --header: #fff;
+    --glow: none;
+    --stage-a: #fff;
+    --stage-b: #fff;
+    --floor: #fff;
+    --tile: none;
+    --tile-icon: #111;
+    --shadow: transparent;
+    --lift: none;
+  }
+
+  .lit {
+    background: none;
+    color: var(--ink);
+  }
+}
+
 /* A screen comes up to full light as it scrolls into view. */
 @supports (animation-timeline: view()) {
   html[data-motion="full"] .scene {

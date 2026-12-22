@@ -212,12 +212,43 @@
   background: var(--field);
 }
 
+/* A swipe scrolls the page until a tap switches drawing on. See DigitPad. */
 .slate {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.slate[data-armed] {
   touch-action: none;
+}
+
+.hint {
+  display: none;
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 99px;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: var(--text-small);
+  font-weight: 540;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .hint {
+    display: block;
+  }
+
+  /* Sideways strokes draw; up and down scrolls the page. */
+  .table {
+    touch-action: pan-y;
+  }
 }
 
 .samples {

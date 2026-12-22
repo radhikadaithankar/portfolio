@@ -21,7 +21,6 @@ export type SchoolCaseStudy = {
 
 export type Project = {
   slug: string;
-  number: string;
   title: string;
   shortTitle: string;
   category: "Product" | "AI & ML" | "Robotics";
@@ -34,7 +33,6 @@ export type Project = {
   year?: string;
   resultLine?: string;
   media?: ProjectMedia;
-  collection: "Featured" | "Academic experiments";
   caseStudy?: SchoolCaseStudy;
   scope: string[];
   delivery: { title: string; text: string };
@@ -70,10 +68,8 @@ export const schoolNumbers = {
 export const projects: Project[] = [
   {
     slug: "school-platform",
-    number: "01",
     title: "Eve Compass",
     shortTitle: "Eve Compass",
-    collection: "Featured",
     category: "Product",
     discipline: "School operations · Parent engagement",
     summary:
@@ -84,7 +80,8 @@ export const projects: Project[] = [
       "How do you bring daily school operations and parent communication into the same system?",
     approach:
       "I designed and built two things. The public website is where families considering the school first meet it, with a clear route into admissions. Eve Compass is the working system behind each day: teachers mark attendance and set homework from their phones, parents hear about both as soon as they are recorded, the office keeps fees and notices in one dashboard, and parent–teacher meetings are booked into slots that teachers publish. Parents, teachers and office staff each get their own view of the same records.",
-    context: "Production · Evaradh / CIS, Parbhani",
+    context:
+      "In production · Evaradh, at Chintamani International School, Parbhani",
     resultLine:
       "In daily use at Chintamani International School: 290 students, 359 parents and 28 teachers.",
     caseStudy: {
@@ -184,8 +181,6 @@ export const projects: Project[] = [
   },
   {
     slug: "panda-manipulator",
-    collection: "Featured",
-    number: "02",
     title: "Cartesian motion for a Panda robot",
     shortTitle: "Panda robot motion planning",
     category: "Robotics",
@@ -223,8 +218,6 @@ export const projects: Project[] = [
   },
   {
     slug: "gesture-wheelchair",
-    collection: "Featured",
-    number: "03",
     title: "Gesture-controlled wheelchair",
     shortTitle: "Gesture-controlled wheelchair",
     category: "Robotics",
@@ -262,8 +255,6 @@ export const projects: Project[] = [
   },
   {
     slug: "image-classification",
-    collection: "Academic experiments",
-    number: "04",
     title: "ResNet18 & VGG13",
     shortTitle: "Image classification with ResNet18 & VGG13",
     category: "AI & ML",
@@ -305,8 +296,6 @@ export const projects: Project[] = [
   },
   {
     slug: "generative-networks",
-    collection: "Academic experiments",
-    number: "05",
     title: "Generative adversarial networks",
     shortTitle: "Generative adversarial networks",
     category: "AI & ML",

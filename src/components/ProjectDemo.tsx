@@ -6,17 +6,24 @@ import { PhoneSeam } from "./demos/PhoneSeam";
 import { Wheelchair } from "./demos/Wheelchair";
 
 const demos = {
-  school: PhoneSeam,
   robot: ArmDraw,
   gesture: Wheelchair,
   networks: DigitPad,
   gan: GanScrubber,
 } satisfies Record<
-  Project["visual"],
+  Exclude<Project["visual"], "school">,
   (props: { backdrop?: boolean }) => React.ReactNode
 >;
 
-export function ProjectDemo({ kind }: { kind: Project["visual"] }) {
+/** `lead` marks the demo that opens a project page. */
+export function ProjectDemo({
+  kind,
+  lead = false,
+}: {
+  kind: Project["visual"];
+  lead?: boolean;
+}) {
+  if (kind === "school") return <PhoneSeam lead={lead} />;
   const Demo = demos[kind];
   return <Demo />;
 }

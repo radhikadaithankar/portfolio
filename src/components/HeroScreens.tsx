@@ -44,14 +44,14 @@ export function HeroScreens() {
     <div ref={host} className={styles.stage}>
       <Link
         href="#panda-manipulator"
-        className={`${styles.panel} ${styles.arm}`}
+        className={`needs-script ${styles.panel} ${styles.arm}`}
         aria-label="Go to the robot arm project"
       >
         <ArmDraw backdrop />
       </Link>
       <Link
         href="#generative-networks"
-        className={`${styles.panel} ${styles.digits}`}
+        className={`needs-script ${styles.panel} ${styles.digits}`}
         aria-label="Go to the generative network project"
       >
         <GanScrubber backdrop />

@@ -5,13 +5,11 @@ export const identity = {
   lastName: "Daithankar",
   fullName: "Radhika Daithankar",
   discipline: "AI engineer",
-  headline: "AI engineer · Managing Director, CIS",
   location: "Pune, India",
-  currentRole: "Managing Director, CIS",
 };
 
-/** Radhika's GitHub profile photo, 460 px square. */
-export const portrait = { src: "/images/radhika-daithankar.jpg", size: 460 };
+/** Radhika's GitHub profile photo, 360 px square. */
+export const portrait = { src: "/images/radhika-daithankar.webp", size: 360 };
 
 export const contact = {
   email: "radhikadaithankar@gmail.com",
@@ -36,13 +34,13 @@ export const education = [
     degree: "MSc Artificial Intelligence",
     school: "Queen Mary University of London",
     place: "London, UK",
-    period: "2022 – 2023",
+    period: "Sept 2022 – Sept 2023",
   },
   {
     degree: "B.Tech Computer Science",
     school: "MGM’s Jawaharlal Nehru Engineering College",
     place: "Aurangabad, India",
-    period: "2017 – 2021",
+    period: "Aug 2017 – Aug 2021",
   },
 ];
 
@@ -103,7 +101,7 @@ export type Role = {
 export const roles: Role[] = [
   {
     title: "Managing Director",
-    company: "CIS",
+    company: "Chintamani International School",
     location: "Parbhani, India",
     period: "Nov 2025 – Present",
     current: true,

@@ -61,15 +61,19 @@
   image-rendering: pixelated;
 }
 
+/* The link spans the stage. Only the phones take taps, so the screens beside
+   and under them stay reachable. */
 .phones {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   width: calc(var(--phone) * 2.06);
   margin-inline: auto;
 }
 
 .phone {
   position: absolute;
+  pointer-events: auto;
   width: var(--phone);
   padding: calc(var(--phone) * 0.026);
   border-radius: calc(var(--phone) * 0.165);

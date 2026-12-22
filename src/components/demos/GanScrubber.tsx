@@ -154,7 +154,7 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
   );
   return (
     <figure>
-      <div className={`scene ${styles.split}`}>
+      <div className={`scene needs-script ${styles.split}`}>
         <div className={styles.board}>
           <canvas
             ref={canvasRef}
@@ -208,10 +208,13 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <p className="note">
+        <p className="note needs-script">
           Drag through the training. Every image starts as random noise. This is
           a fresh run of the notebook’s networks and settings, made for this
           page.
+        </p>
+        <p className="note without-script">
+          This demo runs in the browser and needs JavaScript.
         </p>
       </figcaption>
     </figure>

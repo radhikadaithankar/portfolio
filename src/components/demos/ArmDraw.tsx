@@ -134,6 +134,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
   const progress = useRef({ stroke: 0, point: 0 });
   const tip = useRef<Vec>([0.75, 0.35, 0.34]);
   const drawing = useRef(false);
+  const touchStart = useRef<Point | null>(null);
 
   function set(next: Point[][]) {
     strokes.current = next;
@@ -317,6 +318,19 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
 
   if (backdrop) return <canvas ref={canvasRef} aria-hidden="true" />;
 
+  function begin(event: PointerEvent<HTMLCanvasElement>, start: Point) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drawing.current = true;
+    const finished = !strokes.current[progress.current.stroke];
+    if (finished) set([[start]]);
+    else strokes.current.push([start]);
+    stage.current?.wake();
+  }
+  function end() {
+    touchStart.current = null;
+    drawing.current = false;
+    stage.current?.wake();
+  }
   function locate(event: PointerEvent<HTMLCanvasElement>): Point {
     const box = event.currentTarget.getBoundingClientRect();
     return toTable(
@@ -331,19 +345,20 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
     <figure>
       <canvas
         ref={canvasRef}
-        className={`scene ${styles.table}`}
+        className={`scene needs-script ${styles.table}`}
         role="img"
         aria-label="A simplified robot arm at a table, drawing the chosen shape with a pen."
         onPointerDown={(event) => {
-          event.currentTarget.setPointerCapture(event.pointerId);
-          drawing.current = true;
-          const start = [locate(event)];
-          const finished = !strokes.current[progress.current.stroke];
-          if (finished) set([start]);
-          else strokes.current.push(start);
-          stage.current?.wake();
+          // A touch may turn out to be a scroll, so its stroke starts on the
+          // first move, which only arrives when the page did not scroll.
+          if (event.pointerType === "touch") touchStart.current = locate(event);
+          else begin(event, locate(event));
         }}
         onPointerMove={(event) => {
+          if (touchStart.current) {
+            begin(event, touchStart.current);
+            touchStart.current = null;
+          }
           if (!drawing.current) return;
           const stroke = strokes.current.at(-1)!;
           const next = locate(event);
@@ -352,21 +367,18 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
             stroke.push(next);
           stage.current?.wake();
         }}
-        onPointerUp={() => {
-          drawing.current = false;
-          stage.current?.wake();
-        }}
-        onPointerCancel={() => {
-          drawing.current = false;
-          stage.current?.wake();
-        }}
+        onPointerUp={end}
+        onPointerCancel={end}
       />
       <figcaption className={styles.caption}>
-        <p className="note">
+        <p className="note needs-script">
           Draw on the table and the arm follows, or give it a shape. A
           simplified arm, made for this page to show the idea.
         </p>
-        <div className={styles.controls}>
+        <p className="note without-script">
+          This demo runs in the browser and needs JavaScript.
+        </p>
+        <div className={`needs-script ${styles.controls}`}>
           {shapes.map((shape) => (
             <button
               key={shape.name}

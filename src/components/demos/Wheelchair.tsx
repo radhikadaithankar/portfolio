@@ -301,7 +301,7 @@ export function Wheelchair() {
   const now = gestures[gesture];
   return (
     <figure>
-      <div className={`scene ${styles.drive}`}>
+      <div className={`scene needs-script ${styles.drive}`}>
         <canvas ref={canvasRef} className={styles.floor} aria-hidden="true" />
         <div className={styles.glove}>
           <div
@@ -402,9 +402,12 @@ export function Wheelchair() {
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <p className="note">
+        <p className="note needs-script">
           Drag across the hand to tilt it, or use the arrow keys. An
           illustration of the path from gesture to motor, made for this page.
+        </p>
+        <p className="note without-script">
+          This demo runs in the browser and needs JavaScript.
         </p>
       </figcaption>
     </figure>

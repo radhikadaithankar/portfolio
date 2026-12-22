@@ -41,6 +41,8 @@ export function DigitPad() {
   const untouched = useRef(true);
   const [results, setResults] = useState<number[][] | null>(null);
   const [failed, setFailed] = useState(false);
+  /** On touch screens a tap switches drawing on, so a swipe still scrolls the page. */
+  const [armed, setArmed] = useState(false);
 
   function read() {
     const scratch = document.createElement("canvas");
@@ -102,8 +104,14 @@ export function DigitPad() {
           .catch(() => alive && setFailed(true));
       },
     );
+    // Scrolling away switches drawing off again.
+    const leave = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setArmed(false);
+    });
+    leave.observe(canvas);
     return () => {
       alive = false;
+      leave.disconnect();
       stage.current?.destroy();
     };
   }, []);
@@ -129,14 +137,17 @@ export function DigitPad() {
 
   return (
     <figure>
-      <div className={`scene ${styles.split}`}>
+      <div className={`scene needs-script ${styles.split}`}>
         <div className={styles.board}>
           <canvas
             ref={canvasRef}
             className={styles.slate}
             role="img"
             aria-label="Drawing area for a digit from 0 to 9."
+            data-armed={armed || undefined}
+            onClick={() => setArmed(true)}
             onPointerDown={(event) => {
+              if (event.pointerType === "touch" && !armed) return;
               event.currentTarget.setPointerCapture(event.pointerId);
               if (untouched.current) clear();
               drawing.current = true;
@@ -155,6 +166,7 @@ export function DigitPad() {
           <button type="button" className="control" onClick={clear}>
             Clear
           </button>
+          {!armed && <span className={styles.hint}>Tap to draw</span>}
         </div>
         <div className={styles.guesses}>
           {["residual", "sequential"].map((name, index) => {
@@ -167,10 +179,11 @@ export function DigitPad() {
                 style={{ "--own": colors[index] } as CSSProperties}
               >
                 <span>{titles[name]}</span>
-                <strong
-                  aria-label={best === null ? "No guess yet" : `Guess: ${best}`}
-                >
-                  {best ?? "–"}
+                <strong>
+                  <span className="sr-only">
+                    {best === null ? "No guess yet" : "Guess: "}
+                  </span>
+                  <span aria-hidden={best === null}>{best ?? "–"}</span>
                 </strong>
                 <ol className={styles.bars} aria-hidden="true">
                   {Array.from({ length: 10 }, (_, digit) => (
@@ -190,10 +203,13 @@ export function DigitPad() {
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <p className="note">
+        <p className="note needs-script">
           {failed
             ? "The networks could not load. The project page explains the comparison."
             : "Draw a digit. These two tiny networks were trained for this page and run in your browser. They are not the ResNet18 and VGG13 from the project."}
+        </p>
+        <p className="note without-script">
+          This demo runs in the browser and needs JavaScript.
         </p>
       </figcaption>
     </figure>

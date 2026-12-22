@@ -67,7 +67,7 @@ export function profileStructuredData() {
         jobTitle: [
           "AI engineer",
           "Founder of Evaradh",
-          "Managing Director at CIS",
+          `Managing Director at ${school.name}`,
         ],
         homeLocation: { "@type": "Place", name: identity.location },
         email: `mailto:${contact.email}`,

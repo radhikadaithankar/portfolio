@@ -162,7 +162,7 @@ export default async function ProjectPage({ params }: Props) {
                 project.visual === "school" ? styles.narrow : undefined
               }
             >
-              <ProjectDemo kind={project.visual} />
+              <ProjectDemo kind={project.visual} lead />
             </div>
           </div>
           <div className={styles.body}>

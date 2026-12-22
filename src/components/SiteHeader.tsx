@@ -27,7 +27,7 @@ export function SiteHeader() {
 
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.name}>
+      <Link href="/" className={styles.name} prefetch={false}>
         Radhika Daithankar
       </Link>
       <nav id="site-menu" aria-label="Main" data-open={open || undefined}>
@@ -40,7 +40,7 @@ export function SiteHeader() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
-                <Link href={link.href} data-lead={link.lead}>
+                <Link href={link.href} data-lead={link.lead} prefetch={false}>
                   {link.label}
                 </Link>
               )}

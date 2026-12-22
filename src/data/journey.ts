@@ -58,7 +58,10 @@ export const journey = [
       "Working in education has also made me think about what children need beyond marks: confidence, creativity and the ability to keep learning.",
     ],
     note: "A school became the place where I could put my ideas to work.",
-    link: { href: "/work/school-platform", label: "See what I built for CIS" },
+    link: {
+      href: "/work/school-platform",
+      label: "See what I built for the school",
+    },
   },
   {
     id: "evaradh",

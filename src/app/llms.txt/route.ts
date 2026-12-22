@@ -27,7 +27,7 @@ export function GET() {
     `${identity.fullName} is an ${identity.discipline} based in ${identity.location}, founder of ${company.name} and Managing Director at ${school.name} (${school.shortName}).`,
     "",
     "## Key pages",
-    `- [Portfolio](${absoluteUrl("/")}): projects, experience, capabilities and story`,
+    `- [Portfolio](${absoluteUrl("/")}): projects, experience, skills and story`,
     ...projects.map(
       (project) =>
         `- [${project.shortTitle}](${absoluteUrl(`/work/${project.slug}`)}): ${project.summary}`,

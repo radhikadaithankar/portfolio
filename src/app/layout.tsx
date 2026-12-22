@@ -15,7 +15,6 @@ const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m;t
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  icons: { icon: "/icon.svg" },
   title: siteTitle,
   description: siteDescription,
   authors: [{ name: identity.fullName, url: siteOrigin }],

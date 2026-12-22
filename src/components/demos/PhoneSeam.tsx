@@ -20,8 +20,11 @@ const views = [
   },
 ];
 
-/** One phone, two people. Dragging the seam moves between their screens. */
-export function PhoneSeam() {
+/**
+ * One phone, two people. Dragging the seam moves between their screens.
+ * `lead` is for a page that opens with it: the screens then load at once.
+ */
+export function PhoneSeam({ lead = false }: { lead?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const [seam, setSeam] = useState(50);
   const touched = useRef(false);
@@ -83,6 +86,7 @@ export function PhoneSeam() {
                 width={520}
                 height={1125}
                 sizes="(max-width: 700px) 62vw, 340px"
+                priority={lead}
               />
             ))}
           </div>
@@ -108,7 +112,8 @@ export function PhoneSeam() {
         </div>
       </div>
       <figcaption className="note">
-        Drag across the phone. Shown with a demo school and made-up names.
+        <span className="needs-script">Drag across the phone. </span>
+        Shown with a demo school and made-up names.
       </figcaption>
     </figure>
   );
