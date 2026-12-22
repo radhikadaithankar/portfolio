@@ -1,0 +1,28 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+}
+
+.toggle span {
+  position: relative;
+  width: 2.4rem;
+  height: 1.3rem;
+  border: 1px solid currentColor;
+}
+
+.toggle span::after {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 1rem;
+  background: currentColor;
+  opacity: 0.6;
+  transition: transform 200ms var(--ease);
+}
+
+.toggle[aria-pressed="true"] span::after {
+  opacity: 1;
+  transform: translateX(1rem);
+}

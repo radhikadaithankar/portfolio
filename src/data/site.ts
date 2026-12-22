@@ -33,15 +33,54 @@ export const education = [
     degree: "MSc Artificial Intelligence",
     school: "Queen Mary University of London",
     place: "London, UK",
-    period: "2022 — 2023",
+    period: "2022 – 2023",
+    // Only the years are confirmed, so the timeline runs mid-year to mid-year.
+    from: [2022, 7] as [number, number],
+    to: [2023, 7] as [number, number],
   },
   {
     degree: "B.Tech Computer Science",
-    school: "MGM's Jawaharlal Nehru Engineering College",
+    school: "MGM’s Jawaharlal Nehru Engineering College",
     place: "Aurangabad, India",
-    period: "2017 — 2021",
+    period: "2017 – 2021",
+    from: [2017, 7] as [number, number],
+    to: [2021, 7] as [number, number],
   },
 ];
+
+/** Where each toolkit item was used. Every entry is stated in a role or project on this site. */
+export const toolkitUses: Record<string, string[]> = {
+  PyTorch: [
+    "ResNet18 & VGG13",
+    "Generative adversarial networks",
+    "Regression notebook",
+  ],
+  "CNNs (ResNet, VGG)": ["ResNet18 & VGG13", "The Developers Arena"],
+  GANs: ["Generative adversarial networks"],
+  "Random Forest": ["The Developers Arena"],
+  "Gaussian mixtures": ["Vowel data notebook"],
+  "Demand forecasting": ["JSYSC Holdings, YORI"],
+  Python: ["JSYSC Holdings, YORI", "The Developers Arena"],
+  SQL: ["JSYSC Holdings, YORI"],
+  NumPy: ["The Developers Arena", "Vowel data notebook"],
+  Pandas: ["The Developers Arena", "Unified Mentor"],
+  Excel: ["JSYSC Holdings, YORI"],
+  Tableau: ["Unified Mentor"],
+  Matplotlib: [
+    "Unified Mentor",
+    "Generative adversarial networks",
+    "Regression notebook",
+  ],
+  Flutter: ["Eve Compass", "Voran Services"],
+  TypeScript: ["Eve Compass"],
+  "Node.js & Express": ["Eve Compass"],
+  React: ["Eve Compass"],
+  "PostgreSQL & Prisma": ["Eve Compass"],
+  Firebase: ["Eve Compass"],
+  "Gemini API": ["Eve Compass"],
+  ROS: ["Panda robot motion planning"],
+  Arduino: ["Gesture-controlled wheelchair"],
+};
 
 /** Skills already evidenced in the roles and projects on this site. Add a tool only with a role or project behind it. */
 export const toolkit = [
@@ -90,6 +129,10 @@ export type Role = {
   company: string;
   location?: string;
   period: string;
+  /** `period` as numbers for the timeline: [year, month], counted from 1. */
+  from: [number, number];
+  /** Leave out while the role is current. */
+  to?: [number, number];
   current?: boolean;
   contribution: string;
   highlights: string[];
@@ -103,11 +146,12 @@ export const roles: Role[] = [
     company: "CIS",
     location: "Parbhani, India",
     period: "Nov 2025 – Present",
+    from: [2025, 11],
     current: true,
     contribution:
-      "Leading the school's technology initiatives and turning day-to-day operational needs into working products.",
+      "Leading the school’s technology initiatives and turning day-to-day operational needs into working products.",
     highlights: [
-      "Delivered the school's public website and its management app, with workflows for staff, teachers and parents covering attendance, student records, notifications and appointment booking.",
+      "Delivered the school’s public website and its management app, with workflows for staff, teachers and parents covering attendance, student records, notifications and appointment booking.",
       "Identified operational problems and drove digital solutions into everyday use across the school.",
     ],
     tags: ["Leadership", "Product"],
@@ -115,7 +159,9 @@ export const roles: Role[] = [
   {
     title: "Data Science Intern",
     company: "The Developers Arena",
-    period: "Mar — Sept 2025",
+    period: "Mar – Sept 2025",
+    from: [2025, 3],
+    to: [2025, 9],
     contribution:
       "Worked through the machine learning lifecycle, from preparing datasets to deploying a model.",
     highlights: [
@@ -132,7 +178,9 @@ export const roles: Role[] = [
     title: "Data Analyst",
     company: "JSYSC Holdings Ltd. · YORI",
     location: "London, UK",
-    period: "Apr 2024 — Jun 2025",
+    period: "Apr 2024 – Jun 2025",
+    from: [2024, 4],
+    to: [2025, 6],
     contribution:
       "Built a data-analysis project to make my own work at YORI easier, using sales, point-of-sale and inventory data.",
     highlights: [
@@ -145,7 +193,9 @@ export const roles: Role[] = [
   {
     title: "Data Science Intern",
     company: "Unified Mentor Pvt. Ltd.",
-    period: "Feb — Aug 2024",
+    period: "Feb – Aug 2024",
+    from: [2024, 2],
+    to: [2024, 8],
     contribution:
       "Prepared real-world datasets for analysis and communicated findings through models and visualisations.",
     highlights: [
@@ -157,7 +207,9 @@ export const roles: Role[] = [
   {
     title: "Web Developer",
     company: "Voran Services Pvt. Ltd.",
-    period: "Feb 2021 — Feb 2022",
+    period: "Feb 2021 – Feb 2022",
+    from: [2021, 2],
+    to: [2022, 2],
     contribution:
       "Built interfaces for the web and contributed to mobile application development.",
     highlights: [

@@ -1,0 +1,369 @@
+"use client";
+
+import { useEffect, useRef, type PointerEvent } from "react";
+import { createStage, type Scene, type Stage } from "@/lib/stage";
+import styles from "./demos.module.css";
+
+type Point = [number, number];
+type Vec = [number, number, number];
+
+/** Table space: x to the right, y away from you, z up. The base sits at the back. */
+const base: Vec = [0, 1.28, 0];
+const shoulderHeight = 0.52;
+const upper = 1.18;
+const fore = 1.2;
+const pen = 0.42;
+const reach = { x: 1.72, near: -0.78, far: 0.78 };
+
+const ivory = "#fbf6ea";
+/** Zari gold, light enough to read on the dark table. */
+const thread = "#e2b04e";
+
+const camera = { eye: [0, -3.1, 4.1] as Vec, at: [0, 0.3, 0.2] as Vec };
+
+const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: Vec, b: Vec): Vec => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const unit = (a: Vec): Vec => {
+  const n = Math.hypot(...a);
+  return [a[0] / n, a[1] / n, a[2] / n];
+};
+const forward = unit(sub(camera.at, camera.eye));
+const right = unit(cross(forward, [0, 0, 1]));
+const up = cross(right, forward);
+
+/** Camera scale for a canvas, so the whole table fits. */
+const lens = (width: number, height: number) =>
+  Math.min(width * 1.2, height * 1.8);
+
+function project(
+  p: Vec,
+  width: number,
+  height: number,
+): [number, number, number] {
+  const d = sub(p, camera.eye);
+  const depth = dot(d, forward);
+  const f = lens(width, height) / depth;
+  return [width / 2 + dot(d, right) * f, height * 0.585 - dot(d, up) * f, f];
+}
+
+/** Where a point on the canvas lands on the table. */
+function toTable(x: number, y: number, width: number, height: number): Point {
+  const f = lens(width, height);
+  const a = (x - width / 2) / f;
+  const b = (height * 0.585 - y) / f;
+  const ray: Vec = [
+    forward[0] + right[0] * a + up[0] * b,
+    forward[1] + right[1] * a + up[1] * b,
+    forward[2] + right[2] * a + up[2] * b,
+  ];
+  const t = -camera.eye[2] / Math.min(-0.05, ray[2]);
+  return [
+    Math.max(-reach.x, Math.min(reach.x, camera.eye[0] + ray[0] * t)),
+    Math.max(reach.near, Math.min(reach.far, camera.eye[1] + ray[1] * t)),
+  ];
+}
+
+/** Joint positions that put the pen tip at `tip`: turn the base, then solve the elbow. */
+function solve(tip: Vec): Vec[] {
+  const wrist: Vec = [tip[0], tip[1], tip[2] + pen];
+  const shoulder: Vec = [base[0], base[1], shoulderHeight];
+  const flat = Math.hypot(wrist[0] - base[0], wrist[1] - base[1]) || 0.001;
+  const rise = wrist[2] - shoulderHeight;
+  const far = Math.min(upper + fore - 0.001, Math.hypot(flat, rise));
+  const lift =
+    Math.atan2(rise, flat) +
+    Math.acos((upper * upper + far * far - fore * fore) / (2 * upper * far));
+  const dirX = (wrist[0] - base[0]) / flat;
+  const dirY = (wrist[1] - base[1]) / flat;
+  const elbow: Vec = [
+    shoulder[0] + dirX * Math.cos(lift) * upper,
+    shoulder[1] + dirY * Math.cos(lift) * upper,
+    shoulderHeight + Math.sin(lift) * upper,
+  ];
+  return [base, shoulder, elbow, wrist, tip];
+}
+
+const shapes: { name: string; at: (t: number) => Point }[] = [
+  {
+    name: "Star",
+    at: (t) => {
+      const k = t * 5;
+      const corner = (i: number): Point => {
+        const a = Math.PI / 2 + (i * 4 * Math.PI) / 5;
+        return [Math.cos(a) * 0.82, Math.sin(a) * 0.72 - 0.03];
+      };
+      const i = Math.min(4, Math.floor(k));
+      const [a, b] = [corner(i), corner(i + 1)];
+      return [a[0] + (b[0] - a[0]) * (k - i), a[1] + (b[1] - a[1]) * (k - i)];
+    },
+  },
+  {
+    name: "Rose",
+    at: (t) => {
+      const a = t * Math.PI * 2;
+      const r = 0.45 + 0.32 * Math.cos(a * 6);
+      return [Math.cos(a) * r * 1.2, Math.sin(a) * r * 0.95];
+    },
+  },
+  {
+    name: "Spiral",
+    at: (t) => {
+      const a = t * Math.PI * 9;
+      return [Math.cos(a) * t * 1.05, Math.sin(a) * t * 0.72];
+    },
+  },
+];
+
+const trace = (shape: (typeof shapes)[number]): Point[] =>
+  Array.from({ length: 361 }, (_, i) => shape.at(i / 360));
+
+/** Draw on the table and the arm follows with the pen. */
+export function ArmDraw() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<Stage | null>(null);
+  const strokes = useRef<Point[][]>([]);
+  /** How far the pen has got: which stroke, and the distance along it. */
+  const progress = useRef({ stroke: 0, point: 0 });
+  const tip = useRef<Vec>([0.75, 0.35, 0.34]);
+  const drawing = useRef(false);
+
+  function set(next: Point[][]) {
+    strokes.current = next;
+    progress.current = { stroke: 0, point: 0 };
+    stage.current?.wake();
+  }
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    /** Moves the tip along the strokes. Returns true while there is work left. */
+    function advance(dt: number, still: boolean) {
+      const at = tip.current;
+      const place = progress.current;
+      let budget = still ? Infinity : dt * 2.5;
+      let guard = 0;
+      while (budget > 0 && guard++ < 20000) {
+        const stroke = strokes.current[place.stroke];
+        if (!stroke) break;
+        const down = place.point > 0;
+        const target = stroke[place.point];
+        if (!target) {
+          if (drawing.current && place.stroke === strokes.current.length - 1)
+            return true;
+          place.stroke++;
+          place.point = 0;
+          continue;
+        }
+        // Travel above the table until the start of a stroke, then lower the pen.
+        const gap = Math.hypot(target[0] - at[0], target[1] - at[1]);
+        const goalZ = down || gap < 0.012 ? 0 : 0.2;
+        const dz = goalZ - at[2];
+        if (!down && Math.abs(dz) > 0.004 && (gap < 0.012 || at[2] < 0.1)) {
+          const step = Math.min(budget, Math.abs(dz));
+          at[2] += Math.sign(dz) * step;
+          budget -= step;
+          continue;
+        }
+        if (gap < 0.012) {
+          at[0] = target[0];
+          at[1] = target[1];
+          place.point++;
+          continue;
+        }
+        const step = Math.min(budget, gap);
+        at[0] += ((target[0] - at[0]) / gap) * step;
+        at[1] += ((target[1] - at[1]) / gap) * step;
+        at[2] += Math.max(-step, Math.min(step, dz));
+        budget -= step;
+      }
+      if (strokes.current[place.stroke]) return true;
+      if (at[2] >= 0.3) return false;
+      at[2] = still ? 0.3 : Math.min(0.3, at[2] + dt * 0.8);
+      return !still;
+    }
+
+    function draw({ ctx, width, height, dt, palette, still }: Scene) {
+      const busy = advance(dt, still);
+      const at = (p: Vec) => project(p, width, height);
+      const line = (points: Vec[]) => {
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const [x, y] = at(p);
+          if (i) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        });
+      };
+      ctx.lineCap = ctx.lineJoin = "round";
+
+      // The table, ruled like squared paper.
+      ctx.strokeStyle = ivory;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.14;
+      for (let i = -9; i <= 9; i++) {
+        line([
+          [i * 0.2, -1.5, 0],
+          [i * 0.2, 1.6, 0],
+        ]);
+        ctx.stroke();
+      }
+      for (let i = -7; i <= 8; i++) {
+        line([
+          [-1.8, i * 0.2, 0],
+          [1.8, i * 0.2, 0],
+        ]);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // What was asked for, then what the pen has drawn so far.
+      const { stroke, point } = progress.current;
+      strokes.current.forEach((points, index) => {
+        if (points.length < 2) return;
+        const flat = points.map(([x, y]): Vec => [x, y, 0]);
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = ivory;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([2, 6]);
+        line(flat);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        if (index > stroke || (index === stroke && !point)) return;
+        ctx.strokeStyle = thread;
+        ctx.lineWidth = Math.max(2.5, width * 0.0042);
+        const done = index < stroke ? flat : flat.slice(0, point);
+        if (index === stroke) done.push([tip.current[0], tip.current[1], 0]);
+        line(done);
+        ctx.stroke();
+      });
+
+      const joints = solve(tip.current);
+      const size = at(joints[1])[2];
+
+      ctx.strokeStyle = "#000";
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = size * 0.13;
+      line(joints.map(([x, y, z]): Vec => [x + z * 0.24, y + z * 0.1, 0]));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      const limb = (a: Vec, b: Vec, thick: number) => {
+        for (const [color, extra] of [
+          [palette.ink, 2.4],
+          [ivory, 0],
+        ] as const) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = thick * size + extra;
+          line([a, b]);
+          ctx.stroke();
+        }
+      };
+      const joint = (p: Vec, radius: number) => {
+        const [x, y] = at(p);
+        ctx.fillStyle = palette.ink;
+        ctx.beginPath();
+        ctx.arc(x, y, radius * size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = thread;
+        ctx.beginPath();
+        ctx.arc(x, y, radius * size * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      const [foot, shoulder, elbow, wrist, end] = joints;
+      const [fx, fy, fs] = at(foot);
+      ctx.fillStyle = palette.ink;
+      ctx.beginPath();
+      ctx.ellipse(fx, fy, fs * 0.27, fs * 0.17, 0, 0, Math.PI * 2);
+      ctx.fill();
+      limb(foot, shoulder, 0.24);
+      limb(shoulder, elbow, 0.19);
+      limb(elbow, wrist, 0.145);
+      joint(shoulder, 0.125);
+      joint(elbow, 0.11);
+      const hand: Vec = [end[0], end[1], end[2] + pen * 0.52];
+      limb(wrist, hand, 0.12);
+      joint(wrist, 0.08);
+      ctx.strokeStyle = thread;
+      ctx.lineWidth = Math.max(2, size * 0.034);
+      line([hand, end]);
+      ctx.stroke();
+      return busy;
+    }
+
+    stage.current = createStage(canvas, draw, () => {
+      if (!strokes.current.length) set([trace(shapes[1])]);
+    });
+    return () => stage.current?.destroy();
+  }, []);
+
+  function locate(event: PointerEvent<HTMLCanvasElement>): Point {
+    const box = event.currentTarget.getBoundingClientRect();
+    return toTable(
+      event.clientX - box.left,
+      event.clientY - box.top,
+      box.width,
+      box.height,
+    );
+  }
+
+  return (
+    <figure>
+      <canvas
+        ref={canvasRef}
+        className={styles.table}
+        role="img"
+        aria-label="A simplified robot arm at a table, drawing the chosen shape with a pen."
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drawing.current = true;
+          const start = [locate(event)];
+          const finished = !strokes.current[progress.current.stroke];
+          if (finished) set([start]);
+          else strokes.current.push(start);
+          stage.current?.wake();
+        }}
+        onPointerMove={(event) => {
+          if (!drawing.current) return;
+          const stroke = strokes.current.at(-1)!;
+          const next = locate(event);
+          const last = stroke.at(-1)!;
+          if (Math.hypot(next[0] - last[0], next[1] - last[1]) > 0.02)
+            stroke.push(next);
+          stage.current?.wake();
+        }}
+        onPointerUp={() => {
+          drawing.current = false;
+          stage.current?.wake();
+        }}
+        onPointerCancel={() => {
+          drawing.current = false;
+          stage.current?.wake();
+        }}
+      />
+      <figcaption className={styles.caption}>
+        <p className="note">
+          Draw on the table and the arm follows, or give it a shape. A
+          simplified arm, made for this page to show the idea.
+        </p>
+        <div className={styles.controls}>
+          {shapes.map((shape) => (
+            <button
+              key={shape.name}
+              type="button"
+              className="control"
+              onClick={() => set([trace(shape)])}
+            >
+              {shape.name}
+            </button>
+          ))}
+        </div>
+      </figcaption>
+    </figure>
+  );
+}

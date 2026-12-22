@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/data/projects";
-import { Nav } from "@/components/Nav";
-import { ProjectVisual } from "@/components/ProjectVisual";
-import { LiveWebsites } from "@/components/LiveWebsites";
-import { ProjectMedia } from "@/components/ProjectMedia";
-import { SchoolCaseStudy } from "@/components/SchoolCaseStudy";
-import { Contact } from "@/components/sections/Contact";
+import { ProjectDemo } from "@/components/ProjectDemo";
+import { ProjectVideo } from "@/components/ProjectVideo";
+import { SiteHeader } from "@/components/SiteHeader";
 import { StructuredData } from "@/components/StructuredData";
+import { Contact } from "@/components/sections/Contact";
+import { Silk } from "@/components/silk/Silk";
+import { projects, type Project, type ProjectDetail } from "@/data/projects";
+import { company, school } from "@/data/site";
 import { absoluteUrl, projectStructuredData, socialImage } from "@/lib/seo";
+import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,15 +48,105 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Copy in the data files separates paragraphs with a blank line. */
+function Paragraphs({ text }: { text: string }) {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => <p key={paragraph}>{paragraph}</p>);
+}
+
+function Details({ items }: { items: ProjectDetail[] }) {
+  return items.map((item) => (
+    <div key={item.title} className={styles.detail}>
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+    </div>
+  ));
+}
+
+function Scope({ project }: { project: Project }) {
+  return (
+    <ul className={styles.scope}>
+      {project.scope.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function StudyStory({ project }: { project: Project }) {
+  return (
+    <>
+      <section>
+        <h2>{project.question}</h2>
+        <p>{project.approach}</p>
+        <Scope project={project} />
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <Details items={project.details} />
+      </section>
+      <section>
+        <h2>{project.delivery.title}</h2>
+        <p>{project.delivery.text}</p>
+      </section>
+    </>
+  );
+}
+
+/** Unfilled fields stay undefined in the data and never show as blanks. */
+function ProductStory({ project }: { project: Project }) {
+  const study = project.caseStudy!;
+  return (
+    <>
+      {study.problem && (
+        <section>
+          <h2>The problem</h2>
+          <Paragraphs text={study.problem} />
+        </section>
+      )}
+      <section>
+        <h2>What I built</h2>
+        <p>{project.approach}</p>
+        <Scope project={project} />
+        <Details items={project.details} />
+      </section>
+      {study.aiAssistant && (
+        <section>
+          <h2>How the AI assistant works</h2>
+          <Details items={study.aiAssistant} />
+        </section>
+      )}
+      {(study.results || study.measurableResult) && (
+        <section>
+          <h2>Results</h2>
+          {study.results && <p>{study.results}</p>}
+          {study.measurableResult && <p>{study.measurableResult}</p>}
+        </section>
+      )}
+      {study.privacyAndSafety && (
+        <section>
+          <h2>Privacy and safety</h2>
+          <Paragraphs text={study.privacyAndSafety} />
+        </section>
+      )}
+    </>
+  );
+}
+
+const demoWidth: Partial<Record<Project["visual"], string>> = {
+  school: styles.narrow,
+  networks: styles.narrow,
+  gan: styles.square,
+};
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const index = projects.findIndex((project) => project.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
-  const metadata = [project.year, project.context].filter((value) =>
-    value?.trim(),
-  );
+  const context = [project.year, project.context].filter(Boolean).join(", ");
 
   return (
     <>
@@ -63,135 +154,87 @@ export default async function ProjectPage({ params }: Props) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div id="top" />
-      <Nav subpage />
+      <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <article className="case-study shell">
-          <Link href="/#projects" className="back-link">
-            ← All work
-          </Link>
-          <header className="case-header">
-            <p className="eyebrow">
-              {project.number} / {project.discipline}
-            </p>
-            <h1>{project.title}</h1>
-            <p>{project.caseStudy?.oneLiner?.trim() || project.summary}</p>
+        <article>
+          <header className={`on-silk ${styles.head}`}>
+            <Silk border={60} />
+            <h1 data-woven>{project.title}</h1>
+            <p>{project.caseStudy?.oneLiner ?? project.summary}</p>
           </header>
-          {project.visual === "school" && <LiveWebsites />}
-          {!project.caseStudy && (
-            <figure className="case-visual">
-              <ProjectVisual kind={project.visual} />
-              <figcaption>
-                {project.visual === "school"
-                  ? "Eve Compass on an iPhone, signed in to a demo school with made-up names."
-                  : "Explanatory illustration of the project’s approach."}
-              </figcaption>
-            </figure>
-          )}
-          <div className="case-body">
-            <aside className="case-meta">
-              {metadata.length > 0 && (
-                <p className="case-context">{metadata.join(" · ")}</p>
-              )}
-              {project.resultLine?.trim() && (
-                <p className="case-contribution">{project.resultLine}</p>
-              )}
-              <h2>My contribution</h2>
-              <p className="case-contribution">{project.contribution}</p>
-              <h2>
-                {project.category === "Product" ? "Focus" : "Tools & concepts"}
-              </h2>
-              <ul className="project-tags">
-                {project.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-              {project.repository && (
-                <a
-                  className="text-link case-source"
-                  href={project.repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View code on GitHub <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </aside>
-            <div className="case-story">
-              {project.caseStudy ? (
-                <SchoolCaseStudy project={project} />
-              ) : (
-                <>
-                  <section>
-                    <p className="eyebrow">The question</p>
-                    <h2>{project.question}</h2>
-                  </section>
-                  <section>
-                    <h2>The approach</h2>
-                    <p>{project.approach}</p>
-                  </section>
-                  <section>
-                    <h2>Project scope</h2>
-                    <ul className="case-scope">
-                      {project.scope.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section>
-                    <h2>How it works</h2>
-                    {project.details.map((detail) => (
-                      <div key={detail.title}>
-                        <h3>{detail.title}</h3>
-                        <p>{detail.text}</p>
-                      </div>
-                    ))}
-                  </section>
-                  <section className="case-delivery">
-                    <p className="eyebrow">The build</p>
-                    <h2>{project.delivery.title}</h2>
-                    <p>{project.delivery.text}</p>
-                    {project.repository && (
+          <div className={styles.demo}>
+            <div className={demoWidth[project.visual]}>
+              <ProjectDemo kind={project.visual} />
+            </div>
+          </div>
+          <div className={styles.body}>
+            <aside className={styles.side} aria-label="Project facts">
+              <div className={project.media ? undefined : styles.stay}>
+                {project.resultLine && (
+                  <p className={styles.result}>{project.resultLine}</p>
+                )}
+                <div>
+                  <h2>My contribution</h2>
+                  <p>{project.contribution}</p>
+                </div>
+                <div>
+                  <h2>
+                    {project.category === "Product"
+                      ? "Focus"
+                      : "Tools and concepts"}
+                  </h2>
+                  <p>{project.tools.join(", ")}</p>
+                </div>
+                {context && (
+                  <div>
+                    <h2>Context</h2>
+                    <p>{context}</p>
+                  </div>
+                )}
+                {project.repository && (
+                  <a
+                    href={project.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View the code on GitHub
+                  </a>
+                )}
+                {project.visual === "school" && (
+                  <div>
+                    <h2>See them live</h2>
+                    {[school, company].map((site) => (
                       <a
-                        className="text-link"
-                        href={project.repository}
+                        key={site.url}
+                        href={site.url}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Explore the implementation{" "}
-                        <span aria-hidden="true">↗</span>
+                        {site.name}
                       </a>
-                    )}
-                  </section>
-                </>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {project.media && (
+                <div className={styles.media}>
+                  <ProjectVideo media={project.media} />
+                </div>
               )}
-              {!project.caseStudy && <ProjectMedia media={project.media} />}
+            </aside>
+            <div className={styles.story}>
+              {project.caseStudy ? (
+                <ProductStory project={project} />
+              ) : (
+                <StudyStory project={project} />
+              )}
             </div>
           </div>
-          {project.caseStudy && (
-            <section
-              className="case-story case-media"
-              aria-labelledby="case-media-title"
-            >
-              <h2 id="case-media-title">Media</h2>
-              <figure className="case-visual">
-                <ProjectVisual kind={project.visual} />
-                <figcaption>
-                  Eve Compass on an iPhone, signed in to a demo school with
-                  made-up names.
-                </figcaption>
-              </figure>
-              <ProjectMedia media={project.media} />
-            </section>
-          )}
-          <Link className="case-next" href={`/work/${next.slug}`}>
-            <div>
-              <p className="eyebrow">Next project / {next.number}</p>
-              <h2>{next.shortTitle}</h2>
-            </div>
-            <span aria-hidden="true">↗</span>
-          </Link>
         </article>
+        <Link className={styles.next} href={`/work/${next.slug}`}>
+          <span>Next project</span>
+          <strong>{next.shortTitle}</strong>
+        </Link>
         <Contact />
       </main>
     </>

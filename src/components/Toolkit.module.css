@@ -1,0 +1,77 @@
+.toolkit {
+  display: grid;
+  grid-template-columns: clamp(15rem, 27vw, 24rem) minmax(0, 1fr);
+  gap: 2.5rem 1.5rem;
+  margin-top: var(--chapter);
+}
+
+.where {
+  min-height: 13rem;
+}
+
+.where h3 {
+  margin-bottom: 1.1rem;
+  font-size: calc(var(--text-title) * 0.9);
+  color: var(--accent);
+}
+
+.toolkit dl {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.toolkit dt {
+  color: var(--ink-soft);
+}
+
+.toolkit dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.1rem, 2vw, 2rem);
+}
+
+.toolkit button {
+  min-height: 2.75rem;
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  text-align: left;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.toolkit button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .toolkit {
+    grid-template-columns: 1fr;
+  }
+
+  .where {
+    position: sticky;
+    z-index: 1;
+    top: 3.75rem;
+    min-height: 0;
+    padding: 1rem 0;
+    background: var(--field);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .where h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .where p {
+    display: none;
+  }
+
+  .where ul {
+    min-height: 3em;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+}

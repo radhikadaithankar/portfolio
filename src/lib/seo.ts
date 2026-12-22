@@ -18,7 +18,7 @@ export const absoluteUrl = (path: string) =>
 export const siteTitle = "Radhika Daithankar | AI Engineer & Evaradh Founder";
 export const siteDescription = positioning.description;
 export const socialImage = {
-  url: absoluteUrl("/opengraph-image"),
+  url: absoluteUrl("/social.jpg"),
   width: 1200,
   height: 630,
   alt: `Radhika Daithankar. ${positioning.statement}`,

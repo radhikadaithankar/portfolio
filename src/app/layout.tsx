@@ -1,16 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Ysabeau } from "next/font/google";
 import "./globals.css";
 import { identity } from "@/data/site";
 import { siteOrigin, siteTitle, siteDescription, socialImage } from "@/lib/seo";
-import { motionStyles } from "@/lib/motion";
+import { defaultSilk, silks, silkStorageKey } from "@/data/silks";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const ysabeau = Ysabeau({
+  variable: "--font-body",
   subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
 });
+
+/** Runs before first paint, so a saved colour or motion choice never flashes. */
+const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m,s;try{m=localStorage.getItem("portfolio-motion-v1");s=localStorage.getItem("${silkStorageKey}")}catch{}d.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full";if(${JSON.stringify(silks.map((silk) => silk.id))}.includes(s))d.silk=s})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d4b89d",
+  themeColor: "#062f31",
   width: "device-width",
   initialScale: 1,
 };
@@ -61,18 +64,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      style={motionStyles}
+      data-silk={defaultSilk}
       suppressHydrationWarning
-      className={`${figtree.variable} antialiased`}
+      className={ysabeau.variable}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(()=>{let p;try{p=localStorage.getItem("portfolio-motion-v1")}catch{}document.documentElement.dataset.motion=p==="reduce"||p!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full"})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: applyPreferences }} />
       </head>
-      <body className="min-h-screen bg-ivory text-ink">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

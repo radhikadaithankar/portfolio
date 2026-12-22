@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/sections/Hero";
-import { Statement } from "@/components/sections/Statement";
-import { Capabilities } from "@/components/sections/Capabilities";
-import { Projects } from "@/components/sections/Projects";
-import { Experience } from "@/components/sections/Experience";
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Faq } from "@/components/sections/Faq";
+import { SiteHeader } from "@/components/SiteHeader";
 import { StructuredData } from "@/components/StructuredData";
+import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
+import { Faq } from "@/components/sections/Faq";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Story } from "@/components/sections/Story";
 import { profileStructuredData } from "@/lib/seo";
-import { PortfolioMotion } from "@/components/PortfolioMotion";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -23,15 +20,12 @@ export default function Home() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav />
-      <PortfolioMotion />
+      <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Statement />
         <Projects />
-        <Capabilities />
         <Experience />
-        <About />
+        <Story />
         <Faq />
         <Contact />
       </main>

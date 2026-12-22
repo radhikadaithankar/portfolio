@@ -1,18 +1,19 @@
 "use client";
 
 import { setReducedMotion, useReducedMotion } from "@/lib/motion-preference";
+import styles from "./MotionToggle.module.css";
 
 export function MotionToggle() {
   const reduced = useReducedMotion();
   return (
     <button
-      className="motion-toggle"
+      className={styles.toggle}
       type="button"
       aria-pressed={reduced}
       onClick={() => setReducedMotion(!reduced)}
     >
       Reduce motion
-      <span className="motion-switch" aria-hidden="true" />
+      <span aria-hidden="true" />
     </button>
   );
 }

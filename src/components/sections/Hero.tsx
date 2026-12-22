@@ -1,62 +1,23 @@
-import { LocalTime } from "../LocalTime";
-import { company, identity } from "@/data/site";
-
-/** Each word fades up once on load; one readable name stays for screen readers. */
-function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
-  return (
-    <span className="hero-letters" aria-hidden="true">
-      {[...text].map((letter, index) => (
-        <span
-          key={index}
-          className="hero-letter"
-          style={{ "--i": index + offset } as React.CSSProperties}
-        >
-          {letter}
-        </span>
-      ))}
-    </span>
-  );
-}
+import { company, identity, positioning, school } from "@/data/site";
+import { Silk } from "../silk/Silk";
+import { SilkPicker } from "../silk/SilkPicker";
+import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
-    <section id="top" className="v-hero">
-      <h1 className="v-name">
-        <span className="sr-only">{identity.fullName}</span>
-        <span className="v-name-top">
-          <Letters text={identity.firstName} />
-        </span>
-        <span className="v-name-bottom">
-          <Letters text={identity.lastName} offset={7} />
-        </span>
+    <section id="top" className={`on-silk ${styles.hero}`}>
+      <Silk border={84} />
+      <h1 className={styles.name} data-woven>
+        <span>{identity.firstName}</span> <span>{identity.lastName}</span>
       </h1>
-
-      <div className="v-hero-bar shell">
-        <p className="v-hero-role">
-          {identity.discipline}
-          <span aria-hidden="true"> · </span>
-          <span className="sr-only">, </span>
-          Founder of {company.name}
-        </p>
-        <div className="v-hero-cta">
-          <a className="pill pill-light" href="#projects">
-            See the work <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            className="pill pill-ghost"
-            href="https://cv.radhikakd.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            CV <span aria-hidden="true">↗</span>
-          </a>
+      <div className={styles.foot}>
+        <div className={styles.lead}>
+          <p className={styles.statement}>{positioning.statement}</p>
+          <p>
+            Founder of {company.name}. Managing Director at {school.name}.
+          </p>
         </div>
-        <p className="v-hero-meta">
-          <span className="status-dot" aria-hidden="true" />
-          {identity.location}
-          <span aria-hidden="true">·</span>
-          <LocalTime />
-        </p>
+        <SilkPicker name="silk" />
       </div>
     </section>
   );

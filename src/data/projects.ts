@@ -44,6 +44,13 @@ export type Project = {
   visual: "school" | "networks" | "gan" | "robot" | "gesture";
 };
 
+/** Who Eve Compass serves at Chintamani. Same totals as `resultLine` below. */
+export const schoolPeople = [
+  { label: "teachers", count: 28 },
+  { label: "students", count: 290 },
+  { label: "parents", count: 359 },
+];
+
 // Project facts were checked against Radhika's supplied CV. On 28 September
 // 2026, she confirmed sole authorship of all five projects, including both
 // the CIS website and management app. This describes project work, not
@@ -62,7 +69,7 @@ export const projects: Project[] = [
     category: "Product",
     discipline: "School operations · Parent engagement",
     summary:
-      "The school website and Eve Compass, Evaradh's school management app, with AI support for teacher tasks and class-level explanations.",
+      "The school website and Eve Compass, Evaradh’s school management app, with AI support for teacher tasks and class-level explanations.",
     contribution:
       "I independently built the school website and Eve Compass, including the role-based workflows, attendance, parent notifications and appointment booking.",
     question:
@@ -106,7 +113,7 @@ export const projects: Project[] = [
       // Checked against the Eve Compass code and its privacy policy on
       // 31 October 2026 (ai.routes.ts, ai/audit.ts, ai/quota.ts, legalPages.ts).
       privacyAndSafety: [
-        "Only signed-in teachers, parents and office staff can use the assistant, and it works inside each person's role: a request for information that role cannot see is refused. Parents only ever get answers about their own children, and the server checks that on every request rather than trusting the app.",
+        "Only signed-in teachers, parents and office staff can use the assistant, and it works inside each person’s role: a request for information that role cannot see is refused. Parents only ever get answers about their own children, and the server checks that on every request rather than trusting the app.",
         "The assistant drafts; people decide. When it prepares attendance, homework or a notice, the teacher sees the draft and nothing is saved or sent until they review it and tap Save or Post. A draft with a name it could not match cannot be saved at all.",
         "Every action taken through the assistant is logged with who did it, their role and the outcome, and each school has a daily allowance of AI calls. To write a reply, the question and the records needed to answer it go to Google Gemini; report-card drafts identify students by number, not by name. Parents can delete their own account from the app, as the privacy policy describes.",
       ].join("\n\n"),
@@ -118,9 +125,9 @@ export const projects: Project[] = [
       portrait: true,
       src: "/media/eve-compass-demo.mp4",
       poster: "/media/eve-compass-demo-poster.jpg",
-      alt: "Eve Compass on an iPhone: a teacher's home screen with today's classes, the day's timetable, quick actions and the AI assistant greeting the teacher.",
+      alt: "Eve Compass on an iPhone: a teacher’s home screen with today’s classes, the day’s timetable, quick actions and the AI assistant greeting the teacher.",
       caption:
-        "A teacher's day in Eve Compass, shown with a demo school and made-up names.",
+        "A teacher’s day in Eve Compass, shown with a demo school and made-up names.",
     },
     scope: [
       "Public school website",
@@ -131,12 +138,12 @@ export const projects: Project[] = [
     ],
     delivery: {
       title: "In use at Chintamani",
-      text: "The school website and Eve Compass are both live. Together, they cover how families first learn about the school and how staff and parents manage the school day. Eve Compass is Evaradh's first product, in use at Chintamani International School in Parbhani.",
+      text: "The school website and Eve Compass are both live. Together, they cover how families first learn about the school and how staff and parents manage the school day. Eve Compass is Evaradh’s first product, in use at Chintamani International School in Parbhani.",
     },
     details: [
       {
         title: "A view for each role",
-        text: "Teachers, parents and operations staff use separate experiences within one platform. Access is organised around each role's responsibilities.",
+        text: "Teachers, parents and operations staff use separate experiences within one platform. Access is organised around each role’s responsibilities.",
       },
       {
         title: "Teacher check-in on campus",
@@ -151,8 +158,8 @@ export const projects: Project[] = [
         text: "Teachers publish when they are free and parents reserve one of those slots, so a conversation happens at an agreed time rather than interrupting a lesson.",
       },
       {
-        title: "How it's built",
-        text: "The teacher and parent apps are written in Flutter for Android and iOS. A TypeScript, Node.js and Express API with Prisma and PostgreSQL serves them and a React admin dashboard. Firebase Cloud Messaging delivers notifications, and the AI assistant runs on Google's Gemini API. The public school website is built with React and Vite and served from Cloudflare.",
+        title: "How it’s built",
+        text: "The teacher and parent apps are written in Flutter for Android and iOS. A TypeScript, Node.js and Express API with Prisma and PostgreSQL serves them and a React admin dashboard. Firebase Cloud Messaging delivers notifications, and the AI assistant runs on Google’s Gemini API. The public school website is built with React and Vite and served from Cloudflare.",
       },
       {
         title: "The rest of the school day",
@@ -196,7 +203,7 @@ export const projects: Project[] = [
     details: [
       {
         title: "Plan the path",
-        text: "The drawing routine describes the end-effector's movement in Cartesian space, translating a shape into a sequence of positions.",
+        text: "The drawing routine describes the end-effector’s movement in Cartesian space, translating a shape into a sequence of positions.",
       },
       {
         title: "Move the arm",
@@ -239,7 +246,7 @@ export const projects: Project[] = [
       },
       {
         title: "Translate it into motion",
-        text: "The classified gesture maps to motor commands in the Arduino-based wheelchair system, connecting the model's output with physical movement.",
+        text: "The classified gesture maps to motor commands in the Arduino-based wheelchair system, connecting the model’s output with physical movement.",
       },
     ],
     tools: ["Arduino", "Machine learning", "Embedded systems"],
@@ -260,7 +267,7 @@ export const projects: Project[] = [
     question:
       "How do two different network architectures approach the same image classification task?",
     approach:
-      "I trained ResNet18 and VGG13 on MNIST using PyTorch. Keeping the dataset the same focuses the comparison on the architectures, including ResNet's residual connections and VGG's sequential layers.",
+      "I trained ResNet18 and VGG13 on MNIST using PyTorch. Keeping the dataset the same focuses the comparison on the architectures, including ResNet’s residual connections and VGG’s sequential layers.",
     context: "Academic experiment · Computer vision",
     scope: [
       "MNIST image classification",
@@ -327,7 +334,7 @@ export const projects: Project[] = [
       },
       {
         title: "Watch the training process",
-        text: "MNIST images are normalised before training. The loop records each network's loss and the time per epoch, while the sample-grid helper makes it possible to inspect the generated images as training progresses.",
+        text: "MNIST images are normalised before training. The loop records each network’s loss and the time per epoch, while the sample-grid helper makes it possible to inspect the generated images as training progresses.",
       },
     ],
     tools: ["PyTorch", "MNIST", "Adam", "Matplotlib"],

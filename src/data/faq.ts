@@ -18,14 +18,14 @@ export const faq = [
   },
   {
     question: "Can my school use Eve Compass?",
-    answer: `Eve Compass is ${company.name}'s first product. Schools that want Compass, or a custom build for their own workflows, can get in touch through ${company.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}.`,
+    answer: `Eve Compass is ${company.name}’s first product. Schools that want Compass, or a custom build for their own workflows, can get in touch through ${company.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}.`,
   },
   {
     question: `What roles is ${identity.firstName} open to?`,
     answer: `AI and data roles, including machine learning, data science and AI product engineering. The quickest way to start a conversation is by email at ${contact.email}, and the full CV is at cv.radhikakd.com.`,
   },
   {
-    question: `Where can I see ${identity.firstName}'s code?`,
+    question: `Where can I see ${identity.firstName}’s code?`,
     answer: `On GitHub at ${contact.github.replace(/^https?:\/\//, "")}, including the public notebooks for the generative adversarial network, regression and Gaussian mixture projects.`,
   },
 ];

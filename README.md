@@ -1,6 +1,6 @@
 # Radhika Daithankar's portfolio
 
-A portfolio organised around project stories and a visual work gallery. Chintamani International School is the featured project, supported by an editorial gallery of machine learning and robotics work.
+The design is built on shot silk: cloth woven from two colours, so the colour you see changes with the angle. The homepage name is woven into a live piece of it, and each project comes with something to play with.
 
 ## Run locally
 
@@ -18,43 +18,60 @@ npm run build
 npm run start
 ```
 
-## Content and structure
+## Where things are
 
-The site uses 60% mocha, 30% latte and 10% burgundy, with Figtree for all text, including italic burgundy accents. Sections: a centred hero with the 3D arm in front of the name and a rotating text ring, a scroll-lit statement, stacking project cards, a capabilities bento with the 3D skills sphere, a sideways-scrolling experience timeline, the story map in a latte card, and a contact card.
+Content, in `src/data/`:
 
-- `src/data/site.ts`: identity, contact, experience and education.
-- `src/data/projects.ts`: project facts and individual page content.
-- `src/components/sections/`: homepage hero, filterable work gallery, visible work experience, about and contact.
-- `src/data/journey.ts`: six chapters adapted from Radhika's personal story. Unreleased ideas remain labelled as explorations.
-- `src/components/JourneyMap.tsx`: interactive story map with chapter selection, keyboard navigation, reduced-motion support and a native disclosure containing the complete story. On screens at least 1051px wide where the stage fits below the sticky header, the map pins and each scroll step advances a chapter; stops and Previous/Next scroll to their chapter. Smaller screens keep click-through navigation. The route is schematic, not geographic.
-- `src/components/PortfolioMotion.tsx`: scroll reveals, staggered project-filter entrances, heading wipes, toolkit cascades, the experience timeline fill, the CIS phones' scroll-linked 3D swing, magnetic buttons, story parallax and reading progress. Above-the-fold text paints without an entrance delay; all enhancements clean up on navigation.
-- `src/components/HeroRobot.tsx` and `RobotArmScene.tsx`: the idle-loaded three.js arm. It follows the pointer, spins when dragged and traces a rose with its gripper when clicked or tapped. It runs on any device with more than four cores and four GB of memory, including phones, and falls back to `RobotArmFallback.tsx` for reduced motion or no WebGL.
-- `src/components/SkillOrb.tsx`: a decorative, draggable CSS 3D sphere of the toolkit under Education. The toolkit list remains the accessible source.
-- `src/components/CISAppScreens.tsx`: public teacher and parent app previews.
-- `src/components/ProjectVisual.tsx`: project visuals and technical concept diagrams.
-- `src/app/work/[slug]/page.tsx`: statically generated project pages.
-- `src/app/globals.css`: layout, responsive styles and interaction states. Font sizes come from the `--type-*` scale on `:root`; add a token rather than a one-off size.
-- `src/app/opengraph-image.tsx`: social sharing image.
+- `site.ts`: identity, contact, roles, education and the toolkit. `from` and `to` on a role or degree place its bar on the timeline. `toolkitUses` says where each tool was used.
+- `projects.ts`: project facts, the Eve Compass case study and the notebooks.
+- `journey.ts`: the six chapters of the story. Unreleased ideas stay labelled as explorations.
+- `faq.ts`: the quick answers, also used for structured data.
+- `silks.ts`: the four colourways. Page colours for each are in `src/app/globals.css` under the matching `data-silk` value.
 
-The project gallery uses client state for category filters. Navigation, scrolling and the background disclosure use native browser behavior. Later design explorations remain in `src/components/studio/` and `src/design-archive/`, outside public routes. Files under `docs/` record design evaluations and the [site audit](docs/gap-audit.md).
+Interface, in `src/components/`:
+
+- `silk/`: the cloth. `shader.ts` lights the warp and weft threads separately, `loom.ts` runs it and simulates the pointer pressing on the cloth, and `Silk.tsx` mounts it. Text marked `data-woven` inside the same parent is woven in.
+- `demos/`: one interactive piece per project, chosen in `ProjectDemo.tsx`. The same ones appear on the homepage and the project pages.
+- `sections/`: the homepage, top to bottom.
+
+`src/lib/stage.ts` is the shared canvas helper. It handles sizing, pausing offscreen and colour changes, so each demo only draws.
+
+## The demos
+
+| Project | What it does | What it is not |
+| --- | --- | --- |
+| Eve Compass | Drag between the teacher and parent screens; one thread for each of the 677 people at the school | Real school data: the screens use a demo school |
+| Panda robot | A simplified arm follows whatever you draw, using inverse kinematics | The ROS package |
+| Wheelchair | Tilt a hand and see the gesture, the motor command and the chair | The Arduino build or its classifier |
+| ResNet18 & VGG13 | Two tiny networks read a digit as you draw it, one with skip connections and one without | The trained models from the project |
+| GAN | Scrub from noise to digits through 100 epochs | Output saved from the original notebook |
+
+Each demo says this on the page too. Keep those notes when changing the copy.
+
+### Retraining the models
+
+`public/models/` and `src/data/gan-epochs.json` come from the scripts in `scripts/train/`. They need Python with `torch`, `numpy` and `pillow`, and the four [MNIST](https://storage.googleapis.com/cvdf-datasets/mnist/) `.gz` files in one folder.
+
+```bash
+python scripts/train/digits.py <mnist folder> <output folder>
+python scripts/train/gan.py <mnist folder> <output folder>
+```
+
+`gan.py` uses the same networks and settings as the public notebook. Copy `digits.bin`, `digits.json` and `gan-epochs.webp` to `public/models/`, and `gan-epochs.json` to `src/data/`.
 
 ## Updating project evidence
 
-The shared hero and social positioning lives in `src/data/site.ts`. Contact offers separate routes for hiring teams and Evaradh clients. The story carousel and expanded story both continue to read `src/data/journey.ts`.
+Projects accept optional `year`, `resultLine` and `media` fields, and roles accept an optional `impact` line. Leave unknown values undefined and the page omits them. Use verified outcomes, and include a baseline, period and source with any measured result. `schoolPeople` in `projects.ts` must match the totals in Eve Compass's `resultLine`.
 
-In `src/data/projects.ts`, `collection` separates featured work from academic experiments. Category filters apply to both collections; the academic notebooks appear under All work and AI & ML. Public project slugs stay unchanged.
+Comments marked `TODO(...)` identify content awaiting confirmation. Keep drafting notes in comments; the export check rejects visible TODO text.
 
-Projects accept optional `year`, `context`, `resultLine` and `media` fields. Roles in `src/data/site.ts` accept an optional `impact` line. Leave unknown values undefined; the UI omits them. Use verified outcomes and include a baseline, period and source when publishing a measured result.
+## Motion, colour and fallbacks
 
-The CIS project's `caseStudy` holds its one-liner, problem, AI explanations, results, privacy information and future plans. Existing build details and screenshots are retained. Comments marked `TODO(...)` identify content awaiting confirmation. Empty strings and undefined optional fields do not create visible sections. Keep drafting notes in comments; the export check rejects visible TODO text.
-
-For a walkthrough, put the clip and a still poster in `public/` and set `media` with `type` of `video` or `gif`, `src`, `poster`, descriptive `alt` text and an optional `caption`. `ProjectMedia.tsx` renders it in the project card and case study. Video sources load on entering the viewport and use muted looping playback, inline playback and native controls. Reduced motion prevents automatic playback; GIFs show their poster and provide explicit play/pause controls.
-
-## Project evidence
-
-Radhika confirmed building both the public Chintamani website and the school management app. Evaradh's public website identified this app as CIS Compass (now renamed Eve Compass), its first product, in use at Chintamani. The portfolio includes the company's founder story and direct links to https://evaradh.com/. The featured images capture the teacher and parent app previews published at https://evaradh.com/#work on 28 September 2026. They contain illustrative data, not private student records. The public digital-school page supplies the workflow categories. The app preview images use `next/image`.
-
-The app previews use illustrative data. Technical diagrams are not model outputs. Outcome metrics, private app access and technical-project repositories have not been assumed.
+- The footer's Reduce motion button and the operating system setting both stop the cloth, the demos' opening moves and all transitions. The cloth is still drawn, as a still image. The choice is saved as `portfolio-motion-v1`.
+- The chosen colourway is saved as `portfolio-silk-v1`. An inline script in the root layout applies both before first paint.
+- Without WebGL 2 or JavaScript, the silk sections show a gradient with ordinary text. The headings are always real text.
+- The cloth and the canvases pause offscreen. The cloth lowers its resolution if a device cannot keep up.
+- When changing a colourway, check that the small ivory text keeps a contrast of at least 4.5:1 against the brightest folds, on a phone as well as a desktop.
 
 ## Production metadata
 
@@ -64,25 +81,15 @@ The custom domain is active. A Cloudflare Bulk Redirect rule forwards the projec
 
 ## Search discovery
 
-The homepage and five project pages include canonical URLs, social metadata and structured data. `src/lib/seo.ts` defines the shared identity and project schema. `/robots.txt` and `/sitemap.xml` are generated during the static build. Design experiments are excluded from indexing.
+The homepage and five project pages include canonical URLs, social metadata and structured data. `src/lib/seo.ts` defines the shared identity and project schema. `/robots.txt` and `/sitemap.xml` are generated during the static build.
 
 See [the search launch checklist](docs/search-discovery.md) for domain activation, Search Console and Bing verification, and the profile links needed on Evaradh, CIS and LinkedIn. Search rankings and AI citations are not guaranteed.
 
 ## Stack
 
-Next.js 16.3.5, React 19.2.8, TypeScript, Tailwind CSS, Fraunces and Manrope via `next/font`. The optional hero uses Three.js 0.186.1, React Three Fiber 9.8.1 and Drei 10.7.9. Page motion uses CSS and the Web Animations API.
+Next.js, React and TypeScript, with CSS modules and WebGL 2. The font is Ysabeau, self-hosted through `next/font`. There are no animation, 3D or styling libraries.
 
-## Motion and fallbacks
-
-Timing, easing, stagger and damping values live in `src/lib/motion.ts`. The root layout exposes the CSS tokens. Scrolling stays native. Pointer tilt affects project visuals, with separate depths for the Compass teacher and parent previews; project text and keyboard targets remain stable.
-
-`HeroRobot.tsx` reserves the existing hero space and renders an SVG in the server HTML. It waits for a paint and idle time before importing `RobotArmScene.tsx` through `next/dynamic`. The scene uses seven joints made from geometry, a transparent canvas, local lighting and one generated contact shadow. It fetches no external models or textures. Rendering pauses offscreen and when the tab is hidden. The scene uses DPR 1–2 and small, damped pointer movements on fine pointers; touch has idle motion only.
-
-The SVG remains on viewports below 900px, devices reporting four or fewer CPU cores or 4 GB or less memory, data-saving connections, reduced motion, unavailable WebGL, a renderer error or context loss. Unknown device signals use the viewport and remaining signals. There is no attempt to identify a specific phone model.
-
-The footer's Reduce motion button persists `reduce` or `full` in `localStorage` under `portfolio-motion-v1`. With no saved choice, the OS setting applies. Both directions override the OS; blocked storage still permits a choice for the visit. The preference controls reveals, tilt, parallax, the arm and project media. An early inline script avoids a flash of unwanted CSS animation. The SVG and all page content remain available without JavaScript.
-
-See [the motion audit](docs/motion-audit.json) for the before/after mobile Lighthouse results, throttled frame sample, browser checks, changed files and remaining issues. The audit used a gzip-served production export, not the development server.
+`public/social.jpg` is a still of the homepage at 1200 x 630. Replace it if the name, statement or default colourway changes.
 
 ## Cloudflare Pages
 
@@ -96,7 +103,7 @@ npm run check:export
 npx wrangler@4.143.0 pages deploy out --project-name radhikakd --branch main --commit-dirty=true
 ```
 
-This is a direct-upload Pages project. GitHub pushes do not automatically publish it. Run the build and deploy commands after future changes. `public/_headers` sets the generated social image's content type for static hosting.
+This is a direct-upload Pages project. GitHub pushes do not automatically publish it. Run the build and deploy commands after future changes. `public/_headers` sets the security and cache headers.
 
 Both build commands explicitly use Webpack. `check:export` checks the generated portfolio and CV for missing local links, anchors and assets, invalid structured data, missing canonical metadata, sitemap destinations and the PDF download. Run it after building and before uploading either site.
 
@@ -104,7 +111,7 @@ The `www` hostname redirects to the root domain with status 301, preserving path
 
 ## CV subdomain
 
-`https://cv.radhikakd.com/` serves a responsive web CV through a separate static Pages project, `radhikakd-cv`. The portfolio's CV navigation link opens it in a new browser tab. Experience, education, projects and skills are semantic HTML in `cv-site/index.html`. Styles and print rules live in `cv-site/styles.css`; `site.js` adds section highlighting and the print button. Self-hosted fonts match the portfolio. The original PDF remains available as a download.
+`https://cv.radhikakd.com/` serves a responsive web CV through a separate static Pages project, `radhikakd-cv`. The portfolio's CV navigation link opens it in a new browser tab. Experience, education, projects and skills are semantic HTML in `cv-site/index.html`. Styles and print rules live in `cv-site/styles.css`; `site.js` adds section highlighting and the print button. It keeps its own fonts and colours, from the portfolio's earlier design. The original PDF remains available as a download.
 
 To update the web CV, edit its HTML content. Print CV prints this current web content; Original PDF downloads the supplied document, which is maintained separately. To update that document, replace `cv-site/Radhika-Daithankar-CV.pdf`, keeping its filename. Publish the CV separately:
 
