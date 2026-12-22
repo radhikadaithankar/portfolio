@@ -16,11 +16,15 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      // The links are about to be hidden, so focus goes back to the button.
+      menuButton.current?.focus();
     };
     const onPress = (event: PointerEvent) => {
       if (!header.current?.contains(event.target as Node)) setOpen(false);
@@ -60,7 +64,8 @@ export function SiteHeader() {
         <ThemeToggle />
         <button
           type="button"
-          className={styles.menu}
+          ref={menuButton}
+          className={`needs-script ${styles.menu}`}
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen(!open)}

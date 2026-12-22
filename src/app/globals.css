@@ -318,7 +318,9 @@ main {
   padding-bottom: 0.14em;
 }
 
-/* The demos need scripts. Where none can run, hide the empty stage and say so. */
+/* Anything that only works with scripts carries `needs-script`, so that it is
+   hidden where none can run. scripts/check-export.mjs fails on a button or
+   input that does not. `without-script` is the note shown in its place. */
 .without-script {
   display: none;
 }

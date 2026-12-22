@@ -7,7 +7,7 @@ export function MotionToggle() {
   const reduced = useReducedMotion();
   return (
     <button
-      className={styles.toggle}
+      className={`needs-script ${styles.toggle}`}
       type="button"
       aria-pressed={reduced}
       onClick={() => setReducedMotion(!reduced)}

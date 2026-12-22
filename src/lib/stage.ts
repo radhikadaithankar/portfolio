@@ -63,7 +63,7 @@ export function createStage(
   function tick(now: number) {
     frame = 0;
     if (!visible || !width) return;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    const dt = last ? Math.max(0, Math.min(0.05, (now - last) / 1000)) : 0;
     last = now;
     const dpr = canvas.width / width;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

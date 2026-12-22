@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { prefersReducedMotion } from "@/lib/motion-preference";
+import { playOnce } from "@/lib/play-once";
 import { subscribeTheme } from "@/lib/theme-preference";
 import history from "@/data/gan-epochs.json";
 import styles from "./demos.module.css";
@@ -84,7 +85,7 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let alive = true;
-    let frame = 0;
+    let stopPlay = () => {};
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -105,24 +106,16 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
               scratch.width,
               scratch.height,
             ).data;
-            if (prefersReducedMotion()) {
-              step.current = last;
-              setValue(last);
-              paint();
-              return;
-            }
             paint();
-            let start = 0;
-            const play = (now: number) => {
-              start ||= now;
-              if (taken.current) return;
-              const t = Math.min(1, (now - start) / 6500);
-              step.current = t * last;
+            if (taken.current) return;
+            const show = (progress: number) => {
+              step.current = progress * last;
               setValue(step.current);
               paint();
-              if (t < 1) frame = requestAnimationFrame(play);
             };
-            frame = requestAnimationFrame(play);
+            // With motion reduced, go straight to the trained result.
+            if (prefersReducedMotion()) show(1);
+            else stopPlay = playOnce(6500, show, () => taken.current);
           },
           () => undefined,
         );
@@ -137,7 +130,7 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
     return () => {
       alive = false;
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      stopPlay();
       stopTheme();
     };
   }, []);

@@ -11,7 +11,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className={styles.toggle}
+      className={`needs-script ${styles.toggle}`}
       aria-pressed={theme === "light"}
       aria-label="Light theme"
       title={theme === "light" ? "Switch to dark" : "Switch to light"}

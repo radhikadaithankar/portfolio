@@ -103,10 +103,6 @@
 
 /* Without scripts the menu cannot open, so show the links. */
 @media (max-width: 700px) and (scripting: none) {
-  .menu {
-    display: none;
-  }
-
   .header nav {
     display: block;
     position: static;

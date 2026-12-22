@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { prefersReducedMotion } from "@/lib/motion-preference";
+import { playOnce } from "@/lib/play-once";
 import styles from "./PhoneSeam.module.css";
 
 const views = [
@@ -33,29 +33,26 @@ export function PhoneSeam({ lead = false }: { lead?: boolean }) {
   useEffect(() => {
     const element = host.current;
     if (!element) return;
-    let frame = 0;
+    let stopSweep = () => {};
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        if (prefersReducedMotion()) return;
-        let start = 0;
-        const sweep = (now: number) => {
-          start ||= now;
-          const t = Math.min(1, (now - start) / 2600);
-          if (touched.current) return;
-          setSeam(50 + 42 * Math.sin(t * Math.PI * 2) * (1 - t * 0.35));
-          if (t < 1) frame = requestAnimationFrame(sweep);
-          else setSeam(50);
-        };
-        frame = requestAnimationFrame(sweep);
+        stopSweep = playOnce(
+          2600,
+          (t) =>
+            setSeam(
+              t < 1 ? 50 + 42 * Math.sin(t * Math.PI * 2) * (1 - t * 0.35) : 50,
+            ),
+          () => touched.current,
+        );
       },
       { threshold: 0.6 },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      stopSweep();
     };
   }, []);
 
@@ -99,6 +96,7 @@ export function PhoneSeam({ lead = false }: { lead?: boolean }) {
             max={100}
             step={1}
             value={Math.round(seam)}
+            className="needs-script"
             aria-label="Move between the teacher's screen and the parent's screen"
             aria-valuetext={`${Math.round(seam)}% teacher, ${100 - Math.round(seam)}% parent`}
             onPointerDown={() => {

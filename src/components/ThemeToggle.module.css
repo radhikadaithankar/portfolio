@@ -34,10 +34,3 @@
 :global(html[data-theme="light"]) .moon {
   display: inline;
 }
-
-/* Without scripts the switch cannot work. */
-@media (scripting: none) {
-  .toggle {
-    display: none;
-  }
-}

@@ -8,6 +8,7 @@ import {
   type PointerEvent,
 } from "react";
 import { loadNets, predict, toMnist, type DigitNet } from "@/lib/digit-nets";
+import { onePointer } from "@/lib/one-pointer";
 import { createStage, type Stage } from "@/lib/stage";
 import styles from "./demos.module.css";
 
@@ -44,6 +45,7 @@ export function DigitPad() {
   const [failed, setFailed] = useState(false);
   /** On touch screens a tap switches drawing on, so a swipe still scrolls the page. */
   const [armed, setArmed] = useState(false);
+  const [pointer] = useState(onePointer);
 
   function read() {
     const scratch = document.createElement("canvas");
@@ -149,6 +151,7 @@ export function DigitPad() {
             onClick={() => setArmed(true)}
             onPointerDown={(event) => {
               if (event.pointerType === "touch" && !armed) return;
+              if (!pointer.take(event)) return;
               event.currentTarget.setPointerCapture(event.pointerId);
               if (untouched.current) clear();
               drawing.current = true;
@@ -156,13 +159,13 @@ export function DigitPad() {
               stage.current?.wake();
             }}
             onPointerMove={(event) => {
-              if (!drawing.current) return;
+              if (!drawing.current || !pointer.has(event)) return;
               strokes.current.at(-1)!.push(locate(event));
               stage.current?.wake();
               read();
             }}
-            onPointerUp={finish}
-            onPointerCancel={finish}
+            onPointerUp={(event) => pointer.drop(event) && finish()}
+            onPointerCancel={(event) => pointer.drop(event) && finish()}
           />
           <button type="button" className="control" onClick={clear}>
             Clear

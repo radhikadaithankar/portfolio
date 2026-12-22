@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { onePointer } from "@/lib/one-pointer";
 import { createStage, type Scene, type Stage } from "@/lib/stage";
 import styles from "./demos.module.css";
 
@@ -137,6 +138,7 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
   const tip = useRef<Vec>([...rest]);
   const drawing = useRef(false);
   const touchStart = useRef<Point | null>(null);
+  const [pointer] = useState(onePointer);
 
   function set(next: Point[][]) {
     strokes.current = next;
@@ -359,12 +361,14 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
         role="img"
         aria-label="A simplified robot arm at a table, drawing the chosen shape with a pen."
         onPointerDown={(event) => {
+          if (!pointer.take(event)) return;
           // A touch may turn out to be a scroll, so its stroke starts on the
           // first move, which only arrives when the page did not scroll.
           if (event.pointerType === "touch") touchStart.current = locate(event);
           else begin(event, locate(event));
         }}
         onPointerMove={(event) => {
+          if (!pointer.has(event)) return;
           if (touchStart.current) {
             begin(event, touchStart.current);
             touchStart.current = null;
@@ -377,8 +381,8 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
             stroke.push(next);
           stage.current?.wake();
         }}
-        onPointerUp={end}
-        onPointerCancel={end}
+        onPointerUp={(event) => pointer.drop(event) && end()}
+        onPointerCancel={(event) => pointer.drop(event) && end()}
       />
       <figcaption className={styles.caption}>
         <p className="note needs-script">

@@ -50,6 +50,38 @@ function checkLink(raw, base, source) {
       errors.push(`${source}: missing anchor ${url}`);
   }
 }
+// Buttons and inputs do nothing until scripts run. Each must be hidden without
+// them: by the `hidden` attribute, or by `needs-script` on it or an ancestor.
+const voidTags = new Set(
+  "area base br col embed hr img input link meta source track wbr".split(" "),
+);
+function controlsShownWithoutScripts(markup) {
+  const shown = [];
+  const open = [];
+  for (const [tag, closing, name, attributes] of markup.matchAll(
+    /<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g,
+  )) {
+    const element = name.toLowerCase();
+    if (closing) {
+      const at = open.findLastIndex((item) => item.element === element);
+      if (at !== -1) open.length = at;
+      continue;
+    }
+    const hides =
+      /\bclass="[^"]*\bneeds-script\b/.test(attributes) ||
+      /\shidden(?=[\s=/]|$)/.test(attributes);
+    if (
+      (element === "button" || element === "input") &&
+      !hides &&
+      !open.some((item) => item.hides)
+    )
+      shown.push(tag.slice(0, 80));
+    if (!voidTags.has(element) && !attributes.endsWith("/"))
+      open.push({ element, hides });
+  }
+  return shown;
+}
+
 let pages = 0;
 for (const [host, root] of sites) {
   assert(
@@ -79,6 +111,10 @@ for (const [host, root] of sites) {
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
     if (/\bTODO\b/.test(markup))
       errors.push(`${file}: unpublished TODO text is visible`);
+    for (const control of controlsShownWithoutScripts(markup))
+      errors.push(
+        `${file}: ${control} works only with scripts. Give it or a parent the needs-script class, or the hidden attribute`,
+      );
     for (const match of markup.matchAll(
       /\b(?:href|src|poster)=["']([^"']+)["']/g,
     ))

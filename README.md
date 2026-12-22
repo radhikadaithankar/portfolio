@@ -78,7 +78,7 @@ Every colour that differs between themes is a token in `src/app/globals.css`: th
 
 ## Motion and fallbacks
 
-The opening scene rises into the light, the screens follow the pointer, and each demo brightens as it scrolls into view. The footer's Reduce motion button and the operating system setting both turn all of this off, along with the demos' opening moves. The choice is saved as `portfolio-motion-v1`. An inline script in the root layout applies it, and the saved theme, before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript.
+The opening scene rises into the light, the screens follow the pointer, and each demo brightens as it scrolls into view. The footer's Reduce motion button and the operating system setting both turn all of this off, along with the demos' opening moves. The choice is saved as `portfolio-motion-v1`. An inline script in the root layout applies it, and the saved theme, before first paint. Canvases pause offscreen. All text is in the exported HTML and readable without JavaScript. A button or input does nothing until scripts run, so each one carries the `needs-script` class, or sits inside an element that does, and is hidden where scripts cannot run. `npm run check:export` fails on one that is not.
 
 ## Production metadata
 

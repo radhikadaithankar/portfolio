@@ -11,9 +11,12 @@
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--gutter);
-  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
+}
+
+:global(html[data-motion="full"]) .strip {
+  scroll-behavior: smooth;
 }
 
 .strip:focus-visible {

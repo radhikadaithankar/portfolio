@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { onePointer } from "@/lib/one-pointer";
 import { createStage, type Scene, type Stage } from "@/lib/stage";
 import styles from "./demos.module.css";
 
@@ -94,6 +95,11 @@ export function Wheelchair() {
   /** The motors are driven but a wall or a table stops the chair. */
   const [blocked, setBlocked] = useState(false);
   const [tilt, setTilt] = useState<[number, number]>([0, 0]);
+  /** Arrow keys that are down, in the order they were pressed. */
+  const held = useRef<string[]>([]);
+  const [pointer] = useState(onePointer);
+  /** Results are read out once the keyboard is in use, not during the tour. */
+  const [spoken, setSpoken] = useState(false);
 
   function command(next: Gesture, lean?: [number, number]) {
     gestureRef.current = next;
@@ -164,8 +170,10 @@ export function Wheelchair() {
         }
       }
       const moved = Math.hypot(nx - px, ny - py);
-      // A frame with no time in it says nothing about being stuck.
-      if (dt) stuck = meant > 1e-4 && moved < meant * 0.35 ? stuck + dt : 0;
+      // Stuck means driving and getting nowhere. A frame with no time in it
+      // says nothing either way.
+      if (gestureRef.current === "stop") stuck = 0;
+      else if (dt) stuck = moved < meant * 0.35 ? stuck + dt : 0;
       if (stuck > 0.2 !== wasBlocked) {
         wasBlocked = !wasBlocked;
         setBlocked(wasBlocked);
@@ -289,11 +297,6 @@ export function Wheelchair() {
   }, []);
 
   function steer(event: PointerEvent<HTMLDivElement>) {
-    if (
-      event.pointerType !== "mouse" &&
-      !event.currentTarget.hasPointerCapture(event.pointerId)
-    )
-      return;
     driven.current = true;
     const box = event.currentTarget.getBoundingClientRect();
     let x = ((event.clientX - box.left) / box.width) * 2 - 1;
@@ -303,18 +306,28 @@ export function Wheelchair() {
     y /= size;
     command(classify(x, y), [x, y]);
   }
-  const release = () => {
-    if (driven.current) command("stop");
-  };
+  function letGo(event: PointerEvent<HTMLDivElement>) {
+    if (pointer.drop(event)) command("stop");
+  }
+  /** Steers by the arrow key pressed last that is still down. */
   function onKey(event: KeyboardEvent<HTMLDivElement>) {
     const next = keys[event.key];
     if (!next) return;
     event.preventDefault();
     driven.current = true;
-    command(event.type === "keyup" ? "stop" : next);
+    setSpoken(true);
+    const down = held.current.filter((key) => key !== event.key);
+    if (event.type === "keydown" && next !== "stop") down.push(event.key);
+    held.current = next === "stop" ? [] : down;
+    command(keys[held.current.at(-1) ?? " "]);
+  }
+  function onBlur() {
+    held.current = [];
+    if (driven.current) command("stop");
   }
 
   const now = gestures[gesture];
+  const result = blocked ? "Blocked" : now.result;
   return (
     <figure>
       <div className={`scene needs-script ${styles.drive}`}>
@@ -327,16 +340,17 @@ export function Wheelchair() {
             aria-label="Gesture pad. Use the arrow keys to tilt the hand and drive the wheelchair."
             style={{ "--x": tilt[0], "--y": tilt[1] } as CSSProperties}
             onPointerDown={(event) => {
+              if (!pointer.take(event)) return;
               event.currentTarget.setPointerCapture(event.pointerId);
               steer(event);
             }}
-            onPointerMove={steer}
-            onPointerLeave={release}
-            onPointerUp={(event) => event.pointerType !== "mouse" && release()}
-            onPointerCancel={release}
+            onPointerMove={(event) => pointer.has(event) && steer(event)}
+            onPointerUp={letGo}
+            onPointerCancel={letGo}
+            onLostPointerCapture={letGo}
             onKeyDown={onKey}
             onKeyUp={onKey}
-            onBlur={release}
+            onBlur={onBlur}
           >
             <svg
               viewBox="0 0 200 220"
@@ -398,11 +412,14 @@ export function Wheelchair() {
               <path className={styles.wire} d="M102 164v50" />
             </svg>
           </div>
-          <div className={styles.reading} aria-live="off">
+          <div className={styles.reading}>
             <p>
               <strong>{now.label}</strong>
               <br />
-              {blocked ? "Blocked" : now.result}
+              {result}
+            </p>
+            <p className="sr-only" aria-live="polite">
+              {spoken && result}
             </p>
             <dl>
               {(["left", "right"] as const).map((side) => (
