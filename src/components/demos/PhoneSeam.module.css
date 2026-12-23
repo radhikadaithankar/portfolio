@@ -22,6 +22,7 @@
   font-size: var(--text-small);
   line-height: 1.4;
   color: var(--ink-mid);
+  text-wrap: balance;
   transition: color 250ms ease;
 }
 

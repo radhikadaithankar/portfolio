@@ -19,11 +19,19 @@ export const tidy = (text: string) =>
     .replace(/ × /g, noBreak + "×" + noBreak);
 
 /**
- * For running text: `tidy`, and a short compound such as "100-metre" stays on
- * one line. A long one may still break, so a narrow column never overflows.
- * Headings use `tidy` alone, because their words are too large to keep whole.
+ * For running text: `tidy`, and a short compound such as "100-metre" or
+ * "parent–teacher" stays on one line. A long one may still break, so a narrow
+ * column never overflows. Headings use `tidy` alone, because their words are
+ * too large to keep whole.
  */
 export const prose = (text: string) =>
   tidy(text).replace(/\S+/g, (word) =>
-    word.length <= 22 ? word.replace(/(\w)-(?=\w)/g, "$1-" + joiner) : word,
+    word.length <= 26 ? word.replace(/(\w[-–])(?=\w)/g, "$1" + joiner) : word,
   );
+
+/**
+ * For large running text. Only "I" stays with the word after it: at this size,
+ * keeping every "a" with its noun would leave short lines.
+ */
+export const lead = (text: string) =>
+  text.replace(/\bI (?=\S)/g, "I" + noBreak);

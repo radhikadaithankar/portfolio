@@ -50,6 +50,29 @@
   gap: clamp(1.5rem, 2.6vw, 2.25rem);
 }
 
+/* Room at each side of a link, so its focus ring is a pill round the word. */
+@media (min-width: 701px) {
+  .header li a:not([data-lead]),
+  .name {
+    padding-inline: 0.7rem;
+    border-radius: 99px;
+  }
+
+  .header li a:not([data-lead]) {
+    margin-inline: -0.7rem;
+  }
+
+  /* The name keeps its automatic right margin, which pushes the links over. */
+  .name {
+    margin-left: -0.7rem;
+  }
+
+  .header li a:not([data-lead]):focus-visible,
+  .name:focus-visible {
+    outline-offset: -0.3rem;
+  }
+}
+
 .menu {
   display: none;
   min-width: 2.75rem;

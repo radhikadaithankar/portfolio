@@ -276,6 +276,7 @@ main {
   left: calc(var(--gutter) - 1rem);
   min-width: 12.5rem;
   padding: 0.6rem 1rem;
+  text-align: center;
   border-radius: 99px;
   background: var(--solid);
   color: var(--on-solid);

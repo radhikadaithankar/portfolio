@@ -13,19 +13,21 @@
   scroll-padding-inline: var(--gutter);
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
-  /* A phone leaving the row fades out, so it reads as more to come. */
+  /* A phone leaving the row fades out, so it reads as more to come. The fade
+     is short: a long one greys a white screen on the dark page. */
+  --fade: min(var(--gutter), 1.5rem);
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    #000 var(--gutter),
-    #000 calc(100% - var(--gutter)),
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
     transparent
   );
   mask-image: linear-gradient(
     to right,
     transparent,
-    #000 var(--gutter),
-    #000 calc(100% - var(--gutter)),
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
     transparent
   );
 }

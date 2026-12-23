@@ -18,9 +18,12 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* A little wider than the column, so a focus ring has room round the text. */
 .faq summary {
   position: relative;
-  padding: 1.25rem 2.5rem 1.25rem 0;
+  margin-inline: -0.75rem;
+  padding: 1.25rem 3.25rem 1.25rem 0.75rem;
+  border-radius: 0.9rem;
 }
 
 .faq summary::before,
@@ -28,7 +31,7 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: 0.25rem;
+  right: 1rem;
   width: 0.85rem;
   height: 2px;
   background: var(--accent);
@@ -50,15 +53,9 @@
   }
 }
 
-/* The ring goes round the question, clear of the lines above and below. */
+/* The ring goes round the whole row, clear of the lines above and below. */
 .faq summary:focus-visible {
-  outline: none;
-}
-
-.faq summary:focus-visible h3 {
-  outline: 2px solid var(--accent);
-  outline-offset: 0.45rem;
-  border-radius: 0.3rem;
+  outline-offset: -0.4rem;
 }
 
 .faq h3 {

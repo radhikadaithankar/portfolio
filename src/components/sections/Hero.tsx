@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { company, identity, portrait, positioning, school } from "@/data/site";
-import { prose } from "@/lib/typography";
+import { lead } from "@/lib/typography";
 import { HeroScreens } from "../HeroScreens";
 import styles from "./Hero.module.css";
 
@@ -22,7 +22,7 @@ export function Hero() {
           height={portrait.size}
           sizes="(max-width: 900px) 5.5rem, 7.5rem"
         />
-        <p className={styles.supporting}>{prose(positioning.supporting)}</p>
+        <p className={styles.supporting}>{lead(positioning.supporting)}</p>
         <div className={styles.facts}>
           <dl>
             <div>
