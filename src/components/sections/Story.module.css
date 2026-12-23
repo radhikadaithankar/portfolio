@@ -35,24 +35,22 @@
   padding-bottom: 0;
 }
 
-/* The picture waits beside its chapter until the next one arrives. */
+/* The picture waits beside its chapter until the next one arrives. On a short
+   window it narrows, so the whole of it still fits under the header. */
 .picture {
   position: sticky;
   top: 6rem;
   align-self: start;
+  max-width: calc((100vh - 10.5rem) * 1.45);
 }
 
+/* A little wider than the drawing, which trims the empty ground at its foot
+   and nothing at its sides, at every width. */
 .frame {
-  height: min(36.5rem, 100vh - 10.5rem);
+  aspect-ratio: 29 / 20;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-}
-
-/* Drawn a little larger than its frame, which trims the empty ground at the
-   foot of each drawing. */
-.frame > svg {
-  height: 112%;
 }
 
 /* Where and when, under the picture so they cover none of the drawing. */
@@ -76,7 +74,6 @@
   display: grid;
   align-content: center;
   gap: 1.1rem;
-  min-height: min(39rem, 100vh - 8rem);
 }
 
 .text h3 {
@@ -118,19 +115,6 @@
   .picture {
     position: relative;
     top: 0;
-  }
-
-  /* Wider than the drawing, which trims the empty ground at its foot. */
-  .frame {
-    height: auto;
-    aspect-ratio: 3 / 2;
-  }
-
-  .frame > svg {
-    height: 100%;
-  }
-
-  .text {
-    min-height: 0;
+    max-width: none;
   }
 }
