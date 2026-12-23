@@ -29,7 +29,7 @@
   --stage-b: #11292b;
   --lift: 0 0 0 transparent;
 
-  --small: 0.8125rem;
+  --small: 0.875rem;
   --radius: 1.25rem;
   color-scheme: dark;
 }
@@ -99,6 +99,19 @@ h2,
 h3,
 p {
   margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* No last line of a single word. */
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 a {
@@ -299,7 +312,7 @@ h1 {
 }
 
 .intro-copy {
-  max-width: 41rem;
+  max-width: 37rem;
   color: var(--ink-mid);
 }
 
@@ -312,10 +325,13 @@ h1 {
 }
 
 .intro-copy a,
-.project-entry p a {
-  color: var(--ink);
+.project-entry p a,
+.glance-link,
+.resume-footer a {
+  color: var(--accent);
+  font-weight: 540;
   text-decoration: underline;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 0.25em;
 }
 
@@ -421,7 +437,7 @@ h1 {
 
 .section-nav {
   display: grid;
-  margin-top: 1.1rem;
+  margin-top: 1.75rem;
   padding: 0 1.6rem;
 }
 
@@ -627,6 +643,23 @@ h3 {
 
 .project-category {
   margin-bottom: 0.45rem;
+}
+
+/* A comfortable line length on screen. Paper keeps the full width. */
+@media screen {
+  .section-intro,
+  .detail,
+  .project-entry > p:not(.project-category),
+  .role li {
+    max-width: 40rem;
+  }
+
+  /* A finger-sized target without moving the heading. */
+  .project-entry h3 a {
+    display: inline-block;
+    margin-block: -0.5rem;
+    padding-block: 0.5rem;
+  }
 }
 
 .project-entry > p:not(.project-category) {
@@ -841,8 +874,11 @@ h3 {
     font-size: 1.75rem;
   }
 
+  /* The lit card reaches past the rules, so its text stays on the same edge
+     as the other roles. */
   .current-role {
-    padding: 1.35rem 1.25rem;
+    margin-inline: -1rem;
+    padding: 1.25rem 1rem;
   }
 
   .role-meta {
