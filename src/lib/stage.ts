@@ -31,6 +31,27 @@ export type Stage = {
   destroy(): void;
 };
 
+let probe: CanvasRenderingContext2D | null = null;
+
+/**
+ * A CSS colour as red, green and blue, each from 0 to 255. The browser reads
+ * the colour, so every notation works, including the short hex that a build
+ * tool may rewrite a token to.
+ */
+export function rgbOf(color: string): [number, number, number] {
+  if (!probe) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    probe = canvas.getContext("2d", { willReadFrequently: true })!;
+  }
+  // An unreadable colour leaves the fill as it was, so start from black.
+  probe.fillStyle = "#000";
+  probe.fillStyle = color.trim();
+  probe.fillRect(0, 0, 1, 1);
+  const [red, green, blue] = probe.getImageData(0, 0, 1, 1).data;
+  return [red, green, blue];
+}
+
 function readPalette() {
   const css = getComputedStyle(document.documentElement);
   return Object.fromEntries(

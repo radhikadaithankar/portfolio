@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { prefersReducedMotion } from "@/lib/motion-preference";
 import { playOnce } from "@/lib/play-once";
+import { rgbOf } from "@/lib/stage";
 import { subscribeTheme } from "@/lib/theme-preference";
 import history from "@/data/gan-epochs.json";
 import styles from "./demos.module.css";
@@ -32,13 +33,12 @@ const path = (column: number) =>
     .join("");
 const paths = [path(1), path(0)];
 
-/** Empty, middle and full tones for the samples, from the theme's hex tokens. */
+/** Empty, middle and full tones for the samples, from the theme's tokens. */
 function readTones() {
   const css = getComputedStyle(document.documentElement);
-  return ["low", "mid", "high"].map((name) => {
-    const hex = css.getPropertyValue(`--sample-${name}`).trim();
-    return [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
-  });
+  return ["low", "mid", "high"].map((name) =>
+    rgbOf(css.getPropertyValue(`--sample-${name}`)),
+  );
 }
 
 /** The 5 x 5 sample grid at each stage of training, from noise to digits. */

@@ -41,7 +41,7 @@
   --spot-edge: rgb(116 211 172 / 0.95);
   --spot-fill: rgb(58 160 124 / 0.32);
 
-  /* Read by the canvas demos. The samples need hex: see GanScrubber. */
+  /* Read by the canvas demos. */
   --prop: #24363d;
   --shade: rgb(0 0 0 / 0.28);
   --sample-low: #132025;
