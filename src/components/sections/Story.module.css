@@ -49,6 +49,8 @@
 .frame {
   aspect-ratio: 29 / 20;
   overflow: hidden;
+  /* A drawing off screen is not rendered, so its small animations rest. */
+  content-visibility: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }

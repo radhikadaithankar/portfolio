@@ -11,15 +11,15 @@
   }
 
   .far {
-    --drift: -26px;
+    --drift: -16px;
   }
 
   .mid {
-    --drift: 8px;
+    --drift: 5px;
   }
 
   .near {
-    --drift: 34px;
+    --drift: 20px;
   }
 }
 
@@ -34,10 +34,12 @@
 }
 
 /* Small signs of life. Each drawing is complete without them. They run only
-   where a drawing off screen can rest, which Story.module.css arranges. */
+   where a drawing off screen can rest, which Story.module.css arranges. Each
+   starts part of the way through its loop, so neighbours are out of step and
+   nothing waits in place and then jumps. */
 @supports (content-visibility: auto) {
   :global(html[data-motion="full"]) .twinkle {
-    animation: twinkle 5s ease-in-out var(--delay, 0s) infinite;
+    animation: twinkle 5s ease-in-out calc(var(--delay, 0s) * -1) infinite;
   }
 
   :global(html[data-motion="full"]) .blink {
@@ -45,11 +47,11 @@
   }
 
   :global(html[data-motion="full"]) .rise {
-    animation: rise 6s ease-out var(--delay, 0s) infinite;
+    animation: rise 6s ease-out calc(var(--delay, 0s) * -1) infinite;
   }
 
   :global(html[data-motion="full"]) .pulse {
-    animation: pulse 4.5s ease-in-out var(--delay, 0s) infinite;
+    animation: pulse 4.5s ease-in-out calc(var(--delay, 0s) * -1) infinite;
   }
 
   :global(html[data-motion="full"]) .turn {
@@ -57,11 +59,11 @@
   }
 
   :global(html[data-motion="full"]) .signal {
-    animation: signal 5s linear var(--delay, 0s) infinite;
+    animation: signal 5s linear calc(var(--delay, 0s) * -1) infinite;
   }
 
   :global(html[data-motion="full"]) .shoot {
-    animation: shoot 11s ease-in var(--delay, 0s) infinite;
+    animation: shoot 11s ease-in calc(var(--delay, 0s) * -1) infinite;
   }
 }
 
