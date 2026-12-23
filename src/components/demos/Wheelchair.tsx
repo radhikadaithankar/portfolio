@@ -398,18 +398,68 @@ export function Wheelchair() {
                   rx="12"
                   transform="rotate(-46 64 178)"
                 />
-                <path d="M56 124c0-12 8-18 20-18h50c14 0 21 7 20 20l-7 48c-2 16-11 26-25 26H90c-14 0-22-8-27-21z" />
+                <path d="M56 124c0-12 8-18 20-18h50c14 0 21 7 20 20l-6 50c-1 9-5 16-12 22v8H78v-8c-8-5-13-12-15-19z" />
+                {/* The web between thumb and palm, so the two join in a curve. */}
+                <path d="M33 148Q54 158 61 130L66 180Z" />
               </g>
               {/* Filled again without the outline, so the shapes read as one hand. */}
               <use href="#hand-outline" className={styles.skin} />
+              <g className={styles.crease}>
+                <path
+                  d="M60 64q6 3 12 0M60 92q6 3 12 0"
+                  transform="rotate(-9 65 126)"
+                />
+                <path
+                  d="M84 50q7 3 13 0M84 82q7 3 13 0"
+                  transform="rotate(-2 91 126)"
+                />
+                <path
+                  d="M110 54q6 3 12 0M110 84q6 3 12 0"
+                  transform="rotate(5 116 126)"
+                />
+                <path
+                  d="M133 70q5 3 10 0M133 94q5 3 10 0"
+                  transform="rotate(14 138 126)"
+                />
+                <path d="M50 124q6 3 12 0" transform="rotate(-46 64 178)" />
+              </g>
+              <path className={styles.strap} d="M60.5 140h81.5l-2.5 19H63z" />
+              <path className={styles.seam} d="M60.5 140h81.5M63 159h76.5" />
+              <path className={styles.wire} d="M102 164c0 13-6 17-6 36" />
+              <rect
+                className={styles.cuff}
+                x="71"
+                y="199"
+                width="64"
+                height="19"
+                rx="7"
+              />
+              <path className={styles.stitch} d="M80 206h46" />
               <rect
                 className={styles.sensor}
-                x="83"
-                y="134"
-                width="38"
-                height="30"
+                x="82"
+                y="132"
+                width="40"
+                height="34"
+                rx="6"
               />
-              <path className={styles.wire} d="M102 164v50" />
+              <rect
+                className={styles.chip}
+                x="94"
+                y="142"
+                width="16"
+                height="16"
+                rx="2.5"
+              />
+              <path
+                className={styles.pins}
+                d="M90 146h4M90 150h4M90 154h4M110 146h4M110 150h4M110 154h4"
+              />
+              <path
+                className={styles.pads}
+                d="M87 136.5v.01M117 136.5v.01M87 161.5v.01M117 161.5v.01"
+              />
+              <circle className={styles.led} cx="102" cy="137" r="2" />
             </svg>
           </div>
           <div className={styles.reading}>
