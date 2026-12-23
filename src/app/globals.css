@@ -238,6 +238,12 @@ summary::-webkit-details-marker {
   outline-offset: 3px;
 }
 
+/* A ring round a line of text has soft corners, like the ring on a button.
+   `:where` keeps this weaker than any shape a control gives itself. */
+:where(a, summary):focus-visible {
+  border-radius: 0.5rem;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--paper);
@@ -262,11 +268,13 @@ main {
   white-space: nowrap;
 }
 
+/* Wide enough to cover the name in the header, which it sits on. */
 .skip-link {
   position: fixed;
   z-index: 30;
   top: 0.75rem;
-  left: var(--gutter);
+  left: calc(var(--gutter) - 1rem);
+  min-width: 12.5rem;
   padding: 0.6rem 1rem;
   border-radius: 99px;
   background: var(--solid);

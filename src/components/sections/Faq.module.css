@@ -43,8 +43,22 @@
   transform: none;
 }
 
-.faq summary:hover h3 {
-  color: var(--accent);
+/* Only where a pointer can hover: after a tap the colour would stay. */
+@media (hover: hover) {
+  .faq summary:hover h3 {
+    color: var(--accent);
+  }
+}
+
+/* The ring goes round the question, clear of the lines above and below. */
+.faq summary:focus-visible {
+  outline: none;
+}
+
+.faq summary:focus-visible h3 {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.45rem;
+  border-radius: 0.3rem;
 }
 
 .faq h3 {

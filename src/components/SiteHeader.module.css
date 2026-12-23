@@ -75,6 +75,11 @@
     display: block;
   }
 
+  /* The page steps back while the menu is open, so the menu reads alone. */
+  :global(body):has(.header nav[data-open]) :global(main) {
+    opacity: 0.25;
+  }
+
   .header ul {
     display: block;
   }

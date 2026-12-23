@@ -47,6 +47,8 @@
 }
 
 .email button {
+  /* As wide as "Copied", so the address does not move when the word changes. */
+  min-width: 5.5rem;
   min-height: 2.75rem;
   padding: 0 1.05rem;
   border: 1px solid var(--line-strong);
