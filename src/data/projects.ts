@@ -71,6 +71,11 @@ export const schoolNumbers = {
 // sole ownership of her employers' wider products or business outcomes.
 // Public references: https://chintamani-school.org/digital-school and https://evaradh.com/.
 // Diagrams explain concepts; they are not model outputs or benchmark results.
+// On 23 December 2026 she added: the Panda arm ran in simulation on Linux and
+// drew a square; the wheelchair was a real chair and an IoT device, with
+// Arduino and Bluetooth for the sensors; students chat with the AI assistant
+// in the app. She does not
+// remember the ResNet18 and VGG13 accuracies, so that page gives no result.
 // TODO(project-years): Add each project's confirmed year when available.
 // Omitted years and result lines stay hidden. Keep TODOs in comments, never copy.
 export const projects: Project[] = [
@@ -113,7 +118,11 @@ export const projects: Project[] = [
         },
         {
           title: "Hints after an attempt",
-          text: "For student homework requests, the assistant is designed to encourage learning rather than supply completed answers. It asks students to try the problem themselves first. If they are stuck, it asks them to show their attempt, then offers a hint to help them continue.",
+          // Radhika said on 23 December 2026 that students chat with the
+          // assistant in the app. Homework help runs in the parent app: checked
+          // against the Eve Compass code the same day (ai/parentHomeworkHelp.ts).
+          // The code does not show who is typing, so the two stay separate.
+          text: "Students can chat with the assistant too, and homework help runs in the parent app. For homework requests, it is designed to encourage learning rather than supply completed answers. It asks students to try the problem themselves first. If they are stuck, it asks them to show their attempt, then offers a hint to help them continue.",
         },
       ],
       results:
@@ -251,22 +260,22 @@ export const projects: Project[] = [
     category: "Robotics",
     discipline: "Robotics · Motion planning",
     summary:
-      "Cartesian motion and an autonomous drawing routine for a Panda robot arm, packaged in ROS.",
+      "Cartesian motion and an autonomous drawing routine for a simulated Panda robot arm, packaged in ROS.",
     contribution:
-      "I independently developed the ROS package for Cartesian movement and autonomous geometric drawing with the Panda robot.",
+      "I independently developed the ROS package for Cartesian movement and autonomous geometric drawing with a simulated Panda robot.",
     question:
       "How do you turn a geometric shape into a path a robot arm can follow?",
     approach:
-      "I built a ROS package for a Panda manipulator with Cartesian control of the end-effector. A planning routine lets the arm draw a geometric shape autonomously.",
-    context: "Independent robotics project",
+      "I built a ROS package for a Panda manipulator with Cartesian control of the end-effector, and ran it in simulation on Linux. A planning routine lets the simulated arm draw a square on its own.",
+    context: "Independent robotics project · Simulation",
     scope: [
       "ROS package development",
       "Cartesian end-effector control",
-      "Autonomous geometric drawing",
+      "A square drawn autonomously in simulation",
     ],
     delivery: {
       title: "From geometry to a drawing routine",
-      text: "The deliverable is a ROS package that combines Cartesian movement with an autonomous drawing routine for the Panda manipulator. I developed both the movement control and the routine that translates a geometric shape into positions for the end-effector.",
+      text: "The deliverable is a ROS package that combines Cartesian movement with an autonomous drawing routine for the Panda manipulator. I developed both the movement control and the routine that translates a geometric shape into positions for the end-effector. It ran in simulation, where the arm drew a square.",
     },
     details: [
       {
@@ -275,10 +284,10 @@ export const projects: Project[] = [
       },
       {
         title: "Move the arm",
-        text: "The ROS package connects motion planning with the Panda manipulator so the arm can follow the drawing routine.",
+        text: "The ROS package connects motion planning with the simulated Panda manipulator so the arm can follow the drawing routine.",
       },
     ],
-    tools: ["ROS", "Panda manipulator", "Motion planning"],
+    tools: ["ROS", "Panda manipulator", "Motion planning", "Simulation"],
     visual: "robot",
   },
   {
@@ -287,34 +296,40 @@ export const projects: Project[] = [
     category: "Robotics",
     discipline: "Embedded ML · Assistive technology",
     summary:
-      "Hand gestures translated into wheelchair motor commands using sensors, machine learning and Arduino.",
+      "Hand gestures translated into motor commands for a real wheelchair, using sensors, machine learning, Arduino and Bluetooth.",
     contribution:
       "I independently designed and built the Arduino-based gesture-control system, applying machine learning and embedded systems concepts.",
     question:
       "How can a hand gesture become a control signal for a wheelchair?",
     approach:
-      "I connected sensor input, a machine-learning classifier and motor control in an Arduino-based wheelchair system. The classified hand gesture is mapped to a motor command.",
-    context: "Independent embedded systems project",
+      "I connected sensor input, a machine-learning classifier and motor control in an Arduino-based system for a real wheelchair. The sensors used Arduino and Bluetooth, and the classified hand gesture is mapped to a motor command.",
+    context: "Independent embedded systems project · Real wheelchair",
     scope: [
-      "Sensor-based gesture input",
+      "Gesture sensing with Arduino and Bluetooth",
       "Machine learning classification",
-      "Arduino motor-command integration",
+      "Motor commands for a real wheelchair",
     ],
     delivery: {
       title: "A complete control path",
-      text: "My work connected the input and output sides of the system: reading a hand gesture, classifying it and mapping it to a wheelchair motor command. The project brought machine learning and embedded control together in one Arduino-based build.",
+      text: "My work connected the input and output sides of the system: reading a hand gesture, classifying it and mapping it to a wheelchair motor command. The project brought machine learning and embedded control together in one Arduino-based build, on a real wheelchair.",
     },
     details: [
       {
         title: "Read the gesture",
-        text: "Sensors provide the input for a machine-learning model that classifies the hand gesture.",
+        text: "Sensors, using Arduino and Bluetooth, provide the input for a machine-learning model that classifies the hand gesture.",
       },
       {
         title: "Translate it into motion",
-        text: "The classified gesture maps to motor commands in the Arduino-based wheelchair system, connecting the model’s output with physical movement.",
+        text: "The classified gesture maps to motor commands in the Arduino-based system, built for a real wheelchair, connecting the model’s output with physical movement.",
       },
     ],
-    tools: ["Arduino", "Machine learning", "Embedded systems"],
+    tools: [
+      "Arduino",
+      "Bluetooth",
+      "IoT",
+      "Machine learning",
+      "Embedded systems",
+    ],
     visual: "gesture",
   },
   {

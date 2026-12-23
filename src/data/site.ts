@@ -22,7 +22,7 @@ export const contact = {
 export const positioning = {
   statement: "AI engineer building software that schools actually use.",
   supporting:
-    "From a school app teachers and parents use every day to a robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, starting with problems I can see up close.",
+    "From a school app teachers and parents use every day to a simulated robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, starting with problems I can see up close.",
   intro: { lead: "I turn everyday problems into", accent: "working software." },
   tagline: "Ideas, made useful.",
   description:
@@ -98,6 +98,9 @@ export type Role = {
   impact?: string;
 };
 
+// On 23 December 2026 Radhika said the internship that overlaps her London
+// job was remote, and that the London job was in person. Both data science
+// internships overlap it, so both are labelled remote.
 export const roles: Role[] = [
   {
     title: "Managing Director",
@@ -116,6 +119,7 @@ export const roles: Role[] = [
   {
     title: "Data Science Intern",
     company: "The Developers Arena",
+    location: "Remote",
     period: "Mar – Sept 2025",
     contribution:
       "Worked through the machine learning lifecycle, from preparing datasets to deploying a model.",
@@ -146,6 +150,7 @@ export const roles: Role[] = [
   {
     title: "Data Science Intern",
     company: "Unified Mentor Pvt. Ltd.",
+    location: "Remote",
     period: "Feb – Aug 2024",
     contribution:
       "Prepared real-world datasets for analysis and communicated findings through models and visualisations.",

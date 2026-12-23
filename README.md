@@ -137,22 +137,22 @@ Only Radhika can supply these. The slots are comments and undefined values, neve
 Project facts, in `src/data/projects.ts`:
 
 - [ ] The year of each project: `TODO(project-years)`.
-- [ ] ResNet18 and VGG13: the test accuracy of each network and what the comparison showed. The page asks the question and does not yet answer it.
-- [ ] Panda robot: whether it ran in simulation or on a real arm, and where the work was done.
-- [ ] Gesture-controlled wheelchair: which sensor and which classifier, and whether a wheelchair or a model was driven.
+- [ ] ResNet18 and VGG13: the test accuracy of each network and what the comparison showed. Radhika does not remember them, so the page gives no result. Add one only if the notebook or a report turns up.
+- [ ] Panda robot: where the work was done. It ran in simulation on Linux and drew a square.
+- [ ] Gesture-controlled wheelchair: which sensor read the hand, which classifier, and which Arduino boards (she said “Uno Nano”). It drove a real wheelchair and used Bluetooth.
+- [ ] Gesture-controlled wheelchair: whether she built it alone. She said “we used”, and the page says she built it independently, as she confirmed on 28 September 2026.
 - [ ] Code or photos for the three projects above. Only the GAN links to its code.
-- [ ] Eve Compass: why 7,162 attendance marks over 59 days is fewer than 290 students a day would give, for example a phased rollout.
-- [ ] Eve Compass: how a student reaches the AI assistant, since only teachers, parents and office staff sign in.
+- [ ] Eve Compass: why 7,162 attendance marks over 59 days is fewer than 290 students a day would give. Radhika does not know. The production database would answer it.
 - [ ] Whether Atlas and VisionTrack should become full projects, and in what words. They are listed under More on GitHub in the words of their own READMEs.
 
 Roles, in `src/data/site.ts`:
 
 - [ ] YORI hours saved or forecast accuracy, with baseline, period and method: `TODO(yori-impact)`.
-- [ ] Location, or remote and part-time, for the two data science internships. They overlap the London job.
 
 Media:
 
 - [ ] A portrait she is happy with. The site uses her GitHub profile photo.
-- [ ] Photos for My story, which uses drawings.
 - [ ] A sharper Eve Compass video, and a capture of the AI assistant after its greeting is fixed: see `docs/eve-app-screens.md`.
 - [ ] A testimonial from the school, if she wants one.
+
+Decided on 23 December 2026: no photos on the portfolio for now, so My story keeps its drawings.
