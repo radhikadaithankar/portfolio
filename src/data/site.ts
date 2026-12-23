@@ -98,9 +98,8 @@ export type Role = {
   impact?: string;
 };
 
-// On 23 December 2026 Radhika said the internship that overlaps her London
-// job was remote, and that the London job was in person. Both data science
-// internships overlap it, so both are labelled remote.
+// On 23 December 2026 Radhika confirmed that both data science internships
+// were remote. They overlap her London job, which was in person.
 export const roles: Role[] = [
   {
     title: "Managing Director",

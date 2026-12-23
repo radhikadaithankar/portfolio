@@ -51,8 +51,8 @@ export function Projects() {
       <div className={styles.intro}>
         <h2 id="work-title">Selected work</h2>
         <p>
-          Products, models and machines, each built independently. Every project
-          has a small demo you can try.
+          Products, models and machines. Four I built on my own, one in a team.
+          Every project has a small demo you can try.
         </p>
       </div>
 

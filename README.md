@@ -45,7 +45,7 @@ Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. 
 | ---------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | Eve Compass      | Drag between the teacher and parent screens                                              | Real school data: the screens use a demo school |
 | Panda robot      | A simplified arm follows whatever you draw, using inverse kinematics                     | The ROS package                                 |
-| Wheelchair       | Tilt a hand and see the gesture, the motor command and the chair                         | The Arduino build or its classifier             |
+| Wheelchair       | Tilt a hand and see the gesture, the motor command and the chair                         | The Arduino build                               |
 | ResNet18 & VGG13 | Two tiny networks read a digit as you draw it, one with skip connections and one without | The trained models from the project             |
 | GAN              | Scrub from noise to digits through 100 epochs                                            | Output saved from the original notebook         |
 
@@ -139,8 +139,9 @@ Project facts, in `src/data/projects.ts`:
 - [ ] The year of each project: `TODO(project-years)`.
 - [ ] ResNet18 and VGG13: the test accuracy of each network and what the comparison showed. Radhika does not remember them, so the page gives no result. Add one only if the notebook or a report turns up.
 - [ ] Panda robot: where the work was done. It ran in simulation on Linux and drew a square.
-- [ ] Gesture-controlled wheelchair: which sensor read the hand, which classifier, and which Arduino boards (she said “Uno Nano”). It drove a real wheelchair and used Bluetooth.
-- [ ] Gesture-controlled wheelchair: whether she built it alone. She said “we used”, and the page says she built it independently, as she confirmed on 28 September 2026.
+- [ ] Gesture-controlled wheelchair: which sensor read the hand and which Arduino boards (she said “Uno Nano”). It was a team IoT project for a real wheelchair and used Bluetooth.
+- [ ] Gesture-controlled wheelchair: her own part in the team and how many people were in it.
+- [ ] Gesture-controlled wheelchair: whether a trained model was part of it. Her CV said machine learning. Asked twice, she named no model and called it an IoT project, so the site and CV no longer say machine learning.
 - [ ] Code or photos for the three projects above. Only the GAN links to its code.
 - [ ] Eve Compass: why 7,162 attendance marks over 59 days is fewer than 290 students a day would give. Radhika does not know. The production database would answer it.
 - [ ] Whether Atlas and VisionTrack should become full projects, and in what words. They are listed under More on GitHub in the words of their own READMEs.

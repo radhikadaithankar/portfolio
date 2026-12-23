@@ -66,9 +66,10 @@ export const schoolNumbers = {
 };
 
 // Project facts were checked against Radhika's supplied CV. On 28 September
-// 2026, she confirmed sole authorship of all five projects, including both
-// the CIS website and management app. This describes project work, not
-// sole ownership of her employers' wider products or business outcomes.
+// 2026, she said she was the sole author of all five projects, including both
+// the CIS website and management app. On 23 December 2026 she corrected that
+// for the wheelchair, a team project: see below. This describes project work,
+// not sole ownership of her employers' wider products or business outcomes.
 // Public references: https://chintamani-school.org/digital-school and https://evaradh.com/.
 // Diagrams explain concepts; they are not model outputs or benchmark results.
 // On 23 December 2026 she added: the Panda arm ran in simulation on Linux and
@@ -76,6 +77,9 @@ export const schoolNumbers = {
 // Arduino and Bluetooth for the sensors; students chat with the AI assistant
 // in the app. She does not
 // remember the ResNet18 and VGG13 accuracies, so that page gives no result.
+// The same day she corrected the wheelchair: it was a team project and an IoT
+// project. Asked twice which model it used, she named none, so its copy does
+// not say machine learning. The other four stay as she confirmed them.
 // TODO(project-years): Add each project's confirmed year when available.
 // Omitted years and result lines stay hidden. Keep TODOs in comments, never copy.
 export const projects: Project[] = [
@@ -294,42 +298,36 @@ export const projects: Project[] = [
     slug: "gesture-wheelchair",
     title: "Gesture-controlled wheelchair",
     category: "Robotics",
-    discipline: "Embedded ML · Assistive technology",
+    discipline: "IoT · Assistive technology",
     summary:
-      "Hand gestures translated into motor commands for a real wheelchair, using sensors, machine learning, Arduino and Bluetooth.",
+      "Hand gestures translated into motor commands for a real wheelchair, using sensors, Arduino and Bluetooth. A team IoT project.",
     contribution:
-      "I independently designed and built the Arduino-based gesture-control system, applying machine learning and embedded systems concepts.",
+      "I worked in the team that designed and built the Arduino-based gesture-control system for a real wheelchair.",
     question:
       "How can a hand gesture become a control signal for a wheelchair?",
     approach:
-      "I connected sensor input, a machine-learning classifier and motor control in an Arduino-based system for a real wheelchair. The sensors used Arduino and Bluetooth, and the classified hand gesture is mapped to a motor command.",
-    context: "Independent embedded systems project · Real wheelchair",
+      "The system connects sensor input and motor control with Arduino, for a real wheelchair. The sensors used Arduino and Bluetooth, and each hand gesture is mapped to a motor command.",
+    context: "Team IoT project · Real wheelchair",
     scope: [
       "Gesture sensing with Arduino and Bluetooth",
-      "Machine learning classification",
-      "Motor commands for a real wheelchair",
+      "Hand gestures mapped to motor commands",
+      "Built for a real wheelchair",
     ],
     delivery: {
       title: "A complete control path",
-      text: "My work connected the input and output sides of the system: reading a hand gesture, classifying it and mapping it to a wheelchair motor command. The project brought machine learning and embedded control together in one Arduino-based build, on a real wheelchair.",
+      text: "The team’s build connected the input and output sides of the system: reading a hand gesture and mapping it to a wheelchair motor command. It brought sensing and embedded control together in one Arduino-based build, on a real wheelchair.",
     },
     details: [
       {
         title: "Read the gesture",
-        text: "Sensors, using Arduino and Bluetooth, provide the input for a machine-learning model that classifies the hand gesture.",
+        text: "Sensors, using Arduino and Bluetooth, read the hand gesture.",
       },
       {
         title: "Translate it into motion",
-        text: "The classified gesture maps to motor commands in the Arduino-based system, built for a real wheelchair, connecting the model’s output with physical movement.",
+        text: "Each gesture maps to motor commands in the Arduino-based system, built for a real wheelchair, connecting the hand’s movement with physical movement.",
       },
     ],
-    tools: [
-      "Arduino",
-      "Bluetooth",
-      "IoT",
-      "Machine learning",
-      "Embedded systems",
-    ],
+    tools: ["Arduino", "Bluetooth", "IoT", "Embedded systems"],
     visual: "gesture",
   },
   {
