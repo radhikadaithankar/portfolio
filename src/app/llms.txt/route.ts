@@ -3,6 +3,7 @@ import { faq } from "@/data/faq";
 import {
   company,
   contact,
+  currentRole,
   education,
   identity,
   positioning,
@@ -24,7 +25,7 @@ export function GET() {
     "",
     `> ${positioning.description}`,
     "",
-    `${identity.fullName} is an ${identity.discipline} based in ${identity.location}, founder of ${company.name} and Managing Director at ${school.name} (${school.shortName}).`,
+    `${identity.fullName} is an ${identity.discipline} based in ${identity.location}, founder of ${company.name} and ${currentRole.title} at ${school.name} (${school.shortName}).`,
     "",
     "## Key pages",
     `- [Portfolio](${absoluteUrl("/")}): projects, experience, skills and story`,

@@ -1,6 +1,7 @@
 import {
   company,
   contact,
+  currentRole,
   education,
   identity,
   portrait,
@@ -67,7 +68,7 @@ export function profileStructuredData() {
         jobTitle: [
           "AI engineer",
           "Founder of Evaradh",
-          `Managing Director at ${school.name}`,
+          `${currentRole.title} at ${school.name}`,
         ],
         homeLocation: { "@type": "Place", name: identity.location },
         email: `mailto:${contact.email}`,

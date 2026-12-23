@@ -175,6 +175,9 @@ export const roles: Role[] = [
   },
 ];
 
+/** The role held now. Its title is the line under the name. */
+export const currentRole = roles.find((role) => role.current) ?? roles[0];
+
 /** Company positioning and product status checked against evaradh.com on 28 September 2026. */
 export const company = {
   name: "Evaradh",

@@ -13,9 +13,21 @@
   letter-spacing: -0.055em;
 }
 
+/* The name leaves room under itself in proportion to its size. The title
+   moves up by part of that room, so it belongs to the name at every width
+   and not to the sentence after it. */
+.role {
+  margin: calc(0.28rem - var(--text-page) * 0.144) auto 0;
+  font-size: var(--text-lead);
+  line-height: 1.3;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  color: var(--accent);
+}
+
 .statement {
   max-width: 60ch;
-  margin: 0.5rem auto 0;
+  margin: calc(0.77rem + var(--text-page) * 0.054) auto 0;
   padding-inline: 1.25rem;
   font-size: var(--text-lead);
   line-height: 1.35;

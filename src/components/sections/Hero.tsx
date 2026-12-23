@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { company, identity, portrait, positioning, school } from "@/data/site";
+import {
+  company,
+  currentRole,
+  identity,
+  portrait,
+  positioning,
+  school,
+} from "@/data/site";
 import { lead } from "@/lib/typography";
 import { HeroScreens } from "../HeroScreens";
 import styles from "./Hero.module.css";
@@ -10,6 +17,7 @@ export function Hero() {
     <>
       <section id="top" className={styles.hero}>
         <h1 className="lit">{identity.fullName}</h1>
+        <p className={styles.role}>{currentRole.title}</p>
         <p className={styles.statement}>{positioning.statement}</p>
         <HeroScreens />
       </section>
@@ -30,7 +38,7 @@ export function Hero() {
               <dd>{company.name}</dd>
             </div>
             <div>
-              <dt>Managing Director</dt>
+              <dt>{currentRole.title}</dt>
               <dd>{school.name}</dd>
             </div>
             <div>
