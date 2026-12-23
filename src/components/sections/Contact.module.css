@@ -6,16 +6,18 @@
   text-align: center;
 }
 
-/* The same stage light as the opening, now from below. */
+/* The same stage light as the opening, now from below. Its core sits under
+   the page edge, so the links stand in its glow and not on its lamp. */
 .contact::before {
   content: "";
   position: absolute;
   z-index: -1;
   left: 50%;
-  bottom: -46%;
+  bottom: -78%;
   width: max(110vw, 60rem);
   height: 130%;
   background: var(--glow);
+  opacity: var(--glow-foot);
   transform: translateX(-50%);
 }
 

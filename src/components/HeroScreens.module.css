@@ -84,7 +84,9 @@
     #0c1214 72%,
     #40514d
   );
-  box-shadow: 0 4rem 6rem -1.5rem var(--shadow);
+  /* Sized by the phone, so it fades out before the section ends at any width. */
+  box-shadow: 0 calc(var(--phone) * 0.19) calc(var(--phone) * 0.28)
+    calc(var(--phone) * -0.075) var(--shadow);
 }
 
 .phone img {

@@ -21,8 +21,8 @@
   margin-top: 26%;
   font-size: var(--text-small);
   line-height: 1.4;
-  color: var(--ink-soft);
-  transition: opacity 250ms ease;
+  color: var(--ink-mid);
+  transition: color 250ms ease;
 }
 
 .role:first-child {
@@ -36,10 +36,6 @@
   grid-row: 1;
 }
 
-.role[data-quiet] {
-  opacity: 0.35;
-}
-
 .role strong {
   display: block;
   margin-bottom: 0.3rem;
@@ -47,6 +43,13 @@
   font-weight: 560;
   line-height: 1.1;
   color: var(--ink);
+  transition: color 250ms ease;
+}
+
+/* The side that is out of view steps back, and can still be read. */
+.role[data-quiet],
+.role[data-quiet] strong {
+  color: var(--ink-soft);
 }
 
 .phone {
@@ -62,7 +65,8 @@
     #0d1514 72%,
     #3b4a47
   );
-  box-shadow: 0 3rem 6rem -1.5rem var(--shadow);
+  /* Short enough to fall clear of the caption below. */
+  box-shadow: 0 2.25rem 4rem -1.5rem var(--shadow);
 }
 
 .screen {

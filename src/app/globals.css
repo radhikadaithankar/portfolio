@@ -28,6 +28,8 @@
     rgb(16 58 60 / 0.24) 62%,
     transparent
   );
+  /* How strongly it shines up through the links at the foot of a page. */
+  --glow-foot: 1;
   /* Titles catch that light from above. */
   --lit: linear-gradient(180deg, #fff 35%, #9cc6b8);
   /* Lit panels fade from `--stage-a` through `--stage-b` to `--field`. */
@@ -90,6 +92,7 @@
     rgb(180 230 210 / 0.2) 64%,
     transparent
   );
+  --glow-foot: 0.6;
   --lit: linear-gradient(180deg, #0d1b20 35%, #1f6b55);
   --stage-a: #c9ebdc;
   --stage-b: #e4f3ec;
