@@ -5,16 +5,18 @@ export const noBreak = String.fromCharCode(0xa0);
 const joiner = String.fromCharCode(0x2060);
 
 /**
- * Keeps "&", "A" and "I" with the word after them, so a heading never ends a
- * line on one, and keeps a "·" with the word before it, so no line starts
- * with one. For display only: the data keeps plain spaces.
+ * Keeps "&", "A", "I" and "AI" with the word after them, so a line never ends
+ * on one. Keeps a "·" with the word before it, so no line starts with one,
+ * and keeps both sides of a "×", as in "28 × 28". For display only: the data
+ * keeps plain spaces.
  */
 export const tidy = (text: string) =>
   text
-    .replace(/\b(A|I|a) (?=\S)| & /g, (match, word) =>
+    .replace(/\b(AI|A|I|a) (?=\S)| & /g, (match, word) =>
       word ? word + noBreak : " &" + noBreak,
     )
-    .replace(/ · /g, noBreak + "· ");
+    .replace(/ · /g, noBreak + "· ")
+    .replace(/ × /g, noBreak + "×" + noBreak);
 
 /**
  * For running text: `tidy`, and a short compound such as "100-metre" stays on

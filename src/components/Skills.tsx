@@ -1,5 +1,6 @@
 import { skillIcons } from "@/data/skill-icons";
 import { toolkit } from "@/data/site";
+import { tidy } from "@/lib/typography";
 import { Spotlight } from "./Spotlight";
 import styles from "./Skills.module.css";
 
@@ -34,7 +35,7 @@ export function Skills() {
                       )}
                     </svg>
                   )}
-                  {item}
+                  {tidy(item)}
                 </li>
               );
             })}

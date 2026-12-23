@@ -139,6 +139,12 @@ button {
   margin-inline: auto;
 }
 
+/* A short hyphenated word that must stay on one line. A joiner character
+   would do it too, but it reads as a space in the PDF's text. */
+.nowrap {
+  white-space: nowrap;
+}
+
 .skip-link {
   position: absolute;
   z-index: 10;

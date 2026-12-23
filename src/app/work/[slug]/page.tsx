@@ -70,7 +70,7 @@ function Scope({ project }: { project: Project }) {
   return (
     <ul className={styles.scope}>
       {project.scope.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>{prose(item)}</li>
       ))}
     </ul>
   );

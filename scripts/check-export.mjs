@@ -55,6 +55,18 @@ function checkLink(raw, base, source) {
 const voidTags = new Set(
   "area base br col embed hr img input link meta source track wbr".split(" "),
 );
+// The CV is written by hand and printed to its PDF. A short hyphenated word
+// must not break across two lines, so each one sits in a `nowrap` span.
+function looseCompounds(markup) {
+  const text = markup
+    .slice(markup.indexOf("<body"))
+    .replace(/<span class="nowrap">[^<]*<\/span>/g, " ")
+    .replace(/<[^>]+>/g, "\n");
+  return [...text.matchAll(/(?<![\w-])\w+(?:-\w+)+(?![\w-])/g)]
+    .map((match) => match[0])
+    .filter((word) => word.length <= 22);
+}
+
 function controlsShownWithoutScripts(markup) {
   const shown = [];
   const open = [];
@@ -115,6 +127,16 @@ for (const [host, root] of sites) {
       errors.push(
         `${file}: ${control} works only with scripts. Give it or a parent the needs-script class, or the hidden attribute`,
       );
+    if (host.startsWith("cv.")) {
+      if (/&#8288;|\u2060/.test(html))
+        errors.push(
+          `${file}: a word joiner reads as a space in the PDF's text. Wrap the word in <span class="nowrap"> instead`,
+        );
+      for (const word of looseCompounds(markup))
+        errors.push(
+          `${file}: "${word}" can break at its hyphen. Wrap it in <span class="nowrap">`,
+        );
+    }
     for (const match of markup.matchAll(
       /\b(?:href|src|poster)=["']([^"']+)["']/g,
     ))
