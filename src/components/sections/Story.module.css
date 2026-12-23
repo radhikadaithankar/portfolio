@@ -45,10 +45,12 @@
 }
 
 /* A little wider than the drawing, which trims the empty ground at its foot
-   and nothing at its sides, at every width. */
+   and nothing at its sides, at every width. It clips without scrolling:
+   `hidden` would make the frame a scroller, and the layers of the drawing
+   would follow it and not the page, so they would never move. */
 .frame {
   aspect-ratio: 29 / 20;
-  overflow: hidden;
+  overflow: clip;
   /* A drawing off screen is not rendered, so its small animations rest. */
   content-visibility: auto;
   border: 1px solid var(--line);
