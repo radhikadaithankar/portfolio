@@ -28,7 +28,7 @@ const sample: Point[] = Array.from({ length: 61 }, (_, i): Point => {
     : [0.48 + Math.cos(a) * 0.13, 0.285 + Math.sin(a) * 0.125];
 });
 const titles = {
-  residual: "With skip connections, like ResNet",
+  residual: "Skip connections, like ResNet",
   sequential: "Layer after layer, like VGG",
 } as Record<string, string>;
 const colors = ["var(--accent)", "var(--second)"];

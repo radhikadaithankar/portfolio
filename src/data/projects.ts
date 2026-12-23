@@ -158,7 +158,8 @@ export const projects: Project[] = [
     // From the same set as the two home screens: see docs/eve-app-screens.md.
     screens: [
       {
-        // A frame of the demo video, at 0:39 of the original recording.
+        // A frame of the demo video, at 0:39 of the original recording, with
+        // the phone's status bar removed.
         src: "/images/eve/teacher-assistant.webp",
         who: "Teacher",
         title: "AI assistant",

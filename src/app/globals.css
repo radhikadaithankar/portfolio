@@ -171,6 +171,13 @@ p {
   text-wrap: pretty;
 }
 
+li,
+dd,
+dt,
+figcaption {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   list-style: none;
@@ -380,7 +387,7 @@ main {
 @keyframes scene-up {
   from {
     opacity: 0.65;
-    transform: perspective(1600px) translateY(4rem) rotateX(7deg) scale(0.94);
+    transform: perspective(1600px) translateY(4rem) rotateX(6deg) scale(0.96);
   }
 }
 

@@ -79,9 +79,11 @@ export const toolkit = [
       "PostgreSQL & Prisma",
       "Firebase",
       "Gemini API",
-      "ROS",
-      "Arduino",
     ],
+  },
+  {
+    group: "Robotics & hardware",
+    items: ["ROS", "Arduino"],
   },
 ];
 

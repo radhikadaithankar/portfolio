@@ -2,8 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(6rem, 13vw, 12rem) var(--gutter) 1.75rem;
-  border-top: 1px solid var(--line);
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 1.75rem;
   text-align: center;
 }
 
@@ -21,7 +20,7 @@
 }
 
 .contact h2 {
-  font-size: clamp(2.75rem, 1rem + 6.6vw, 7.25rem);
+  font-size: clamp(2.5rem, 0.6rem + 6.2vw, 7.25rem);
   line-height: 1;
   letter-spacing: -0.052em;
 }
@@ -39,6 +38,12 @@
   letter-spacing: -0.015em;
 }
 
+.email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 .email button {
   min-height: 2.75rem;
   padding: 0 1.05rem;
@@ -54,12 +59,21 @@
   border-color: var(--ink);
 }
 
+/* Each route is a question and its answer. The answers share one row, so
+   they line up however the questions wrap. */
 .routes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem 2.5rem;
+  grid-template-rows: auto auto;
+  gap: 0 2.5rem;
   margin-top: clamp(4rem, 9vw, 8rem);
   text-align: left;
+}
+
+.routes > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
 }
 
 .routes h3 {
@@ -73,6 +87,8 @@
 .routes a {
   display: inline-block;
   padding: 0.5rem 0;
+  color: var(--accent);
+  font-weight: 540;
 }
 
 .elsewhere {
@@ -94,6 +110,26 @@
 
 @media (max-width: 800px) {
   .routes {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .routes > div {
+    display: block;
+    grid-row: auto;
+  }
+
+  .routes h3 {
+    max-width: none;
+  }
+
+  .elsewhere {
+    justify-content: center;
+  }
+
+  .footer {
+    justify-content: center;
   }
 }

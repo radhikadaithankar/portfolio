@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { education, roles } from "@/data/site";
+import { prose } from "@/lib/typography";
 import { Skills } from "../Skills";
 import styles from "./Experience.module.css";
 
@@ -26,10 +27,10 @@ export function Experience() {
               </p>
             </div>
             <div className={styles.text}>
-              <p>{role.contribution}</p>
+              <p>{prose(role.contribution)}</p>
               <ul>
                 {role.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li key={highlight}>{prose(highlight)}</li>
                 ))}
               </ul>
               {role.impact?.trim() && <p>{role.impact}</p>}
@@ -48,10 +49,10 @@ export function Experience() {
       <h2>Education</h2>
       <ul>
         {education.map((item) => (
-          <li key={item.degree} className={styles.row}>
+          <li key={item.degree} className={`${styles.row} ${styles.school}`}>
             <p className={styles.period}>{item.period}</p>
             <h3>{item.degree}</h3>
-            <p>
+            <p className={styles.place}>
               {item.school}, {item.place}
             </p>
           </li>

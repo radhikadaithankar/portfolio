@@ -26,10 +26,16 @@
   font-size: var(--text-lead);
   line-height: 1.4;
   color: var(--ink-soft);
+  text-wrap: balance;
 }
 
 .demo {
   padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 0;
+}
+
+/* On screen when the page opens, so it does not rise into view. */
+:global(html) .demo > div:first-child :global(.scene) {
+  animation: none;
 }
 
 .narrow {
@@ -64,10 +70,22 @@
   letter-spacing: 0;
 }
 
+.side p {
+  text-wrap: balance;
+}
+
+/* Each part of the context on its own line. */
+.side p span {
+  display: block;
+}
+
 .side a {
   display: flex;
   align-items: center;
+  width: fit-content;
   min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 540;
 }
 
 .result {
@@ -118,12 +136,28 @@
   border-block: 1px solid var(--line);
 }
 
+.scope li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.scope li::before {
+  content: "";
+  position: absolute;
+  top: 0.66em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .next {
   display: block;
   text-align: center;
-  padding: clamp(3rem, 6vw, 5.5rem) var(--gutter);
-  background: var(--field);
-  text-decoration-color: transparent;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+  background: var(--deep);
+  text-decoration: none;
 }
 
 .next span {
@@ -133,20 +167,50 @@
 
 .next strong {
   display: block;
-  margin-top: 0.4rem;
+  max-width: 22ch;
+  margin: 0.4rem auto 0;
   font-size: var(--text-title);
   font-weight: 520;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
-@media (max-width: 800px) {
+/* The arrow keeps to the last word and steps forward on hover. */
+.next i {
+  display: inline-block;
+  font-style: normal;
+  color: var(--accent);
+  transition: transform 220ms var(--ease);
+}
+
+.next:hover i {
+  transform: translateX(0.3rem);
+}
+
+/* Tablets and phones: the facts sit above the story, side by side while
+   there is room. */
+@media (max-width: 1000px) {
   .body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side > div:first-child {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+
+  .result {
+    grid-column: 1 / -1;
   }
 
   .stay,
   .media {
     position: static;
+  }
+
+  .media {
+    margin-inline: auto;
+    text-align: center;
   }
 }

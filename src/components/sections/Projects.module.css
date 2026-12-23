@@ -129,10 +129,19 @@
 
 .wide .about {
   display: grid;
-  align-items: end;
+  align-items: start;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 1rem 3rem;
   margin-bottom: 2.25rem;
+}
+
+/* Level with the first line of the title beside it. */
+.wide .about > div {
+  padding-top: 0.75rem;
+}
+
+.compass > .more {
+  margin-top: 1.1rem;
 }
 
 .github {
@@ -183,17 +192,22 @@
   font-weight: 540;
 }
 
+/* Tablets: a title needs the full width, with its summary beneath. */
 @media (max-width: 1000px) {
   .compassTop {
     grid-template-columns: 1fr;
   }
+
+  .wide .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide .about > div {
+    padding-top: 0;
+  }
 }
 
 @media (max-width: 800px) {
-  .wide .about {
-    grid-template-columns: 1fr;
-  }
-
   .github ul {
     grid-template-columns: minmax(0, 1fr);
   }

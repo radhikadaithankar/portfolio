@@ -10,7 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 import { projects, type Project, type ProjectDetail } from "@/data/projects";
 import { company, school } from "@/data/site";
 import { absoluteUrl, projectStructuredData, socialImageFor } from "@/lib/seo";
-import { tidy } from "@/lib/typography";
+import { noBreak, prose, tidy } from "@/lib/typography";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,14 +54,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Paragraphs({ text }: { text: string }) {
   return text
     .split(/\n\s*\n/)
-    .map((paragraph) => <p key={paragraph}>{paragraph}</p>);
+    .map((paragraph) => <p key={paragraph}>{prose(paragraph)}</p>);
 }
 
 function Details({ items }: { items: ProjectDetail[] }) {
   return items.map((item) => (
     <div key={item.title} className={styles.detail}>
       <h3>{item.title}</h3>
-      <p>{item.text}</p>
+      <p>{prose(item.text)}</p>
     </div>
   ));
 }
@@ -81,7 +81,7 @@ function StudyStory({ project }: { project: Project }) {
     <>
       <section>
         <h2>{project.question}</h2>
-        <p>{project.approach}</p>
+        <p>{prose(project.approach)}</p>
         <Scope project={project} />
       </section>
       <section>
@@ -90,7 +90,7 @@ function StudyStory({ project }: { project: Project }) {
       </section>
       <section>
         <h2>{project.delivery.title}</h2>
-        <p>{project.delivery.text}</p>
+        <p>{prose(project.delivery.text)}</p>
       </section>
     </>
   );
@@ -109,7 +109,7 @@ function ProductStory({ project }: { project: Project }) {
       )}
       <section>
         <h2>What I built</h2>
-        <p>{project.approach}</p>
+        <p>{prose(project.approach)}</p>
         <Scope project={project} />
         <Details items={project.details} />
       </section>
@@ -122,8 +122,8 @@ function ProductStory({ project }: { project: Project }) {
       {(study.results || study.measurableResult) && (
         <section>
           <h2>Results</h2>
-          {study.results && <p>{study.results}</p>}
-          {study.measurableResult && <p>{study.measurableResult}</p>}
+          {study.results && <p>{prose(study.results)}</p>}
+          {study.measurableResult && <p>{prose(study.measurableResult)}</p>}
         </section>
       )}
       {study.privacyAndSafety && (
@@ -176,7 +176,7 @@ export default async function ProjectPage({ params }: Props) {
                 )}
                 <div>
                   <h2>My contribution</h2>
-                  <p>{project.contribution}</p>
+                  <p>{prose(project.contribution)}</p>
                 </div>
                 <div>
                   <h2>
@@ -189,7 +189,11 @@ export default async function ProjectPage({ params }: Props) {
                 {context && (
                   <div>
                     <h2>Context</h2>
-                    <p>{context}</p>
+                    <p>
+                      {context.split(" · ").map((part) => (
+                        <span key={part}>{part}</span>
+                      ))}
+                    </p>
                   </div>
                 )}
                 {project.repository && (
@@ -234,7 +238,11 @@ export default async function ProjectPage({ params }: Props) {
         </article>
         <Link className={styles.next} href={`/work/${next.slug}`}>
           <span>Next project</span>
-          <strong>{tidy(next.title)}</strong>
+          <strong>
+            {tidy(next.title)}
+            {noBreak}
+            <i aria-hidden="true">→</i>
+          </strong>
         </Link>
         <Contact />
       </main>

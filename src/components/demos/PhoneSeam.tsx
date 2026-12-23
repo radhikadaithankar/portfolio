@@ -87,9 +87,8 @@ export function PhoneSeam({ lead = false }: { lead?: boolean }) {
               />
             ))}
           </div>
-          <span className={styles.thread} aria-hidden="true">
-            <i />
-          </span>
+          <span className={styles.thread} aria-hidden="true" />
+          <span className={styles.knob} aria-hidden="true" />
           <input
             type="range"
             min={0}

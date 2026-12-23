@@ -1,7 +1,8 @@
 .faq {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: 2rem clamp(2.5rem, 7vw, 7rem);
+  /* The same split as a project page. */
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2rem clamp(2.5rem, 7vw, 8rem);
   padding: 0 var(--gutter) var(--chapter);
 }
 
@@ -47,6 +48,7 @@
 }
 
 .faq h3 {
+  text-wrap: pretty;
   font-size: 1.3125rem;
   line-height: 1.35;
   letter-spacing: -0.02em;

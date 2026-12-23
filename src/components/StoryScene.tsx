@@ -607,7 +607,7 @@ export function StoryScene({ id }: { id: SceneId }) {
     <svg
       className={styles.scene}
       viewBox="0 0 800 600"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="xMidYMin slice"
       aria-hidden="true"
     >
       <defs>

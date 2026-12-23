@@ -9,3 +9,9 @@
 .page h1 {
   font-size: var(--text-page);
 }
+
+.page a {
+  color: var(--accent);
+  font-weight: 540;
+  white-space: nowrap;
+}

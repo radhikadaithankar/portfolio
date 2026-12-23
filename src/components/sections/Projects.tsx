@@ -6,7 +6,7 @@ import {
   type Project,
 } from "@/data/projects";
 import { company, contact, school } from "@/data/site";
-import { tidy } from "@/lib/typography";
+import { prose, tidy } from "@/lib/typography";
 import { ProjectDemo } from "../ProjectDemo";
 import styles from "./Projects.module.css";
 
@@ -20,7 +20,7 @@ function About({ project }: { project: Project }) {
         <Link href={`/work/${project.slug}`}>{tidy(project.title)}</Link>
       </h3>
       <div>
-        <p>{tidy(project.summary)}</p>
+        <p>{prose(project.summary)}</p>
         {project.resultLine && (
           <p className={styles.result}>{project.resultLine}</p>
         )}
@@ -109,7 +109,7 @@ export function Projects() {
               >
                 {repository.title}
               </a>
-              <p className="note">{repository.description}</p>
+              <p className="note">{prose(repository.description)}</p>
               <p className={styles.tools}>{repository.tools.join(", ")}</p>
             </li>
           ))}

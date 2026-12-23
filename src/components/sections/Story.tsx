@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { journey } from "@/data/journey";
-import { tidy } from "@/lib/typography";
+import { prose, tidy } from "@/lib/typography";
 import { StoryScene } from "../StoryScene";
 import styles from "./Story.module.css";
 
@@ -18,7 +18,9 @@ export function Story() {
         {journey.map((chapter) => (
           <li key={chapter.id} className={styles.chapter}>
             <div className={styles.picture}>
-              <StoryScene id={chapter.id} />
+              <div className={styles.frame}>
+                <StoryScene id={chapter.id} />
+              </div>
               <p>
                 <strong>{chapter.place}</strong>
                 <span>{chapter.period}</span>
@@ -27,7 +29,7 @@ export function Story() {
             <div className={styles.text}>
               <h3>{tidy(chapter.title)}</h3>
               {chapter.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>{prose(paragraph)}</p>
               ))}
               <p className={styles.note}>{tidy(chapter.note)}</p>
               <p>

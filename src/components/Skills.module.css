@@ -26,7 +26,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
-  min-height: 8.75rem;
+  /* Tall enough for a two-line name, so every row is the same height. */
+  min-height: 9.5rem;
   padding: 1.25rem;
   border-radius: 1rem;
   background:
@@ -63,17 +64,46 @@
   transition: color 250ms ease;
 }
 
+/* A solid logo looks heavier than a line icon of the same size. */
+.skills svg[data-solid] {
+  padding: 0.14rem;
+}
+
 .skills li:hover svg {
   color: var(--accent);
 }
 
+/* On a phone each tile is a short row, so the section stays one screen long. */
 @media (max-width: 640px) {
   .skills ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
   }
 
   .skills li {
-    min-height: 7.5rem;
-    padding: 1rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    min-height: 4.25rem;
+    padding: 0.75rem 0.9rem;
+    font-size: var(--text-small);
+  }
+
+  .skills svg {
+    flex: none;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  /* An odd one out takes the whole row. */
+  .skills li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 350px) {
+  .skills ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

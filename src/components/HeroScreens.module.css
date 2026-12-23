@@ -131,17 +131,19 @@
   .panel {
     top: auto;
     bottom: 0;
-    width: 47vw;
+    width: 44.5vw;
     border-radius: 0.9rem;
+    /* Short enough to fade out before the section ends. */
+    box-shadow: 0 1.25rem 2.25rem -1rem var(--shadow);
   }
 
   .arm {
-    left: 2vw;
+    left: 4.5vw;
     transform: perspective(900px) rotateY(16deg) rotate(-2deg);
   }
 
   .digits {
-    right: 2vw;
+    right: 4.5vw;
     transform: perspective(900px) rotateY(-16deg) rotate(2deg);
   }
 

@@ -12,7 +12,7 @@ They replace captures made on 20 November 2026 on an iPhone 16e simulator, which
 
 On 23 December 2026, eight screens were copied from `https://evaradh.com/eve-compass/screens/` to `public/images/eve/`, each 600 × 1298. They are the attendance, homework, students and notice screens of the teacher app, and the homework, timetable, report card and calendar screens of the parent app. They are from the same set as the two home screens: the class is 5th CBSE-A with six students, and the date is 20 November 2026. The fee ledger screen was left out because it shows an amount paid above "No payments recorded yet".
 
-`teacher-assistant.webp` is a frame of the demo video, 39 seconds into the original recording, 540 × 1174. It is the only capture of the AI assistant. In it the assistant's greeting has two sentences that start in lower case.
+`teacher-assistant.webp` is a frame of the demo video, 39 seconds into the original recording. The phone's status bar is painted out and cropped, so it starts like the other screens: 540 × 1124. It is the only capture of the AI assistant. In it the assistant's greeting has two sentences that start in lower case.
 
 The project page shows all nine in `ScreenStrip`.
 

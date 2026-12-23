@@ -8,8 +8,7 @@
 }
 
 .section > h2:not(:first-child) {
-  margin-top: clamp(4rem, 6vw, 5.5rem);
-  font-size: var(--text-title);
+  margin-top: clamp(4.5rem, 8vw, 7.5rem);
 }
 
 .row {
@@ -61,9 +60,48 @@
   font-weight: 540;
 }
 
-@media (max-width: 900px) {
+/* Tablets: when and where on the left, what on the right. */
+@media (max-width: 1000px) {
   .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    /* The second row takes the slack, so the title stays under its dates. */
+    grid-template-rows: auto 1fr;
+  }
+
+  .row > * {
+    grid-column: 1;
+  }
+
+  .row > .text,
+  .school > h3,
+  .school > .place {
+    grid-column: 2;
+  }
+
+  .row > .text {
+    grid-row: 1 / span 2;
+  }
+
+  .school > .period {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .row > .text,
+  .school > h3,
+  .school > .place {
+    grid-column: 1;
+  }
+
+  .row > .text,
+  .school > .period {
+    grid-row: auto;
   }
 
   .text {

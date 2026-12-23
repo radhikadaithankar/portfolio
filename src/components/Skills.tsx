@@ -15,7 +15,11 @@ export function Skills() {
               return (
                 <li key={item}>
                   {icon && (
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      data-solid={icon.fill ? "" : undefined}
+                    >
                       {icon.fill ? (
                         <path d={icon.fill} fill="currentColor" />
                       ) : (
@@ -23,7 +27,7 @@ export function Skills() {
                           d={icon.stroke}
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="1.5"
+                          strokeWidth="1.6"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />

@@ -13,17 +13,15 @@ export function Hero() {
         <HeroScreens />
       </section>
       <section className={styles.intro} aria-label="Introduction">
-        <div>
-          <Image
-            className={styles.portrait}
-            src={portrait.src}
-            alt={identity.fullName}
-            width={portrait.size}
-            height={portrait.size}
-            sizes="(max-width: 900px) 5.5rem, 7.5rem"
-          />
-          <p className={styles.supporting}>{positioning.supporting}</p>
-        </div>
+        <Image
+          className={styles.portrait}
+          src={portrait.src}
+          alt={identity.fullName}
+          width={portrait.size}
+          height={portrait.size}
+          sizes="(max-width: 900px) 5.5rem, 7.5rem"
+        />
+        <p className={styles.supporting}>{positioning.supporting}</p>
         <div className={styles.facts}>
           <dl>
             <div>

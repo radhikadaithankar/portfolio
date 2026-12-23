@@ -38,11 +38,6 @@
 @media (max-width: 700px) {
   .table {
     aspect-ratio: 5 / 4;
-    width: calc(100% + 2 * var(--gutter));
-    max-width: none;
-    margin-inline: calc(-1 * var(--gutter));
-    border-inline: 0;
-    border-radius: 0;
   }
 }
 
