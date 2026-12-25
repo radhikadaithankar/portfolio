@@ -387,12 +387,106 @@ main {
   }
 }
 
-/* A screen comes up to full light as it scrolls into view. */
-@supports (animation-timeline: view()) {
-  html[data-motion="full"] .scene {
-    animation: scene-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 75%;
+/* Scroll animations. Each follows the page's own scrolling, so its element
+   must not sit inside a box that scrolls. A box with `overflow: hidden` is
+   one: use `overflow: clip` there. On paper, where motion is off, and where
+   scroll timelines are missing or lack ranges, every element simply shows.
+
+   Each reveal fills backwards only. Its last frame is the element as it is,
+   so nothing needs holding once it has played, and the browser can let go
+   of the layer it kept for it. */
+@media screen {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    /* How far down the page the reader is, as a line along its top edge. It
+       has no length of its own, so a page too short to scroll shows none. */
+    html[data-motion="full"] body::after {
+      content: "";
+      position: fixed;
+      z-index: 30;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      scale: 0 1;
+      animation: read linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* A screen comes up to full light as it scrolls into view. */
+    html[data-motion="full"] .scene {
+      animation: scene-up linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    /* A block fades in and rises over its first stretch on screen. `--order`
+       makes neighbours follow one another. Both distances shrink on a short
+       screen, so text is whole well before it reaches the middle. */
+    html[data-motion="full"] .reveal {
+      --stretch: min(14rem, 26svh);
+      --wait: calc(var(--order) * min(2.5rem, 5svh));
+      animation: reveal var(--ease) backwards;
+      animation-timeline: view();
+      animation-range: cover var(--wait) cover
+        calc(var(--stretch) + var(--wait));
+    }
+
+    /* The same, for the foot of a page, where too little is left to scroll:
+       the block is whole as soon as all of it is on screen. */
+    html[data-motion="full"] .arrive {
+      animation: reveal var(--ease) backwards;
+      animation-timeline: view();
+      animation-range: entry calc(var(--order) * 20%) entry 100%;
+    }
+
+    /* A heading is uncovered from its top edge down. */
+    html[data-motion="full"] .unveil {
+      animation: unveil var(--ease) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover min(12rem, 22svh);
+    }
+
+    /* Keyboard focus can land in a block that has barely entered. It shows
+       whole at once, so the focused link is never faint. Only for the
+       keyboard: on a press of the mouse the block would jump from under the
+       pointer, and the click would miss. */
+    html[data-motion="full"] :is(.reveal, .arrive):has(:focus-visible) {
+      animation: none;
+    }
+  }
+}
+
+/* Its place among neighbours that scroll in together. Not inherited, so a
+   block inside another never takes on the outer one's wait. */
+@property --order {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes read {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2.25rem;
+  }
+}
+
+/* The clip stands off the box, so nothing that hangs over its edge is cut
+   while the heading comes in. */
+@keyframes unveil {
+  from {
+    clip-path: inset(-0.2em -0.1em 100%);
+    translate: 0 0.4em;
+  }
+
+  to {
+    clip-path: inset(-0.2em -0.1em -0.3em);
   }
 }
 

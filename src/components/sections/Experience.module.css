@@ -19,6 +19,44 @@
   border-top: 1px solid var(--line);
 }
 
+/* When, what and the detail come in close behind one another, so a row
+   never looks split in two. */
+.row > :nth-child(2) {
+  --order: 0.5;
+}
+
+.row > :nth-child(3) {
+  --order: 1;
+}
+
+/* The rule over each row is drawn from the left as the row scrolls in. */
+@media screen {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    :global(html[data-motion="full"]) .row {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    :global(html[data-motion="full"]) .row::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--line);
+      transform-origin: 0 50%;
+      animation: draw var(--ease) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover min(18rem, 30svh);
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+
 .row h3 {
   font-size: 1.375rem;
   line-height: 1.35;

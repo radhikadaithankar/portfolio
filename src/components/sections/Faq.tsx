@@ -5,10 +5,12 @@ import styles from "./Faq.module.css";
 export function Faq() {
   return (
     <section id="faq" className={styles.faq} aria-labelledby="faq-title">
-      <h2 id="faq-title">Quick answers</h2>
+      <h2 id="faq-title" className="unveil">
+        Quick answers
+      </h2>
       <div>
         {faq.map((item) => (
-          <details key={item.question}>
+          <details key={item.question} className="reveal">
             <summary>
               <h3>{item.question}</h3>
             </summary>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { skillIcons } from "@/data/skill-icons";
 import { toolkit } from "@/data/site";
 import { tidy } from "@/lib/typography";
@@ -9,12 +10,18 @@ export function Skills() {
     <Spotlight className={styles.skills}>
       {toolkit.map((set) => (
         <section key={set.group}>
-          <h3>{set.group}</h3>
+          <h3 className="reveal">{set.group}</h3>
           <ul>
-            {set.items.map((item) => {
+            {set.items.map((item, index) => {
               const icon = skillIcons[item];
               return (
-                <li key={item}>
+                <li
+                  key={item}
+                  className="reveal"
+                  // Each tile follows the one before it, so a row comes in
+                  // from the left however many columns the window gives it.
+                  style={{ "--order": (index * 35) / 100 } as CSSProperties}
+                >
                   {icon && (
                     <svg
                       viewBox="0 0 24 24"

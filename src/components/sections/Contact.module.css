@@ -21,6 +21,30 @@
   transform: translateX(-50%);
 }
 
+/* The light comes up from under the page as the section scrolls in. It
+   follows the section by name: most of the light's own box lies below the
+   page edge, so a timeline of its own could never finish. */
+@media screen {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    :global(html[data-motion="full"]) .contact {
+      view-timeline: --foot block;
+    }
+
+    :global(html[data-motion="full"]) .contact::before {
+      animation: dawn linear backwards;
+      animation-timeline: --foot;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes dawn {
+  from {
+    opacity: 0;
+    translate: 0 30%;
+  }
+}
+
 .contact h2 {
   font-size: clamp(2.5rem, 0.6rem + 6.2vw, 7.25rem);
   line-height: 1;
@@ -78,6 +102,14 @@
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
+}
+
+.routes > div:nth-child(2) {
+  --order: 1;
+}
+
+.routes > div:nth-child(3) {
+  --order: 2;
 }
 
 .routes h3 {

@@ -105,6 +105,10 @@
   font-size: var(--text-title);
 }
 
+.away p {
+  --order: 1;
+}
+
 @media (max-width: 900px) {
   .head,
   .away,

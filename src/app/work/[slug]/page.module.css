@@ -166,6 +166,7 @@
 }
 
 .next strong {
+  --order: 1;
   display: block;
   max-width: 22ch;
   margin: 0.4rem auto 0;

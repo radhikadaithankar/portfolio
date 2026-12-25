@@ -8,8 +8,10 @@ export function Story() {
   return (
     <section id="about" className={styles.story} aria-labelledby="story-title">
       <header className={styles.head}>
-        <h2 id="story-title">My story</h2>
-        <p>
+        <h2 id="story-title" className="unveil">
+          My story
+        </h2>
+        <p className="reveal">
           A computer science classroom. A move to London. Bakery and restaurant
           shifts. A school back home. Each gave me a different reason to build.
         </p>
@@ -17,7 +19,7 @@ export function Story() {
       <ol>
         {journey.map((chapter) => (
           <li key={chapter.id} className={styles.chapter}>
-            <div className={styles.picture}>
+            <div className={`reveal ${styles.picture}`}>
               <div className={styles.frame}>
                 <StoryScene id={chapter.id} />
               </div>
@@ -27,12 +29,14 @@ export function Story() {
               </p>
             </div>
             <div className={styles.text}>
-              <h3>{tidy(chapter.title)}</h3>
+              <h3 className="reveal">{tidy(chapter.title)}</h3>
               {chapter.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{prose(paragraph)}</p>
+                <p key={paragraph} className="reveal">
+                  {prose(paragraph)}
+                </p>
               ))}
-              <p className={styles.note}>{tidy(chapter.note)}</p>
-              <p>
+              <p className={`reveal ${styles.note}`}>{tidy(chapter.note)}</p>
+              <p className="reveal">
                 {chapter.link.href.startsWith("http") ? (
                   <a
                     href={chapter.link.href}
@@ -50,8 +54,8 @@ export function Story() {
         ))}
       </ol>
       <div className={styles.away}>
-        <h3>There’s more than one version of me.</h3>
-        <p>
+        <h3 className="reveal">There’s more than one version of me.</h3>
+        <p className="reveal">
           I love dancing. I also like cooking, trying new recipes, travelling
           and design. A day can take me from a machine learning problem to a
           school poster, then into the kitchen to try something new.

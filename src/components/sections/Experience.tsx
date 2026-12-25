@@ -11,7 +11,9 @@ export function Experience() {
       className={styles.section}
       aria-labelledby="experience-title"
     >
-      <h2 id="experience-title">Experience</h2>
+      <h2 id="experience-title" className="unveil">
+        Experience
+      </h2>
       <ol>
         {roles.map((role) => (
           <li
@@ -19,14 +21,14 @@ export function Experience() {
             id={role.id}
             className={styles.row}
           >
-            <p className={styles.period}>{role.period}</p>
-            <div>
+            <p className={`reveal ${styles.period}`}>{role.period}</p>
+            <div className="reveal">
               <h3>{role.title}</h3>
               <p className={styles.place}>
                 {[role.company, role.location].filter(Boolean).join(", ")}
               </p>
             </div>
-            <div className={styles.text}>
+            <div className={`reveal ${styles.text}`}>
               <p>{prose(role.contribution)}</p>
               <ul>
                 {role.highlights.map((highlight) => (
@@ -46,20 +48,20 @@ export function Experience() {
         ))}
       </ol>
 
-      <h2>Education</h2>
+      <h2 className="unveil">Education</h2>
       <ul>
         {education.map((item) => (
           <li key={item.degree} className={`${styles.row} ${styles.school}`}>
-            <p className={styles.period}>{item.period}</p>
-            <h3>{item.degree}</h3>
-            <p className={styles.place}>
+            <p className={`reveal ${styles.period}`}>{item.period}</p>
+            <h3 className="reveal">{item.degree}</h3>
+            <p className={`reveal ${styles.place}`}>
               {item.school}, {item.place}
             </p>
           </li>
         ))}
       </ul>
 
-      <h2>Skills</h2>
+      <h2 className="unveil">Skills</h2>
       <Skills />
     </section>
   );
