@@ -23,17 +23,15 @@ export function Hero() {
       </section>
       <section className={styles.intro} aria-label="Introduction">
         <Image
-          className={`reveal ${styles.portrait}`}
+          className={styles.portrait}
           src={portrait.src}
           alt={identity.fullName}
           width={portrait.size}
           height={portrait.size}
           sizes="(max-width: 900px) 5.5rem, 7.5rem"
         />
-        <p className={`reveal ${styles.supporting}`}>
-          {lead(positioning.supporting)}
-        </p>
-        <div className={`reveal ${styles.facts}`}>
+        <p className={styles.supporting}>{lead(positioning.supporting)}</p>
+        <div className={styles.facts}>
           <dl>
             <div>
               <dt>Founder</dt>

@@ -21,14 +21,14 @@ export function Experience() {
             id={role.id}
             className={styles.row}
           >
-            <p className={`reveal ${styles.period}`}>{role.period}</p>
-            <div className="reveal">
+            <p className={styles.period}>{role.period}</p>
+            <div>
               <h3>{role.title}</h3>
               <p className={styles.place}>
                 {[role.company, role.location].filter(Boolean).join(", ")}
               </p>
             </div>
-            <div className={`reveal ${styles.text}`}>
+            <div className={styles.text}>
               <p>{prose(role.contribution)}</p>
               <ul>
                 {role.highlights.map((highlight) => (
@@ -52,9 +52,9 @@ export function Experience() {
       <ul>
         {education.map((item) => (
           <li key={item.degree} className={`${styles.row} ${styles.school}`}>
-            <p className={`reveal ${styles.period}`}>{item.period}</p>
-            <h3 className="reveal">{item.degree}</h3>
-            <p className={`reveal ${styles.place}`}>
+            <p className={styles.period}>{item.period}</p>
+            <h3>{item.degree}</h3>
+            <p className={styles.place}>
               {item.school}, {item.place}
             </p>
           </li>

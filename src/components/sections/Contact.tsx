@@ -13,12 +13,12 @@ export function Contact() {
       <h2 id="contact-title" className="lit unveil">
         Have something in mind?
       </h2>
-      <p className={`reveal ${styles.email}`}>
+      <p className={styles.email}>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
         <CopyEmail email={contact.email} />
       </p>
       <div className={styles.routes}>
-        <div className="arrive">
+        <div>
           <h3>Hiring for AI or data roles?</h3>
           <p>
             Email me, or{" "}
@@ -32,7 +32,7 @@ export function Contact() {
             .
           </p>
         </div>
-        <div className="arrive">
+        <div>
           <h3>Want Eve Compass for your school, or a custom build?</h3>
           <p>
             <a href={company.url} target="_blank" rel="noopener noreferrer">
@@ -40,7 +40,7 @@ export function Contact() {
             </a>
           </p>
         </div>
-        <div className="arrive">
+        <div>
           <h3>Find me elsewhere</h3>
           <p className={styles.elsewhere}>
             <a

@@ -59,7 +59,7 @@ function Paragraphs({ text }: { text: string }) {
 
 function Details({ items }: { items: ProjectDetail[] }) {
   return items.map((item) => (
-    <div key={item.title} className={`reveal ${styles.detail}`}>
+    <div key={item.title} className={styles.detail}>
       <h3>{item.title}</h3>
       <p>{prose(item.text)}</p>
     </div>
@@ -79,16 +79,16 @@ function Scope({ project }: { project: Project }) {
 function StudyStory({ project }: { project: Project }) {
   return (
     <>
-      <section className="reveal">
+      <section>
         <h2>{project.question}</h2>
         <p>{prose(project.approach)}</p>
         <Scope project={project} />
       </section>
-      <section className="reveal">
+      <section>
         <h2>How it works</h2>
         <Details items={project.details} />
       </section>
-      <section className="reveal">
+      <section>
         <h2>{project.delivery.title}</h2>
         <p>{prose(project.delivery.text)}</p>
       </section>
@@ -102,32 +102,32 @@ function ProductStory({ project }: { project: Project }) {
   return (
     <>
       {study.problem && (
-        <section className="reveal">
+        <section>
           <h2>The problem</h2>
           <Paragraphs text={study.problem} />
         </section>
       )}
-      <section className="reveal">
+      <section>
         <h2>What I built</h2>
         <p>{prose(project.approach)}</p>
         <Scope project={project} />
         <Details items={project.details} />
       </section>
       {study.aiAssistant && (
-        <section className="reveal">
+        <section>
           <h2>How the AI assistant works</h2>
           <Details items={study.aiAssistant} />
         </section>
       )}
       {(study.results || study.measurableResult) && (
-        <section className="reveal">
+        <section>
           <h2>Results</h2>
           {study.results && <p>{prose(study.results)}</p>}
           {study.measurableResult && <p>{prose(study.measurableResult)}</p>}
         </section>
       )}
       {study.privacyAndSafety && (
-        <section className="reveal">
+        <section>
           <h2>Privacy and safety</h2>
           <Paragraphs text={study.privacyAndSafety} />
         </section>
@@ -237,8 +237,8 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </article>
         <Link className={styles.next} href={`/work/${next.slug}`}>
-          <span className="reveal">Next project</span>
-          <strong className="reveal">
+          <span>Next project</span>
+          <strong>
             {tidy(next.title)}
             {noBreak}
             <i aria-hidden="true">→</i>

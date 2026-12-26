@@ -16,10 +16,10 @@ const find = (slug: string) =>
 function About({ project }: { project: Project }) {
   return (
     <div className={styles.about}>
-      <h3 className="reveal">
+      <h3>
         <Link href={`/work/${project.slug}`}>{tidy(project.title)}</Link>
       </h3>
-      <div className="reveal">
+      <div>
         <p>{prose(project.summary)}</p>
         {project.resultLine && (
           <p className={styles.result}>{project.resultLine}</p>
@@ -52,7 +52,7 @@ export function Projects() {
         <h2 id="work-title" className="unveil">
           Selected work
         </h2>
-        <p className="reveal">
+        <p>
           Products, models and machines. Four I built on my own, one in a team.
           Every project has a small demo you can try.
         </p>
@@ -82,7 +82,7 @@ export function Projects() {
           </dl>
           <p className="note">{schoolNumbers.period}</p>
         </div>
-        <p className={`reveal ${styles.more}`}>
+        <p className={styles.more}>
           <a href={school.url} target="_blank" rel="noopener noreferrer">
             Visit the school website
           </a>
@@ -100,10 +100,10 @@ export function Projects() {
       ))}
 
       <div className={styles.github}>
-        <h3 className="reveal">More on GitHub</h3>
+        <h3>More on GitHub</h3>
         <ul>
           {moreCode.map((repository) => (
-            <li key={repository.url} className="reveal">
+            <li key={repository.url}>
               <a
                 href={repository.url}
                 target="_blank"
@@ -116,7 +116,7 @@ export function Projects() {
             </li>
           ))}
         </ul>
-        <p className="reveal">
+        <p>
           <a href={contact.github} target="_blank" rel="me noopener noreferrer">
             Everything on GitHub
           </a>

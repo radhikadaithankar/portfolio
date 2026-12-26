@@ -25,11 +25,11 @@
 
 @keyframes drift {
   from {
-    translate: 0 var(--drift);
+    translate: 0 calc(var(--drift) * var(--depth, 1));
   }
 
   to {
-    translate: 0 calc(var(--drift) * -1);
+    translate: 0 calc(var(--drift) * var(--depth, 1) * -1);
   }
 }
 

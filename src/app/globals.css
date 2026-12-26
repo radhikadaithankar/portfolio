@@ -395,7 +395,7 @@ main {
    one: use `overflow: clip` there. On paper, where motion is off, and where
    scroll timelines are missing or lack ranges, every element simply shows.
 
-   Each reveal fills backwards only. Its last frame is the element as it is,
+   Each entrance fills backwards only. Its last frame is the element as it is,
    so nothing needs holding once it has played, and the browser can let go
    of the layer it kept for it. */
 @media screen {
@@ -422,62 +422,18 @@ main {
       animation-range: cover 0% cover 46svh;
     }
 
-    /* A block fades in and rises over the lower third of the window. A
-       shorter stretch is over within one turn of the wheel and nobody sees
-       it. `--order` makes neighbours follow one another. The longest wait
-       still leaves a block whole by the middle of the window. */
-    html[data-motion="full"] .reveal {
-      --wait: calc(var(--order) * 5svh);
-      animation: reveal var(--glide) backwards;
-      animation-timeline: view();
-      animation-range: cover var(--wait) cover
-        calc(var(--stretch, 36svh) + var(--wait));
-    }
-
-    /* The same, for the foot of a page, where too little is left to scroll:
-       the block is whole as soon as all of it is on screen. */
-    html[data-motion="full"] .arrive {
-      animation: reveal var(--glide) backwards;
-      animation-timeline: view();
-      animation-range: entry calc(var(--order) * 20%) entry 100%;
-    }
-
     /* A heading is uncovered from its top edge down. */
     html[data-motion="full"] .unveil {
       animation: unveil var(--glide) backwards;
       animation-timeline: view();
       animation-range: cover 4svh cover calc(var(--stretch, 36svh) + 4svh);
     }
-
-    /* Keyboard focus can land in a block that has barely entered. It shows
-       whole at once, so the focused link is never faint. Only for the
-       keyboard: on a press of the mouse the block would jump from under the
-       pointer, and the click would miss. */
-    html[data-motion="full"] :is(.reveal, .arrive):has(:focus-visible) {
-      animation: none;
-    }
   }
-}
-
-/* Its place among neighbours that scroll in together. Not inherited, so a
-   block inside another never takes on the outer one's wait. */
-@property --order {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
 }
 
 @keyframes read {
   to {
     scale: 1 1;
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: var(--from-x, 0) var(--from-y, 6rem);
-    scale: 0.97;
   }
 }
 

@@ -222,19 +222,3 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-/* Beside or under its title, the text of a project comes in after it. Of
-   two repositories side by side, the right one follows the left. */
-.about > div {
-  --order: 1;
-}
-
-.github li:nth-child(2n) {
-  --order: 1;
-}
-
-@media (max-width: 800px) {
-  .github li:nth-child(2n) {
-    --order: 0;
-  }
-}
