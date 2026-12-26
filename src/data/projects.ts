@@ -51,6 +51,53 @@ export type Project = {
 };
 
 /** Eve Compass in numbers. Same totals as its `resultLine` and `measurableResult`. */
+/**
+ * A school day in five screens, for the home page. It opens on the two home
+ * screens. Each line repeats a fact from the project page below.
+ */
+export const schoolDay: {
+  role: "Teacher" | "Parent";
+  title: string;
+  text: string;
+  src: string;
+  alt: string;
+  /** The colour at the top of the screenshot, to fill the strip above it. */
+  edge: string;
+}[] = [
+  {
+    role: "Teacher",
+    title: "The class is marked.",
+    text: "The teacher takes attendance on a phone. As soon as it is submitted, parents get a notification, so nobody has to call the school.",
+    src: "/images/eve/teacher-attendance.webp",
+    alt: "Class attendance, with present, absent and leave for each student.",
+    edge: "#f5f3ef",
+  },
+  {
+    role: "Teacher",
+    title: "Homework is set.",
+    text: "A fractions worksheet, a chapter to read, a diagram to draw. Each has its subject and its due date.",
+    src: "/images/eve/teacher-homework.webp",
+    alt: "Homework set for the class, by subject and due date.",
+    edge: "#f5f3ef",
+  },
+  {
+    role: "Parent",
+    title: "The family sees the same list.",
+    text: "The same three pieces of homework, on the parent’s phone, with what to do and when it is due.",
+    src: "/images/eve/parent-homework.webp",
+    alt: "A child’s homework, by subject and due date.",
+    edge: "#f5f3ef",
+  },
+  {
+    role: "Teacher",
+    title: "Tomorrow’s lesson gets a hand.",
+    text: "The AI assistant explains a topic at the level of the class. It can draft attendance and homework too, and nothing is saved until the teacher says so.",
+    src: "/images/eve/teacher-assistant.webp",
+    alt: "The AI assistant greeting a teacher, with suggested questions such as Explain photosynthesis simply.",
+    edge: "#6d6e6b",
+  },
+];
+
 export const schoolNumbers = {
   period: "20 July to 29 October 2026, across 59 school days",
   activity: [

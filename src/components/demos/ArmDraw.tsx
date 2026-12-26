@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { prefersReducedMotion } from "@/lib/motion-preference";
 import { onePointer } from "@/lib/one-pointer";
+import { onScroll } from "@/lib/reading";
 import { createStage, type Scene, type Stage } from "@/lib/stage";
 import styles from "./demos.module.css";
 
@@ -127,9 +129,17 @@ const trace = (shape: (typeof shapes)[number]): Point[] =>
 
 /**
  * Draw on the table and the arm follows with the pen. As a `backdrop` it is
- * scenery: only the canvas, drawing one shape after another.
+ * scenery: only the canvas, drawing one shape after another. With `scrub` the
+ * scroll moves the pen, both ways, until the visitor draws or picks a shape.
+ * The `data-scrub` box around it is as tall as the drawing should last.
  */
-export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
+export function ArmDraw({
+  backdrop = false,
+  scrub = false,
+}: {
+  backdrop?: boolean;
+  scrub?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
   const strokes = useRef<Point[][]>([]);
@@ -137,10 +147,13 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
   const progress = useRef({ stroke: 0, point: 0 });
   const tip = useRef<Vec>([...rest]);
   const drawing = useRef(false);
+  /** Where the scroll wants the drawing, and where it is. */
+  const scroll = useRef({ on: false, goal: 0, at: 0 });
   const touchStart = useRef<Point | null>(null);
   const [pointer] = useState(onePointer);
 
   function set(next: Point[][]) {
+    scroll.current.on = false;
     strokes.current = next;
     progress.current = { stroke: 0, point: 0 };
     stage.current?.wake();
@@ -207,8 +220,37 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
       return !still;
     }
 
+    /** Puts the pen where the scroll says. The first and last parts of the way
+        bring it from its rest and take it back. */
+    function follow(dt: number) {
+      const way = scroll.current;
+      const gap = way.goal - way.at;
+      way.at = Math.abs(gap) < 0.0006 ? way.goal : way.at + gap * dt * 9;
+      const points = strokes.current[0];
+      const along = (way.at - 0.07) / 0.86;
+      const lift = Math.max(0, along < 0 ? -along * 12.3 : (along - 1) * 12.3);
+      const mix = Math.min(1, lift);
+      const done = Math.min(1, Math.max(0, along)) * (points.length - 1);
+      const index = Math.min(points.length - 2, Math.floor(done));
+      const [a, b] = [points[index], points[index + 1]];
+      const on: Vec = [
+        a[0] + (b[0] - a[0]) * (done - index),
+        a[1] + (b[1] - a[1]) * (done - index),
+        0,
+      ];
+      tip.current = [0, 1, 2].map(
+        (axis) => on[axis] + (rest[axis] - on[axis]) * mix,
+      ) as Vec;
+      progress.current =
+        along >= 1
+          ? { stroke: 1, point: 0 }
+          : { stroke: 0, point: along > 0 ? index + 1 : 0 };
+      return way.at !== way.goal;
+    }
+
     function draw({ ctx, width, height, dt, palette, still }: Scene) {
-      const busy = advance(dt, still);
+      const busy =
+        scroll.current.on && !still ? follow(dt) : advance(dt, still);
       const at = (p: Vec) => project(p, width, height);
       const line = (points: Vec[]) => {
         ctx.beginPath();
@@ -322,11 +364,42 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
     stage.current = createStage(canvas, draw, () => {
       if (!strokes.current.length) set([trace(shapes[1])]);
     });
+    const box = scrub && canvas.closest<HTMLElement>("[data-scrub]");
+    const figure = canvas.closest("figure");
+    let stopFollowing = () => {};
+    if (box && figure) {
+      const top = () => parseFloat(getComputedStyle(figure).top) || 0;
+      const goal = () => {
+        const room = box.offsetHeight - figure.offsetHeight;
+        const start = innerHeight * 0.3;
+        return room < 80
+          ? null
+          : Math.min(
+              1,
+              Math.max(
+                0,
+                (top() + start - box.getBoundingClientRect().top) /
+                  (room + start),
+              ),
+            );
+      };
+      if (goal() !== null && !prefersReducedMotion()) {
+        strokes.current = [trace(shapes[1])];
+        scroll.current.on = true;
+      }
+      stopFollowing = onScroll(box, () => {
+        const next = goal();
+        if (next === null || next === scroll.current.goal) return;
+        scroll.current.goal = next;
+        if (scroll.current.on) stage.current?.wake();
+      });
+    }
     return () => {
+      stopFollowing();
       clearTimeout(encore);
       stage.current?.destroy();
     };
-  }, [backdrop]);
+  }, [backdrop, scrub]);
 
   if (backdrop) return <canvas ref={canvasRef} aria-hidden="true" />;
 
@@ -335,7 +408,10 @@ export function ArmDraw({ backdrop = false }: { backdrop?: boolean }) {
     drawing.current = true;
     const finished = !strokes.current[progress.current.stroke];
     if (finished) set([[start]]);
-    else strokes.current.push([start]);
+    else {
+      scroll.current.on = false;
+      strokes.current.push([start]);
+    }
     stage.current?.wake();
   }
   function end() {

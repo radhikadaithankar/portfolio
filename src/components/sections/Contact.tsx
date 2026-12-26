@@ -1,6 +1,7 @@
 import { company, contact, identity } from "@/data/site";
 import { CopyEmail } from "../CopyEmail";
 import { MotionToggle } from "../MotionToggle";
+import { Signature } from "../Signature";
 import styles from "./Contact.module.css";
 
 export function Contact() {
@@ -66,6 +67,7 @@ export function Contact() {
         </p>
         <MotionToggle />
       </footer>
+      <Signature />
     </section>
   );
 }

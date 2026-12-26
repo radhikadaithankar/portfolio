@@ -197,3 +197,93 @@
     border-radius: 2.1rem;
   }
 }
+
+/* The day's screens show only where the page pins the phone. The block around
+   it says so with --pinned, in Projects.module.css. */
+.day {
+  display: var(--pinned, none);
+  position: absolute;
+  inset: 0.55rem;
+  overflow: clip;
+  border-radius: 2.6rem;
+  pointer-events: none;
+}
+
+.day > div {
+  display: var(--pinned, none);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 calc((1 - var(--open, 0)) * 100%));
+}
+
+.day > [data-screen="Teacher"] {
+  clip-path: inset(0 calc((1 - var(--open, 0)) * 100%) 0 0);
+}
+
+.day img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* The camera again, over the screens of the day. */
+.day::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2.6%;
+  left: 50%;
+  width: 3.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c1214;
+  transform: translateX(-50%);
+}
+
+.day::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(100% * var(--sweep, 0));
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 1.5rem 0.35rem rgb(116 211 172 / 0.55);
+  opacity: var(--sweeping, 0);
+}
+
+/* The seam is under these screens, so its handle goes with it. */
+.thread,
+.knob,
+.hint {
+  transition: opacity 250ms ease;
+}
+
+.phone[data-covered] :is(.thread, .knob),
+.figure:has([data-covered]) .hint {
+  opacity: 0;
+}
+
+/* On its own line, so the note keeps its place when the hint goes. */
+.figure:has(.day) .hint {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .figure:has(.day) .hint {
+    display: none;
+  }
+}
+
+.phone[data-covered] input {
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .day {
+    border-radius: 2.1rem;
+  }
+}

@@ -1,7 +1,9 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import {
   moreCode,
   projects,
+  schoolDay,
   schoolNumbers,
   type Project,
 } from "@/data/projects";
@@ -59,9 +61,26 @@ export function Projects() {
       </div>
 
       <article id="eve-compass" className={styles.compass}>
-        <div className={styles.compassTop}>
-          <About project={compass} />
-          <ProjectDemo kind={compass.visual} />
+        <div className={styles.compassTop} data-day>
+          <div className={styles.first} data-text>
+            <About project={compass} />
+          </div>
+          <div className={styles.phone}>
+            <ProjectDemo kind={compass.visual} />
+          </div>
+          <ol className={styles.day} aria-label="A school day in the app">
+            {schoolDay.map((step, index) => (
+              <li
+                key={step.title}
+                data-text
+                style={{ "--row": index + 2 } as CSSProperties}
+              >
+                <p>{step.role}</p>
+                <h4>{tidy(step.title)}</h4>
+                <p>{prose(step.text)}</p>
+              </li>
+            ))}
+          </ol>
         </div>
         <div className={`scene ${styles.numbers}`}>
           <dl className={styles.activity}>
@@ -95,7 +114,13 @@ export function Projects() {
       {projects.slice(1).map((project) => (
         <article key={project.slug} id={project.slug} className={styles.wide}>
           <About project={project} />
-          <ProjectDemo kind={project.visual} />
+          {project.visual === "robot" ? (
+            <div className={styles.arm} data-scrub>
+              <ProjectDemo kind={project.visual} />
+            </div>
+          ) : (
+            <ProjectDemo kind={project.visual} />
+          )}
         </article>
       ))}
 

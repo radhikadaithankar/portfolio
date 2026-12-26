@@ -1,0 +1,62 @@
+/* As wide as the page: the word is about 3.45 times its own size. */
+.name {
+  display: flex;
+  justify-content: center;
+  margin: clamp(1.5rem, 4vw, 3rem) 0 -0.5rem;
+  font-size: calc((100vw - 2 * var(--gutter)) / 3.5);
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  user-select: none;
+}
+
+.name > span > span,
+.name > span:not(.dotless) {
+  background: var(--lit);
+  background-clip: text;
+  color: transparent;
+  /* The letter spacing is negative, which would cut the last letter's edge. */
+  margin-right: -0.08em;
+  padding-right: 0.08em;
+}
+
+.dotless {
+  position: relative;
+}
+
+.dotless i {
+  position: absolute;
+  /* Behind the words it passes on its way. */
+  z-index: -1;
+  top: 0.19em;
+  left: calc(50% - 0.0275em);
+  width: 0.125em;
+  height: 0.125em;
+  margin: -0.0625em;
+  border-radius: 50%;
+  background: var(--spark);
+  box-shadow:
+    0 0 0.06em 0.015em #74d3ac,
+    0 0 0.22em 0.08em rgb(116 211 172 / 0.5),
+    0 0 0.6em 0.22em rgb(116 211 172 / 0.2);
+}
+
+/* The letters come up as the light comes down. */
+@media screen {
+  :global(html[data-motion="full"]) .name > span > span,
+  :global(html[data-motion="full"]) .name > span:not(.dotless) {
+    opacity: calc(0.12 + 0.88 * var(--landed, 1));
+  }
+
+  :global(html[data-motion="full"]) .dotless i {
+    /* It shows once it is clear of the heading above. */
+    opacity: calc(var(--landed, 1) * 6 - 0.9);
+    translate: var(--x, 0) var(--y, 0);
+  }
+}
+
+@media print {
+  .name {
+    display: none;
+  }
+}

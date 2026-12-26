@@ -30,6 +30,8 @@
   );
   /* How strongly it shines up through the links at the foot of a page. */
   --glow-foot: 1;
+  /* The travelling light's core. */
+  --spark: #eafff5;
   /* Titles catch that light from above. */
   --lit: linear-gradient(180deg, #fff 35%, #9cc6b8);
   /* Lit panels fade from `--stage-a` through `--stage-b` to `--field`. */
@@ -96,6 +98,7 @@
     transparent
   );
   --glow-foot: 0.6;
+  --spark: #1f9a72;
   --lit: linear-gradient(180deg, #0d1b20 35%, #1f6b55);
   --stage-a: #c9ebdc;
   --stage-b: #e4f3ec;
