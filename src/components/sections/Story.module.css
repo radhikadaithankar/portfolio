@@ -126,3 +126,17 @@
     max-width: none;
   }
 }
+
+/* Side by side, the picture and its text come in from opposite sides. They
+   start at the edge of the window, so nothing is cut off on the way. */
+@media (min-width: 901px) {
+  .picture {
+    --from-x: calc(-1 * var(--gutter));
+    --from-y: 4rem;
+  }
+
+  .text > * {
+    --from-x: var(--gutter);
+    --from-y: 4rem;
+  }
+}

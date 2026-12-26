@@ -44,9 +44,9 @@
       height: 1px;
       background: var(--line);
       transform-origin: 0 50%;
-      animation: draw var(--ease) backwards;
+      animation: draw var(--glide) backwards;
       animation-timeline: view();
-      animation-range: cover 0% cover min(18rem, 30svh);
+      animation-range: cover 0% cover 44svh;
     }
   }
 }

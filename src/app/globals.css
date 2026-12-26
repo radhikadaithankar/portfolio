@@ -53,6 +53,9 @@
   color-scheme: dark;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* For motion tied to scrolling. Nearly even, so it lasts as long as its
+     stretch: `--ease` spends itself in the first few pixels. */
+  --glide: cubic-bezier(0.35, 0.45, 0.6, 1);
   --radius: 1.25rem;
 
   --gutter: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 82rem) / 2);
@@ -414,36 +417,36 @@ main {
 
     /* A screen comes up to full light as it scrolls into view. */
     html[data-motion="full"] .scene {
-      animation: scene-up linear backwards;
+      animation: scene-up var(--glide) backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 75%;
+      animation-range: cover 0% cover 46svh;
     }
 
-    /* A block fades in and rises over its first stretch on screen. `--order`
-       makes neighbours follow one another. Both distances shrink on a short
-       screen, so text is whole well before it reaches the middle. */
+    /* A block fades in and rises over the lower third of the window. A
+       shorter stretch is over within one turn of the wheel and nobody sees
+       it. `--order` makes neighbours follow one another. The longest wait
+       still leaves a block whole by the middle of the window. */
     html[data-motion="full"] .reveal {
-      --stretch: min(14rem, 26svh);
-      --wait: calc(var(--order) * min(2.5rem, 5svh));
-      animation: reveal var(--ease) backwards;
+      --wait: calc(var(--order) * 5svh);
+      animation: reveal var(--glide) backwards;
       animation-timeline: view();
       animation-range: cover var(--wait) cover
-        calc(var(--stretch) + var(--wait));
+        calc(var(--stretch, 36svh) + var(--wait));
     }
 
     /* The same, for the foot of a page, where too little is left to scroll:
        the block is whole as soon as all of it is on screen. */
     html[data-motion="full"] .arrive {
-      animation: reveal var(--ease) backwards;
+      animation: reveal var(--glide) backwards;
       animation-timeline: view();
       animation-range: entry calc(var(--order) * 20%) entry 100%;
     }
 
     /* A heading is uncovered from its top edge down. */
     html[data-motion="full"] .unveil {
-      animation: unveil var(--ease) backwards;
+      animation: unveil var(--glide) backwards;
       animation-timeline: view();
-      animation-range: cover 0% cover min(12rem, 22svh);
+      animation-range: cover 4svh cover calc(var(--stretch, 36svh) + 4svh);
     }
 
     /* Keyboard focus can land in a block that has barely entered. It shows
@@ -473,7 +476,8 @@ main {
 @keyframes reveal {
   from {
     opacity: 0;
-    translate: 0 2.25rem;
+    translate: var(--from-x, 0) var(--from-y, 6rem);
+    scale: 0.97;
   }
 }
 
@@ -482,7 +486,7 @@ main {
 @keyframes unveil {
   from {
     clip-path: inset(-0.2em -0.1em 100%);
-    translate: 0 0.4em;
+    translate: 0 0.8em;
   }
 
   to {
@@ -492,8 +496,8 @@ main {
 
 @keyframes scene-up {
   from {
-    opacity: 0.65;
-    transform: perspective(1600px) translateY(4rem) rotateX(6deg) scale(0.96);
+    opacity: 0;
+    transform: perspective(1600px) translateY(8rem) rotateX(16deg) scale(0.86);
   }
 }
 

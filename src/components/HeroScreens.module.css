@@ -170,15 +170,14 @@
   animation-delay: 220ms;
 }
 
-/* The stage falls back as the page moves on from it, and dims a little. It
-   waits until a third of it has gone, so the screens still on show keep
-   their light. A deeper dim turns the white screens grey. */
+/* The stage falls back as the page moves on from it, and dims a little. A
+   deeper dim turns the white screens grey. */
 @media screen {
   @supports (animation-timeline: view()) and (animation-range: cover) {
     :global(html[data-motion="full"]) .stage {
       animation: leave linear both;
       animation-timeline: view();
-      animation-range: exit 35% exit 100%;
+      animation-range: exit 12% exit 100%;
     }
   }
 }
@@ -186,8 +185,8 @@
 @keyframes leave {
   to {
     opacity: 0.7;
-    scale: 0.94;
-    translate: 0 3rem;
+    scale: 0.82;
+    translate: 0 5rem;
   }
 }
 

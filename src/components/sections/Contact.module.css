@@ -169,3 +169,10 @@
     justify-content: center;
   }
 }
+
+/* The page ends soon after these two, so on a tall window there is less left
+   to scroll. They finish sooner. */
+.contact h2,
+.email {
+  --stretch: 20svh;
+}
