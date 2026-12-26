@@ -5,10 +5,11 @@ export const identity = {
   lastName: "Daithankar",
   fullName: "Radhika Daithankar",
   discipline: "AI engineer",
-  headline: "AI engineer · Managing Director, CIS",
   location: "Pune, India",
-  currentRole: "Managing Director, CIS",
 };
+
+/** Radhika's GitHub profile photo, 360 px square. */
+export const portrait = { src: "/images/radhika-daithankar.webp", size: 360 };
 
 export const contact = {
   email: "radhikadaithankar@gmail.com",
@@ -21,7 +22,7 @@ export const contact = {
 export const positioning = {
   statement: "AI engineer building software that schools actually use.",
   supporting:
-    "From a school app teachers and parents use every day to a robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, starting with problems I can see up close.",
+    "From a school app teachers and parents use every day to a simulated robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, starting with problems I can see up close.",
   intro: { lead: "I turn everyday problems into", accent: "working software." },
   tagline: "Ideas, made useful.",
   description:
@@ -33,13 +34,13 @@ export const education = [
     degree: "MSc Artificial Intelligence",
     school: "Queen Mary University of London",
     place: "London, UK",
-    period: "2022 — 2023",
+    period: "Sept 2022 – Sept 2023",
   },
   {
     degree: "B.Tech Computer Science",
-    school: "MGM's Jawaharlal Nehru Engineering College",
+    school: "MGM’s Jawaharlal Nehru Engineering College",
     place: "Aurangabad, India",
-    period: "2017 — 2021",
+    period: "Aug 2017 – Aug 2021",
   },
 ];
 
@@ -78,9 +79,11 @@ export const toolkit = [
       "PostgreSQL & Prisma",
       "Firebase",
       "Gemini API",
-      "ROS",
-      "Arduino",
     ],
+  },
+  {
+    group: "Robotics & hardware",
+    items: ["ROS", "Arduino"],
   },
 ];
 
@@ -97,17 +100,19 @@ export type Role = {
   impact?: string;
 };
 
+// On 23 December 2026 Radhika confirmed that both data science internships
+// were remote. They overlap her London job, which was in person.
 export const roles: Role[] = [
   {
     title: "Managing Director",
-    company: "CIS",
+    company: "Chintamani International School",
     location: "Parbhani, India",
     period: "Nov 2025 – Present",
     current: true,
     contribution:
-      "Leading the school's technology initiatives and turning day-to-day operational needs into working products.",
+      "Leading the school’s technology initiatives and turning day-to-day operational needs into working products.",
     highlights: [
-      "Delivered the school's public website and its management app, with workflows for staff, teachers and parents covering attendance, student records, notifications and appointment booking.",
+      "Delivered the school’s public website and its management app, with workflows for staff, teachers and parents covering attendance, student records, notifications and appointment booking.",
       "Identified operational problems and drove digital solutions into everyday use across the school.",
     ],
     tags: ["Leadership", "Product"],
@@ -115,7 +120,8 @@ export const roles: Role[] = [
   {
     title: "Data Science Intern",
     company: "The Developers Arena",
-    period: "Mar — Sept 2025",
+    location: "Remote",
+    period: "Mar – Sept 2025",
     contribution:
       "Worked through the machine learning lifecycle, from preparing datasets to deploying a model.",
     highlights: [
@@ -132,7 +138,7 @@ export const roles: Role[] = [
     title: "Data Analyst",
     company: "JSYSC Holdings Ltd. · YORI",
     location: "London, UK",
-    period: "Apr 2024 — Jun 2025",
+    period: "Apr 2024 – Jun 2025",
     contribution:
       "Built a data-analysis project to make my own work at YORI easier, using sales, point-of-sale and inventory data.",
     highlights: [
@@ -145,7 +151,8 @@ export const roles: Role[] = [
   {
     title: "Data Science Intern",
     company: "Unified Mentor Pvt. Ltd.",
-    period: "Feb — Aug 2024",
+    location: "Remote",
+    period: "Feb – Aug 2024",
     contribution:
       "Prepared real-world datasets for analysis and communicated findings through models and visualisations.",
     highlights: [
@@ -157,16 +164,19 @@ export const roles: Role[] = [
   {
     title: "Web Developer",
     company: "Voran Services Pvt. Ltd.",
-    period: "Feb 2021 — Feb 2022",
+    period: "Feb 2021 – Feb 2022",
     contribution:
       "Built interfaces for the web and contributed to mobile application development.",
     highlights: [
-      "Developed responsive websites using Bootstrap and modern frontend technologies, adapting layouts for different screen sizes.",
+      "Developed responsive websites using Bootstrap and modern front-end technologies, adapting layouts for different screen sizes.",
       "Worked on cross-platform mobile applications using Flutter.",
     ],
     tags: ["Flutter", "Bootstrap"],
   },
 ];
+
+/** The role held now. Its title is the line under the name. */
+export const currentRole = roles.find((role) => role.current) ?? roles[0];
 
 /** Company positioning and product status checked against evaradh.com on 28 September 2026. */
 export const company = {

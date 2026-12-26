@@ -1,0 +1,499 @@
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-top: 1.1rem;
+}
+
+.caption p {
+  max-width: 52ch;
+  text-wrap: balance;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Robot arm */
+.table {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8.4;
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  background: radial-gradient(
+    75% 90% at 50% 62%,
+    var(--stage-a),
+    var(--stage-b) 48%,
+    var(--deep)
+  );
+  border-radius: var(--radius);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+@media (max-width: 700px) {
+  .table {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* Wheelchair */
+.drive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  background: radial-gradient(70% 100% at 36% 50%, var(--floor), var(--field));
+}
+
+.floor {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(19rem, 38vw, 34rem);
+}
+
+.glove {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+}
+
+.pad {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+  perspective: 32rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pad:focus-visible {
+  outline-offset: -6px;
+  border-radius: calc(var(--radius) - 6px);
+}
+
+.hand {
+  overflow: visible;
+  width: min(11.5rem, 62%);
+  transform: rotateX(calc(var(--y) * -34deg)) rotateY(calc(var(--x) * 38deg));
+  transition: transform 220ms var(--ease);
+}
+
+.hand {
+  /* The glove is white in both themes, so its outline stays dark. */
+  stroke: #0c1418;
+  stroke-width: 4;
+}
+
+.skin {
+  stroke: none;
+}
+
+.crease {
+  fill: none;
+  stroke: #b3c2bc;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.strap {
+  stroke: none;
+  fill: #cdd9d3;
+}
+
+.seam {
+  fill: none;
+  stroke: #a9b9b2;
+  stroke-width: 1.2;
+}
+
+/* The sensor board, strapped to the back of the glove and wired to its cuff. */
+.sensor {
+  stroke: #2fae84;
+  stroke-width: 1.5;
+  fill: #17694f;
+}
+
+.chip {
+  stroke: none;
+  fill: #0c1418;
+}
+
+.pins,
+.pads,
+.stitch {
+  fill: none;
+  stroke: #9af0cb;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.pads {
+  stroke: #ffc27a;
+  stroke-width: 3.6;
+}
+
+.stitch {
+  stroke-dasharray: 3 3;
+}
+
+.led {
+  stroke: none;
+  fill: #b9f3d9;
+}
+
+.cuff {
+  stroke-width: 3;
+  fill: #1f8a66;
+}
+
+.wire {
+  fill: none;
+  stroke: #1f8a66;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.reading {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+
+.reading strong {
+  font-size: 1.25rem;
+  font-weight: 560;
+}
+
+.reading dl {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.reading dl div {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  align-items: center;
+}
+
+.reading dd {
+  position: relative;
+  height: 0.5rem;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+    color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.reading dd i {
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--power));
+  transition: transform 220ms var(--ease);
+}
+
+@media (max-width: 800px) {
+  .drive {
+    grid-template-columns: 1fr;
+  }
+
+  .floor {
+    height: 19rem;
+    min-height: 0;
+  }
+
+  .glove {
+    flex-direction: row;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pad {
+    min-height: 13rem;
+  }
+
+  .reading {
+    flex: 1;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .reading dl div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+/* Digits and samples: a square board beside its readings. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  border-radius: var(--radius);
+  background: radial-gradient(
+    70% 110% at 20% 50%,
+    var(--stage-a),
+    var(--stage-b) 50%,
+    var(--field)
+  );
+}
+
+.board {
+  position: relative;
+  border-right: 1px solid var(--line);
+}
+
+.board button {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: var(--field);
+}
+
+/* A swipe scrolls the page until a tap switches drawing on. See DigitPad. */
+.slate {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.slate[data-armed] {
+  touch-action: none;
+}
+
+.hint {
+  display: none;
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 99px;
+  color: var(--ink-mid);
+  font-size: var(--text-small);
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .hint {
+    display: block;
+  }
+
+  /* Sideways strokes draw; up and down scrolls the page. */
+  .table {
+    touch-action: pan-y;
+  }
+}
+
+.samples {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  image-rendering: pixelated;
+}
+
+.guesses,
+.epochs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.guess {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.guess > strong {
+  min-width: 1ch;
+  font-size: clamp(3.5rem, 5.5vw, 5.25rem);
+  font-weight: 520;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-align: right;
+  color: var(--own);
+}
+
+/* Each bar stands on a rule and grows with the network's confidence. */
+.bars {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(0.25rem, 0.8vw, 0.75rem);
+}
+
+.bars li {
+  text-align: center;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.bars li[data-best] {
+  font-weight: 600;
+  color: var(--own);
+}
+
+.bars i {
+  display: block;
+  height: 3.5rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 2px solid var(--line-strong);
+  background: linear-gradient(var(--own), var(--own)) bottom / 100%
+    calc(var(--p) * 100%) no-repeat;
+  transition: background-size 180ms ease;
+}
+
+.bars li[data-best] i {
+  border-color: var(--own);
+}
+
+.epochs {
+  gap: 1rem;
+}
+
+.epoch {
+  margin-bottom: 1rem;
+  font-size: var(--text-lead);
+  color: var(--ink-soft);
+}
+
+.epoch strong {
+  display: inline-block;
+  min-width: 1.9ch;
+  padding: 0 0.1em;
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
+  font-weight: 520;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+}
+
+.epochs svg {
+  width: 100%;
+  height: clamp(5rem, 10vw, 8.5rem);
+  overflow: visible;
+}
+
+.epochs path {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Drawn by hand: Safari ignores accent-color on the track. */
+.epochs input {
+  --thumb: 1.25rem;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+}
+
+/* The ring goes round the handle, not the whole row. */
+.epochs input:focus-visible {
+  outline: none;
+}
+
+.epochs input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.epochs input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.epochs input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) var(--fill),
+    var(--line-strong) var(--fill)
+  );
+}
+
+.epochs input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc(2px - var(--thumb) / 2);
+  appearance: none;
+  border: 3px solid var(--field);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.epochs input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.epochs input::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.epochs input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--field);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 2px;
+  margin-right: 0.5rem;
+  vertical-align: 0.28em;
+  background: var(--own);
+}
+
+@media (max-width: 800px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .board {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}

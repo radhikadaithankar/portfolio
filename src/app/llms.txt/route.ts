@@ -1,8 +1,9 @@
-import { notebooks, projects } from "@/data/projects";
+import { moreCode, projects } from "@/data/projects";
 import { faq } from "@/data/faq";
 import {
   company,
   contact,
+  currentRole,
   education,
   identity,
   positioning,
@@ -24,13 +25,13 @@ export function GET() {
     "",
     `> ${positioning.description}`,
     "",
-    `${identity.fullName} is an ${identity.discipline} based in ${identity.location}, founder of ${company.name} and Managing Director at ${school.name} (${school.shortName}).`,
+    `${identity.fullName} is an ${identity.discipline} based in ${identity.location}, founder of ${company.name} and ${currentRole.title} at ${school.name} (${school.shortName}).`,
     "",
     "## Key pages",
-    `- [Portfolio](${absoluteUrl("/")}): projects, experience, capabilities and story`,
+    `- [Portfolio](${absoluteUrl("/")}): projects, experience, skills and story`,
     ...projects.map(
       (project) =>
-        `- [${project.shortTitle}](${absoluteUrl(`/work/${project.slug}`)}): ${project.summary}`,
+        `- [${project.title}](${absoluteUrl(`/work/${project.slug}`)}): ${project.summary}`,
     ),
     "- [Web CV](https://cv.radhikakd.com/): experience, education, projects and skills",
     "",
@@ -49,10 +50,10 @@ export function GET() {
     "## Skills",
     ...toolkit.map((set) => `- ${set.group}: ${set.items.join(", ")}`),
     "",
-    "## Notebooks",
-    ...notebooks.map(
-      (notebook) =>
-        `- [${notebook.title}](${notebook.url}): ${notebook.description}`,
+    "## More code on GitHub",
+    ...moreCode.map(
+      (repository) =>
+        `- [${repository.title}](${repository.url}): ${repository.description}`,
     ),
     "",
     "## Questions and answers",

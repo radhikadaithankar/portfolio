@@ -1,0 +1,205 @@
+.stage {
+  --mx: 0;
+  --my: 0;
+  --phone: clamp(10.5rem, 21vw, 20rem);
+  position: relative;
+  height: calc(var(--phone) * 2.52);
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+/* The light comes on, then the screens rise into it. */
+.stage::before {
+  content: "";
+  position: absolute;
+  top: -22%;
+  left: 50%;
+  width: min(112vw, 118rem);
+  height: 128%;
+  background: var(--glow);
+  transform: translateX(calc(-50% + var(--mx) * 3rem));
+}
+
+.panel {
+  position: absolute;
+  top: 21%;
+  width: clamp(18rem, 35vw, 36rem);
+  aspect-ratio: 1.18;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--deep);
+  box-shadow: 0 3.5rem 6rem -1.5rem var(--shadow);
+  transition: border-color 250ms ease;
+}
+
+.panel:hover {
+  border-color: var(--accent);
+}
+
+.panel canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.arm {
+  left: max(-3vw, 50% - 52rem);
+  background: radial-gradient(80% 80% at 45% 65%, var(--stage-a), var(--deep));
+  /* Set here and not on the stage, where Safari ignores it. */
+  transform: perspective(1900px) rotateY(calc(27deg + var(--mx) * 5deg))
+    rotateX(calc(var(--my) * -3deg));
+}
+
+.digits {
+  right: max(-3vw, 50% - 52rem);
+  transform: perspective(1900px) rotateY(calc(-27deg + var(--mx) * 5deg))
+    rotateX(calc(var(--my) * -3deg));
+}
+
+.digits canvas {
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+
+/* The link spans the stage. Only the phones take taps, so the screens beside
+   and under them stay reachable. */
+.phones {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: calc(var(--phone) * 2.06);
+  margin-inline: auto;
+}
+
+.phone {
+  position: absolute;
+  pointer-events: auto;
+  width: var(--phone);
+  padding: calc(var(--phone) * 0.026);
+  border-radius: calc(var(--phone) * 0.165);
+  background: linear-gradient(
+    145deg,
+    #63716e,
+    #0c1214 26%,
+    #0c1214 72%,
+    #40514d
+  );
+  /* Sized by the phone, so it fades out before the section ends at any width. */
+  box-shadow: 0 calc(var(--phone) * 0.19) calc(var(--phone) * 0.28)
+    calc(var(--phone) * -0.075) var(--shadow);
+}
+
+.phone img {
+  width: 100%;
+  border-radius: calc(var(--phone) * 0.14);
+}
+
+/* The camera, in the strip left clear at the top of each screen. */
+.phone::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--phone) * 0.058);
+  left: 50%;
+  width: calc(var(--phone) * 0.036);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c1214;
+  transform: translateX(-50%);
+}
+
+.teacher {
+  top: 8%;
+  left: 0;
+  transform: perspective(1900px) translate3d(calc(var(--mx) * -0.6rem), 0, 0)
+    rotateY(calc(11deg + var(--mx) * 8deg)) rotateX(calc(var(--my) * -6deg))
+    rotate(-3deg);
+}
+
+.parent {
+  top: 1%;
+  right: 0;
+  transform: perspective(1900px) translate3d(calc(var(--mx) * -1rem), 0, 3rem)
+    rotateY(calc(-11deg + var(--mx) * 8deg)) rotateX(calc(var(--my) * -6deg))
+    rotate(3deg);
+}
+
+/* Phones: the arm and the digits sit under the two phones, tucked behind them. */
+@media (max-width: 700px) {
+  .stage {
+    --phone: 43vw;
+    height: calc(var(--phone) * 2.52 + 31vw);
+  }
+
+  .panel {
+    top: auto;
+    bottom: 0;
+    width: 44.5vw;
+    border-radius: 0.9rem;
+    /* Short enough to fade out before the section ends. */
+    box-shadow: 0 1.25rem 2.25rem -1rem var(--shadow);
+  }
+
+  .arm {
+    left: 4.5vw;
+    transform: perspective(900px) rotateY(16deg) rotate(-2deg);
+  }
+
+  .digits {
+    right: 4.5vw;
+    transform: perspective(900px) rotateY(-16deg) rotate(2deg);
+  }
+
+  .stage::before {
+    width: 190vw;
+  }
+}
+
+:global(html[data-motion="full"]) .stage::before {
+  animation: light 1.6s ease both;
+}
+
+:global(html[data-motion="full"]) :is(.phone, .panel) {
+  animation: rise 1.3s var(--ease) both;
+}
+
+:global(html[data-motion="full"]) .parent {
+  animation-delay: 90ms;
+}
+
+:global(html[data-motion="full"]) .panel {
+  animation-delay: 220ms;
+}
+
+/* The stage falls back as the page moves on from it, and dims a little. A
+   deeper dim turns the white screens grey. */
+@media screen {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    :global(html[data-motion="full"]) .stage {
+      animation: leave linear both;
+      animation-timeline: view();
+      animation-range: exit 12% exit 100%;
+    }
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0.7;
+    scale: 0.82;
+    translate: 0 5rem;
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+
+/* `translate` leaves `transform` free for the lean. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 9rem;
+  }
+}

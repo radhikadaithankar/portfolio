@@ -1,0 +1,141 @@
+.header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-height: 4.25rem;
+  padding: 0 var(--gutter);
+  background: var(--header);
+  backdrop-filter: blur(16px);
+  font-size: var(--text-small);
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.name {
+  margin-right: auto;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.header a[data-lead] {
+  padding: 0 1.15rem;
+  border-radius: 99px;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-weight: 540;
+}
+
+.header a[data-lead]:hover {
+  background: var(--accent);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+/* Room at each side of a link, so its focus ring is a pill round the word. */
+@media (min-width: 701px) {
+  .header li a:not([data-lead]),
+  .name {
+    padding-inline: 0.7rem;
+    border-radius: 99px;
+  }
+
+  .header li a:not([data-lead]) {
+    margin-inline: -0.7rem;
+  }
+
+  /* The name keeps its automatic right margin, which pushes the links over. */
+  .name {
+    margin-left: -0.7rem;
+  }
+
+  .header li a:not([data-lead]):focus-visible,
+  .name:focus-visible {
+    outline-offset: -0.3rem;
+  }
+}
+
+.menu {
+  display: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-weight: 540;
+}
+
+@media (max-width: 700px) {
+  .menu {
+    display: block;
+  }
+
+  .header nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0.5rem var(--gutter) 1.25rem;
+    border-block: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .header nav[data-open] {
+    display: block;
+  }
+
+  /* The page steps back while the menu is open, so the menu reads alone. */
+  :global(body):has(.header nav[data-open]) :global(main) {
+    opacity: 0.25;
+  }
+
+  .header ul {
+    display: block;
+  }
+
+  .header li a {
+    display: flex;
+    min-height: 3rem;
+    font-size: 1.125rem;
+  }
+
+  .header a[data-lead] {
+    justify-content: center;
+    margin-top: 0.75rem;
+  }
+}
+
+@media print {
+  .header {
+    position: static;
+  }
+
+  .header nav,
+  .tools {
+    display: none;
+  }
+}
+
+/* Without scripts the menu cannot open, so show the links. */
+@media (max-width: 700px) and (scripting: none) {
+  .header nav {
+    display: block;
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+}

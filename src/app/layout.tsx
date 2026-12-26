@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { identity } from "@/data/site";
 import { siteOrigin, siteTitle, siteDescription, socialImage } from "@/lib/seo";
-import { motionStyles } from "@/lib/motion";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const geist = Geist({
+  variable: "--font-body",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
+/** Runs before first paint, so saved motion and theme choices apply from the start. */
+const applyPreferences = `(()=>{const d=document.documentElement.dataset;let m;try{m=localStorage.getItem("portfolio-motion-v1")}catch{}const t=(document.cookie.match(/(?:^|; )theme=(light|dark)/)||[])[1];d.motion=m==="reduce"||m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full";d.theme=t==="light"?"light":"dark"})()`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  icons: { icon: "/icon.svg" },
   title: siteTitle,
   description: siteDescription,
   authors: [{ name: identity.fullName, url: siteOrigin }],
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d4b89d",
+  themeColor: "#080d10",
   width: "device-width",
   initialScale: 1,
 };
@@ -61,18 +61,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      style={motionStyles}
+      data-scroll-behavior="smooth"
+      data-theme="dark"
       suppressHydrationWarning
-      className={`${figtree.variable} antialiased`}
+      className={geist.variable}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(()=>{let p;try{p=localStorage.getItem("portfolio-motion-v1")}catch{}document.documentElement.dataset.motion=p==="reduce"||p!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduce":"full"})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: applyPreferences }} />
       </head>
-      <body className="min-h-screen bg-ivory text-ink">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,63 +1,66 @@
-import { LocalTime } from "../LocalTime";
-import { company, identity } from "@/data/site";
-
-/** Each word fades up once on load; one readable name stays for screen readers. */
-function Letters({ text, offset = 0 }: { text: string; offset?: number }) {
-  return (
-    <span className="hero-letters" aria-hidden="true">
-      {[...text].map((letter, index) => (
-        <span
-          key={index}
-          className="hero-letter"
-          style={{ "--i": index + offset } as React.CSSProperties}
-        >
-          {letter}
-        </span>
-      ))}
-    </span>
-  );
-}
+import Image from "next/image";
+import Link from "next/link";
+import {
+  company,
+  currentRole,
+  identity,
+  portrait,
+  positioning,
+  school,
+} from "@/data/site";
+import { lead } from "@/lib/typography";
+import { HeroScreens } from "../HeroScreens";
+import styles from "./Hero.module.css";
 
 export function Hero() {
   return (
-    <section id="top" className="v-hero">
-      <h1 className="v-name">
-        <span className="sr-only">{identity.fullName}</span>
-        <span className="v-name-top">
-          <Letters text={identity.firstName} />
-        </span>
-        <span className="v-name-bottom">
-          <Letters text={identity.lastName} offset={7} />
-        </span>
-      </h1>
-
-      <div className="v-hero-bar shell">
-        <p className="v-hero-role">
-          {identity.discipline}
-          <span aria-hidden="true"> · </span>
-          <span className="sr-only">, </span>
-          Founder of {company.name}
-        </p>
-        <div className="v-hero-cta">
-          <a className="pill pill-light" href="#projects">
-            See the work <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            className="pill pill-ghost"
-            href="https://cv.radhikakd.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            CV <span aria-hidden="true">↗</span>
-          </a>
+    <>
+      <section id="top" className={styles.hero}>
+        <h1 className="lit">{identity.fullName}</h1>
+        <p className={styles.role}>{currentRole.title}</p>
+        <p className={styles.statement}>{positioning.statement}</p>
+        <HeroScreens />
+      </section>
+      <section className={styles.intro} aria-label="Introduction">
+        <Image
+          className={styles.portrait}
+          src={portrait.src}
+          alt={identity.fullName}
+          width={portrait.size}
+          height={portrait.size}
+          sizes="(max-width: 900px) 5.5rem, 7.5rem"
+        />
+        <p className={styles.supporting}>{lead(positioning.supporting)}</p>
+        <div className={styles.facts}>
+          <dl>
+            <div>
+              <dt>Founder</dt>
+              <dd>{company.name}</dd>
+            </div>
+            <div>
+              <dt>{currentRole.title}</dt>
+              <dd>{school.name}</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{identity.location}</dd>
+            </div>
+          </dl>
+          <div className={styles.actions}>
+            <Link className="button primary" href="#projects">
+              See my work
+            </Link>
+            <a
+              className="button"
+              href="https://cv.radhikakd.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View CV
+            </a>
+          </div>
         </div>
-        <p className="v-hero-meta">
-          <span className="status-dot" aria-hidden="true" />
-          {identity.location}
-          <span aria-hidden="true">·</span>
-          <LocalTime />
-        </p>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
