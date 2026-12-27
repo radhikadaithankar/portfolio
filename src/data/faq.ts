@@ -12,6 +12,10 @@ export const faq = [
     answer: `${identity.firstName} is an AI engineer in ${identity.location} who builds products end to end, from machine learning models to the apps people use every day. ${identity.firstName} runs ${company.name}, a technology product company, and leads technology at ${school.name}.`,
   },
   {
+    question: `Who founded ${company.name}?`,
+    answer: `${identity.fullName} founded ${company.name}, a technology product company in ${company.location}. The name means “evolution by ${identity.firstName}”. Its first product is ${company.firstProduct}, a school management app, and later products can be for any field.`,
+  },
+  {
     question: "How does the AI assistant in Eve Compass help students?",
     answer:
       "It is designed to encourage learning rather than hand over answers. When a student asks for help with homework, it first asks them to try the problem themselves. If they are stuck, it asks to see their attempt and then offers a hint to help them continue. For teachers, it adapts explanations to the class they teach, so the same topic is explained differently for Class 2 and Class 10.",

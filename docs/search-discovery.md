@@ -58,9 +58,20 @@ If using HTML meta verification instead of DNS, set `GOOGLE_SITE_VERIFICATION` o
 
 Keep search crawlers able to retrieve the site without a login or browser challenge. If Cloudflare blocks a specific crawler, review its bot controls using the provider's verified crawler guidance. Do not disable security globally.
 
+## Checked on 27 December 2026
+
+Goal: a search for "Radhika Daithankar Evaradh" opens `https://radhikakd.com/`.
+
+- Nothing blocks crawlers: Googlebot, Bingbot, GPTBot, ClaudeBot and PerplexityBot user agents all receive the homepage with status 200.
+- Bing's first page for that search showed neither the portfolio, the CV nor Evaradh. Bing's index also feeds other search and AI products.
+- Google's current status was not checked. It needs Radhika's Search Console account.
+- evaradh.com names Radhika as founder in its text and structured data, and links here with `rel="me"`. chintamani-school.org names Radhika as Managing Director, with no link.
+- The structured data now uses the ids those two sites give themselves (`https://evaradh.com/#org` and `https://chintamani-school.org/#school`).
+- `npm run indexnow` submits every page in both live sitemaps to IndexNow. The key is the text file in `public/` and `cv-site/`. It is public by design.
+
 ## Connect the other three destinations
 
-Each site must make its relationship to Radhika explicit. These changes have not been made by this portfolio update. Use the same full-name spelling throughout.
+Each site must make its relationship to Radhika explicit. See the check above for what evaradh.com and chintamani-school.org already do. Use the same full-name spelling throughout.
 
 ### Evaradh
 

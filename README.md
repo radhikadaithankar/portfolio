@@ -90,6 +90,8 @@ The custom domain is active. A Cloudflare Bulk Redirect rule forwards the projec
 
 The homepage and five project pages include canonical URLs, social metadata and structured data. `src/lib/seo.ts` defines the shared identity and project schema. `/robots.txt` and `/sitemap.xml` are generated during the static build.
 
+After a deployment, `npm run indexnow` tells Bing and the other IndexNow search engines which pages to read again. Google does not take part. Use Search Console for Google.
+
 See [the search launch checklist](docs/search-discovery.md) for domain activation, Search Console and Bing verification, and the profile links needed on Evaradh, CIS and LinkedIn. Search rankings and AI citations are not guaranteed.
 
 ## Stack
