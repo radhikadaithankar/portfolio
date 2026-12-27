@@ -20,7 +20,7 @@ export const contact = {
 // Lead with the builder and a product already in use. Contact offers a route
 // for hiring teams and a separate route for schools and Evaradh clients.
 export const positioning = {
-  statement: "AI engineer building software that schools actually use.",
+  statement: "AI engineer building software that people actually use.",
   supporting:
     "From a school app teachers and parents use every day to a simulated robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, starting with problems I can see up close.",
   intro: { lead: "I turn everyday problems into", accent: "working software." },
