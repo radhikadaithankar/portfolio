@@ -1,0 +1,169 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 1.75rem;
+  text-align: center;
+}
+
+/* The same stage light as the opening, now from below. Its core sits under
+   the page edge, so the links stand in its glow and not on its lamp. */
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -78%;
+  width: max(110vw, 60rem);
+  height: 130%;
+  background: var(--glow);
+  opacity: var(--glow-foot);
+  transform: translateX(-50%);
+}
+
+/* The light comes up from under the page as the section scrolls in. It
+   follows the section by name: most of the light's own box lies below the
+   page edge, so a timeline of its own could never finish. */
+@media screen {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    :global(html[data-motion="full"]) .contact {
+      view-timeline: --foot block;
+    }
+
+    :global(html[data-motion="full"]) .contact::before {
+      animation: dawn linear backwards;
+      animation-timeline: --foot;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes dawn {
+  from {
+    opacity: 0;
+    translate: 0 30%;
+  }
+}
+
+.contact h2 {
+  font-size: clamp(2.5rem, 0.6rem + 6.2vw, 7.25rem);
+  line-height: 1;
+  letter-spacing: -0.052em;
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  max-width: none;
+  margin-top: 1.25rem;
+  /* Keeps the address on one line on the narrowest phones. */
+  font-size: min(var(--text-title), 6.2vw);
+  letter-spacing: -0.015em;
+}
+
+.email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.email button {
+  /* As wide as "Copied", so the address does not move when the word changes. */
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  font-size: var(--text-small);
+  font-weight: 540;
+  letter-spacing: 0;
+  transition: border-color 160ms ease;
+}
+
+.email button:hover {
+  border-color: var(--ink);
+}
+
+/* Each route is a question and its answer. The answers share one row, so
+   they line up however the questions wrap. */
+.routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 0 2.5rem;
+  margin-top: clamp(4rem, 9vw, 8rem);
+  text-align: left;
+}
+
+.routes > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.routes h3 {
+  max-width: 26ch;
+  margin-bottom: 0.2rem;
+  font-size: inherit;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.routes a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--accent);
+  font-weight: 540;
+}
+
+.elsewhere {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 800px) {
+  .routes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .routes > div {
+    display: block;
+    grid-row: auto;
+  }
+
+  .routes h3 {
+    max-width: none;
+  }
+
+  .elsewhere {
+    justify-content: center;
+  }
+
+  .footer {
+    justify-content: center;
+  }
+}
+
+/* The page ends soon after this, so on a tall window there is less left
+   to scroll. It finishes sooner. */
+.contact h2 {
+  --stretch: 20svh;
+}

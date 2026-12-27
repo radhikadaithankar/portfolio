@@ -1,0 +1,289 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(21.5rem, 46%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* The stage light behind the phone. */
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8%;
+  background: var(--glow);
+}
+
+.role {
+  align-self: start;
+  margin-top: 26%;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--ink-mid);
+  text-wrap: balance;
+  transition: color 250ms ease;
+}
+
+.role:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+.role:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.role strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: var(--text-lead);
+  font-weight: 560;
+  line-height: 1.1;
+  color: var(--ink);
+  transition: color 250ms ease;
+}
+
+/* The side that is out of view steps back, and can still be read. */
+.role[data-quiet],
+.role[data-quiet] strong {
+  color: var(--ink-soft);
+}
+
+.phone {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0.55rem;
+  border-radius: 3.1rem;
+  background: linear-gradient(
+    145deg,
+    #55625f,
+    #0d1514 28%,
+    #0d1514 72%,
+    #3b4a47
+  );
+  /* Short enough to fall clear of the caption below. */
+  box-shadow: 0 2.25rem 4rem -1.5rem var(--shadow);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.6rem;
+}
+
+.screen img {
+  width: 100%;
+  user-select: none;
+}
+
+/* The camera, in the strip left clear at the top of each screen. */
+.screen::after {
+  content: "";
+  position: absolute;
+  top: 2.6%;
+  left: 50%;
+  width: 3.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c1214;
+  transform: translateX(-50%);
+}
+
+.screen img:last-child {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 calc(var(--seam) * 100%));
+}
+
+/* The seam is cut to the shape of the screen, so it never leaves the glass. */
+.thread {
+  position: absolute;
+  inset: 0.55rem;
+  overflow: hidden;
+  border-radius: 2.6rem;
+  pointer-events: none;
+}
+
+.thread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% * var(--seam));
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: calc(0.55rem + (100% - 1.1rem) * var(--seam));
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.4rem 1.4rem var(--shadow);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.phone input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.phone input::-webkit-slider-thumb {
+  width: 3rem;
+  height: 44rem;
+}
+
+.phone:has(input:focus-visible) .knob {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.figure figcaption {
+  margin: 2.5rem auto 0;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1rem;
+  }
+
+  .role {
+    margin-top: 0;
+  }
+
+  .role:first-child,
+  .role:nth-child(2) {
+    grid-row: 1;
+  }
+
+  .role:first-child {
+    text-align: left;
+  }
+
+  .role:nth-child(2) {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .phone {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(17rem, 78%);
+    justify-self: center;
+    border-radius: 2.6rem;
+  }
+
+  .screen,
+  .thread {
+    border-radius: 2.1rem;
+  }
+}
+
+/* The day's screens show only where the page pins the phone. The block around
+   it says so with --pinned, in Projects.module.css. */
+.day {
+  display: var(--pinned, none);
+  position: absolute;
+  inset: 0.55rem;
+  overflow: clip;
+  border-radius: 2.6rem;
+  pointer-events: none;
+}
+
+.day > div {
+  display: var(--pinned, none);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 calc((1 - var(--open, 0)) * 100%));
+}
+
+.day > [data-screen="Teacher"] {
+  clip-path: inset(0 calc((1 - var(--open, 0)) * 100%) 0 0);
+}
+
+.day img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* The camera again, over the screens of the day. */
+.day::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2.6%;
+  left: 50%;
+  width: 3.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0c1214;
+  transform: translateX(-50%);
+}
+
+.day::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(100% * var(--sweep, 0));
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 1.5rem 0.35rem rgb(116 211 172 / 0.55);
+  opacity: var(--sweeping, 0);
+}
+
+/* The seam is under these screens, so its handle goes with it. */
+.thread,
+.knob,
+.hint {
+  transition: opacity 250ms ease;
+}
+
+.phone[data-covered] :is(.thread, .knob),
+.figure:has([data-covered]) .hint {
+  opacity: 0;
+}
+
+/* On its own line, so the note keeps its place when the hint goes. */
+.figure:has(.day) .hint {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .figure:has(.day) .hint {
+    display: none;
+  }
+}
+
+.phone[data-covered] input {
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .day {
+    border-radius: 2.1rem;
+  }
+}

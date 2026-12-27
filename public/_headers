@@ -4,21 +4,25 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
-/opengraph-image
-  Content-Type: image/png
+# Media can be replaced under the same name, so a day, then a background refresh.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/designs
-  X-Robots-Tag: noindex, nofollow
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/designs.html
-  X-Robots-Tag: noindex, nofollow
+/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/social/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /404.html
   X-Robots-Tag: noindex

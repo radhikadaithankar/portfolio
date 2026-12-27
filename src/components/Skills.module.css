@@ -1,0 +1,109 @@
+.skills {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.skills h3 {
+  margin-bottom: 1rem;
+  font-size: var(--text-lead);
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+/* The outer layer is the edge, lit where the pointer is near. */
+.skills li {
+  --px: -30rem;
+  --py: -30rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  /* Tall enough for a two-line name, so every row is the same height. */
+  min-height: 9.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      15rem circle at var(--px) var(--py),
+      var(--spot-edge),
+      transparent 70%
+    ),
+    var(--line);
+  box-shadow: var(--lift);
+  font-weight: 540;
+  line-height: 1.25;
+}
+
+.skills li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: calc(1rem - 1px);
+  background:
+    radial-gradient(
+      18rem circle at var(--px) var(--py),
+      var(--spot-fill),
+      transparent 70%
+    ),
+    var(--tile);
+}
+
+.skills svg {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--tile-icon);
+  transition: color 250ms ease;
+}
+
+/* A solid logo looks heavier than a line icon of the same size. */
+.skills svg[data-solid] {
+  padding: 0.14rem;
+}
+
+.skills li:hover svg {
+  color: var(--accent);
+}
+
+/* On a phone each tile is a short row, so the section stays one screen long. */
+@media (max-width: 640px) {
+  .skills ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .skills li {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    min-height: 4.25rem;
+    padding: 0.75rem 0.9rem;
+    font-size: var(--text-small);
+  }
+
+  .skills svg {
+    flex: none;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  /* An odd one out takes the whole row. */
+  .skills li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 350px) {
+  .skills ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

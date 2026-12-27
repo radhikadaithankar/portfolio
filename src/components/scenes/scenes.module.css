@@ -1,0 +1,136 @@
+.scene {
+  width: 100%;
+  height: 100%;
+}
+
+/* The layers of a drawing drift apart as it scrolls through the window. */
+@supports (animation-timeline: view()) {
+  :global(html[data-motion="full"]) :is(.far, .mid, .near) {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+
+  .far {
+    --drift: -16px;
+  }
+
+  .mid {
+    --drift: 5px;
+  }
+
+  .near {
+    --drift: 20px;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 calc(var(--drift) * var(--depth, 1));
+  }
+
+  to {
+    translate: 0 calc(var(--drift) * var(--depth, 1) * -1);
+  }
+}
+
+/* Small signs of life. Each drawing is complete without them. They run only
+   where a drawing off screen can rest, which Story.module.css arranges. Each
+   starts part of the way through its loop, so neighbours are out of step and
+   nothing waits in place and then jumps. */
+@supports (content-visibility: auto) {
+  :global(html[data-motion="full"]) .twinkle {
+    animation: twinkle 5s ease-in-out calc(var(--delay, 0s) * -1) infinite;
+  }
+
+  :global(html[data-motion="full"]) .blink {
+    animation: blink 1.2s steps(1) infinite;
+  }
+
+  :global(html[data-motion="full"]) .rise {
+    animation: rise 6s ease-out calc(var(--delay, 0s) * -1) infinite;
+  }
+
+  :global(html[data-motion="full"]) .pulse {
+    animation: pulse 4.5s ease-in-out calc(var(--delay, 0s) * -1) infinite;
+  }
+
+  :global(html[data-motion="full"]) .turn {
+    animation: turn 180s linear infinite;
+  }
+
+  :global(html[data-motion="full"]) .signal {
+    animation: signal 5s linear calc(var(--delay, 0s) * -1) infinite;
+  }
+
+  :global(html[data-motion="full"]) .shoot {
+    animation: shoot 11s ease-in calc(var(--delay, 0s) * -1) infinite;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 6px;
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    translate: 0 -18px;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* A dash runs the length of its line. The line is 100 long by pathLength. */
+@keyframes signal {
+  from {
+    stroke-dashoffset: 110;
+  }
+
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+
+@keyframes shoot {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  9%,
+  to {
+    translate: -190px 96px;
+    opacity: 0;
+  }
+}

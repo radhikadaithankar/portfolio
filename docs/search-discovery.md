@@ -11,7 +11,7 @@ The portfolio is prepared for search engines and AI tools that retrieve public w
 - Project authorship and breadcrumbs in structured data, using confirmed facts.
 - Visible links to Evaradh, Chintamani International School and LinkedIn.
 - `/robots.txt` allows crawling and references `/sitemap.xml`. The sitemap contains only the six public content pages.
-- Design experiments and the missing-page response marked `noindex`.
+- The missing-page response marked `noindex`.
 - Optional Google and Bing verification metadata supported at build time.
 
 The site uses `https://radhikakd.com` as its canonical origin. The Cloudflare Pages address is a deployment address, not a second preferred identity.

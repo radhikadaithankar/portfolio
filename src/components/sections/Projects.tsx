@@ -1,191 +1,151 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
-import { notebooks, projects } from "@/data/projects";
-import { contact } from "@/data/site";
-import { useReducedMotion } from "@/lib/motion-preference";
-import { CardTilt } from "../CardTilt";
-import { LiveWebsites } from "../LiveWebsites";
-import { ProjectMedia } from "../ProjectMedia";
-import { ProjectVisual } from "../ProjectVisual";
+import type { CSSProperties } from "react";
+import {
+  moreCode,
+  projects,
+  schoolDay,
+  schoolNumbers,
+  type Project,
+} from "@/data/projects";
+import { company, contact, school } from "@/data/site";
+import { prose, tidy } from "@/lib/typography";
+import { ProjectDemo } from "../ProjectDemo";
+import styles from "./Projects.module.css";
 
-/**
- * Project cards stick one after another; each card eases back as the next
- * slides over it. On small screens they are ordinary stacked cards.
- */
-export function Projects() {
-  const list = useRef<HTMLOListElement>(null);
-  const reduced = useReducedMotion();
+const find = (slug: string) =>
+  projects.find((project) => project.slug === slug)!;
 
-  useEffect(() => {
-    const element = list.current;
-    if (!element || reduced) return;
-    const cards = [...element.querySelectorAll<HTMLElement>(".v-card")];
-    let frame = 0;
-    const narrow = window.matchMedia("(max-width: 850px)");
-    // Phones: each card sticks where it fully fits; taller cards stick only
-    // once their bottom is on screen, so nothing is covered before it is read.
-    function placeStickies() {
-      cards.forEach((card, index) => {
-        if (!narrow.matches) return card.style.removeProperty("--stick");
-        const height = card.offsetHeight;
-        const top = Math.min(76 + index * 10, innerHeight - height - 12);
-        card.style.setProperty("--stick", `${Math.round(top)}px`);
-      });
-    }
-    function update() {
-      frame = 0;
-      cards.forEach((card, index) => {
-        const next = cards[index + 1];
-        if (!next) return card.style.removeProperty("--t");
-        const stick = parseFloat(getComputedStyle(next).top) || 0;
-        const top = next.getBoundingClientRect().top;
-        const t = 1 - (top - stick) / Math.max(innerHeight - stick, 1);
-        card.style.setProperty("--t", Math.min(1, Math.max(0, t)).toFixed(3));
-      });
-    }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    function remeasure() {
-      placeStickies();
-      schedule();
-    }
-    placeStickies();
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", remeasure, { passive: true });
-    narrow.addEventListener("change", remeasure);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", remeasure);
-      narrow.removeEventListener("change", remeasure);
-      cards.forEach((card) => {
-        card.style.removeProperty("--t");
-        card.style.removeProperty("--stick");
-      });
-    };
-  }, [reduced]);
-
+function About({ project }: { project: Project }) {
   return (
-    <section id="projects" className="v-work" aria-labelledby="work-title">
-      <div className="shell">
-        <div className="v-section-head">
-          <p className="eyebrow">Selected work</p>
-          <h2 id="work-title">
-            Things I&apos;ve <em>built.</em>
-          </h2>
-          <p className="v-section-lede">
-            Products, models and machines, each built independently, from a
-            school app in daily use to robotics and deep learning.
-          </p>
-        </div>
-
-        <ol className="v-cards" ref={list}>
-          {projects.map((project, index) => (
-            <li
-              key={project.slug}
-              className="v-card"
-              style={{ "--i": index } as CSSProperties}
+    <div className={styles.about}>
+      <h3>
+        <Link href={`/work/${project.slug}`}>{tidy(project.title)}</Link>
+      </h3>
+      <div>
+        <p>{prose(project.summary)}</p>
+        {project.resultLine && (
+          <p className={styles.result}>{project.resultLine}</p>
+        )}
+        <p className={styles.more}>
+          <Link href={`/work/${project.slug}`}>
+            Read about the project
+            <span className="sr-only">: {project.title}</span>
+          </Link>
+          {project.repository && (
+            <a
+              href={project.repository}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <article className="v-card-inner">
-                <div className="v-card-copy">
-                  <div className="v-card-top">
-                    <span className="v-card-number">{project.number}</span>
-                    <span className="eyebrow">{project.discipline}</span>
-                  </div>
-                  <h3>
-                    <Link href={`/work/${project.slug}`}>
-                      {project.shortTitle}
-                    </Link>
-                  </h3>
-                  <p className="v-card-summary">{project.summary}</p>
-                  {project.resultLine?.trim() && (
-                    <p className="v-card-result">
-                      <span className="status-dot" aria-hidden="true" />
-                      {project.resultLine}
-                    </p>
-                  )}
-                  {!project.media?.portrait && (
-                    <ProjectMedia media={project.media} />
-                  )}
-                  <ul className="project-tags">
-                    {project.collection === "Academic experiments" && (
-                      <li className="tag-accent">Academic</li>
-                    )}
-                    {project.tools.map((tool) => (
-                      <li key={tool}>{tool}</li>
-                    ))}
-                  </ul>
-                  <div className="v-card-actions">
-                    <Link
-                      className="pill pill-dark"
-                      href={`/work/${project.slug}`}
-                    >
-                      {project.visual === "school"
-                        ? "Read the case study"
-                        : "Explore the project"}{" "}
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  </div>
-                  {project.visual === "school" && <LiveWebsites />}
-                </div>
-                <div className="v-card-visual">
-                  <CardTilt>
-                    <div className="project-visual-link">
-                      <ProjectVisual kind={project.visual} />
-                    </div>
-                  </CardTilt>
-                </div>
-              </article>
+              View the notebook on GitHub
+            </a>
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function Projects() {
+  const compass = find("school-platform");
+  return (
+    <section id="projects" className={styles.work} aria-labelledby="work-title">
+      <div className={styles.intro}>
+        <h2 id="work-title" className="unveil">
+          Selected work
+        </h2>
+        <p>
+          Products, models and machines. Four I built on my own, one in a team.
+          Every project has a small demo you can try.
+        </p>
+      </div>
+
+      <article id="eve-compass" className={styles.compass}>
+        <div className={styles.compassTop} data-day>
+          <div className={styles.first} data-text>
+            <About project={compass} />
+          </div>
+          <div className={styles.phone}>
+            <ProjectDemo kind={compass.visual} />
+          </div>
+          <ol className={styles.day} aria-label="A school day in the app">
+            {schoolDay.map((step, index) => (
+              <li
+                key={step.title}
+                data-text
+                style={{ "--row": index + 2 } as CSSProperties}
+              >
+                <p>{step.role}</p>
+                <h4>{tidy(step.title)}</h4>
+                <p>{prose(step.text)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className={`scene ${styles.numbers}`}>
+          <dl className={styles.activity}>
+            {schoolNumbers.activity.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd className="lit">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <dl className={styles.people}>
+            {schoolNumbers.people.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="note">{schoolNumbers.period}</p>
+        </div>
+        <p className={styles.more}>
+          <a href={school.url} target="_blank" rel="noopener noreferrer">
+            Visit the school website
+          </a>
+          <a href={company.url} target="_blank" rel="noopener noreferrer">
+            Visit {company.name}
+          </a>
+        </p>
+      </article>
+
+      {projects.slice(1).map((project) => (
+        <article key={project.slug} id={project.slug} className={styles.wide}>
+          <About project={project} />
+          {project.visual === "robot" ? (
+            <div className={styles.arm} data-scrub>
+              <ProjectDemo kind={project.visual} />
+            </div>
+          ) : (
+            <ProjectDemo kind={project.visual} />
+          )}
+        </article>
+      ))}
+
+      <div className={styles.github}>
+        <h3>More on GitHub</h3>
+        <ul>
+          {moreCode.map((repository) => (
+            <li key={repository.url}>
+              <a
+                href={repository.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {repository.title}
+              </a>
+              <p className="note">{prose(repository.description)}</p>
+              <p className={styles.tools}>{repository.tools.join(", ")}</p>
             </li>
           ))}
-          <li
-            className="v-card v-card-notes"
-            style={{ "--i": projects.length } as CSSProperties}
-          >
-            <article className="v-card-inner">
-              <div className="v-card-copy">
-                <div className="v-card-top">
-                  <span className="v-card-number">+</span>
-                  <span className="eyebrow">Notebooks · academic work</span>
-                </div>
-                <h3>More to explore.</h3>
-                <p className="v-card-summary">
-                  Experiments in the methods behind the models. Open the
-                  notebooks to read and run the code.
-                </p>
-                <div className="v-card-actions">
-                  <a
-                    className="pill pill-dark"
-                    href={contact.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Browse my GitHub <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-              <ul className="v-notebooks">
-                {notebooks.map((notebook) => (
-                  <li key={notebook.url}>
-                    <a
-                      href={notebook.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <strong>{notebook.title}</strong>
-                      <span>{notebook.tools.join(" · ")}</span>
-                      <i aria-hidden="true">↗</i>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </li>
-        </ol>
+        </ul>
+        <p>
+          <a href={contact.github} target="_blank" rel="me noopener noreferrer">
+            Everything on GitHub
+          </a>
+        </p>
       </div>
     </section>
   );

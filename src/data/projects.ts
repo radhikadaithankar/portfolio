@@ -10,6 +10,14 @@ export type ProjectMedia = {
 
 export type ProjectDetail = { title: string; text: string };
 
+/** One screen of an app, 600 x 1298. */
+export type AppScreen = {
+  src: string;
+  who: "Teacher" | "Parent";
+  title: string;
+  alt: string;
+};
+
 export type SchoolCaseStudy = {
   oneLiner?: string;
   problem?: string;
@@ -21,9 +29,7 @@ export type SchoolCaseStudy = {
 
 export type Project = {
   slug: string;
-  number: string;
   title: string;
-  shortTitle: string;
   category: "Product" | "AI & ML" | "Robotics";
   discipline: string;
   summary: string;
@@ -34,8 +40,8 @@ export type Project = {
   year?: string;
   resultLine?: string;
   media?: ProjectMedia;
-  collection: "Featured" | "Academic experiments";
   caseStudy?: SchoolCaseStudy;
+  screens?: AppScreen[];
   scope: string[];
   delivery: { title: string; text: string };
   repository?: string;
@@ -44,32 +50,101 @@ export type Project = {
   visual: "school" | "networks" | "gan" | "robot" | "gesture";
 };
 
+/** Eve Compass in numbers. Same totals as its `resultLine` and `measurableResult`. */
+/**
+ * A school day in five screens, for the home page. It opens on the two home
+ * screens. Each line repeats a fact from the project page below.
+ */
+export const schoolDay: {
+  role: "Teacher" | "Parent";
+  title: string;
+  text: string;
+  src: string;
+  alt: string;
+  /** The colour at the top of the screenshot, to fill the strip above it. */
+  edge: string;
+}[] = [
+  {
+    role: "Teacher",
+    title: "The class is marked.",
+    text: "The teacher takes attendance on a phone. As soon as it is submitted, parents get a notification, so nobody has to call the school.",
+    src: "/images/eve/teacher-attendance.webp",
+    alt: "Class attendance, with present, absent and leave for each student.",
+    edge: "#f5f3ef",
+  },
+  {
+    role: "Teacher",
+    title: "Homework is set.",
+    text: "A fractions worksheet, a chapter to read, a diagram to draw. Each has its subject and its due date.",
+    src: "/images/eve/teacher-homework.webp",
+    alt: "Homework set for the class, by subject and due date.",
+    edge: "#f5f3ef",
+  },
+  {
+    role: "Parent",
+    title: "The family sees the same list.",
+    text: "The same three pieces of homework, on the parent’s phone, with what to do and when it is due.",
+    src: "/images/eve/parent-homework.webp",
+    alt: "A child’s homework, by subject and due date.",
+    edge: "#f5f3ef",
+  },
+  {
+    role: "Teacher",
+    title: "Tomorrow’s lesson gets a hand.",
+    text: "The AI assistant explains a topic at the level of the class. It can draft attendance and homework too, and nothing is saved until the teacher says so.",
+    src: "/images/eve/teacher-assistant.webp",
+    alt: "The AI assistant greeting a teacher, with suggested questions such as Explain photosynthesis simply.",
+    edge: "#6d6e6b",
+  },
+];
+
+export const schoolNumbers = {
+  period: "20 July to 29 October 2026, across 59 school days",
+  activity: [
+    { value: "18,038", label: "notifications sent to parents" },
+    { value: "7,162", label: "attendance marks recorded by teachers" },
+  ],
+  people: [
+    { value: "359", label: "parents" },
+    { value: "290", label: "students" },
+    { value: "28", label: "teachers" },
+    { value: "20", label: "classes" },
+  ],
+};
+
 // Project facts were checked against Radhika's supplied CV. On 28 September
-// 2026, she confirmed sole authorship of all five projects, including both
-// the CIS website and management app. This describes project work, not
-// sole ownership of her employers' wider products or business outcomes.
+// 2026, she said she was the sole author of all five projects, including both
+// the CIS website and management app. On 23 December 2026 she corrected that
+// for the wheelchair, a team project: see below. This describes project work,
+// not sole ownership of her employers' wider products or business outcomes.
 // Public references: https://chintamani-school.org/digital-school and https://evaradh.com/.
 // Diagrams explain concepts; they are not model outputs or benchmark results.
+// On 23 December 2026 she added: the Panda arm ran in simulation on Linux and
+// drew a square; the wheelchair was a real chair and an IoT device, with
+// Arduino and Bluetooth for the sensors; students chat with the AI assistant
+// in the app. She does not
+// remember the ResNet18 and VGG13 accuracies, so that page gives no result.
+// The same day she corrected the wheelchair: it was a team project and an IoT
+// project. Asked twice which model it used, she named none, so its copy does
+// not say machine learning. The other four stay as she confirmed them.
 // TODO(project-years): Add each project's confirmed year when available.
 // Omitted years and result lines stay hidden. Keep TODOs in comments, never copy.
 export const projects: Project[] = [
   {
     slug: "school-platform",
-    number: "01",
     title: "Eve Compass",
-    shortTitle: "Eve Compass",
-    collection: "Featured",
     category: "Product",
     discipline: "School operations · Parent engagement",
     summary:
-      "The school website and Eve Compass, Evaradh's school management app, with AI support for teacher tasks and class-level explanations.",
+      "The school website and Eve Compass, Evaradh’s school management app, with AI support for teacher tasks and class-level explanations.",
     contribution:
       "I independently built the school website and Eve Compass, including the role-based workflows, attendance, parent notifications and appointment booking.",
     question:
       "How do you bring daily school operations and parent communication into the same system?",
     approach:
       "I designed and built two things. The public website is where families considering the school first meet it, with a clear route into admissions. Eve Compass is the working system behind each day: teachers mark attendance and set homework from their phones, parents hear about both as soon as they are recorded, the office keeps fees and notices in one dashboard, and parent–teacher meetings are booked into slots that teachers publish. Parents, teachers and office staff each get their own view of the same records.",
-    context: "Production · Evaradh / CIS, Parbhani",
+    context:
+      "In production · Evaradh, at Chintamani International School, Parbhani",
     resultLine:
       "In daily use at Chintamani International School: 290 students, 359 parents and 28 teachers.",
     caseStudy: {
@@ -94,7 +169,11 @@ export const projects: Project[] = [
         },
         {
           title: "Hints after an attempt",
-          text: "For student homework requests, the assistant is designed to encourage learning rather than supply completed answers. It asks students to try the problem themselves first. If they are stuck, it asks them to show their attempt, then offers a hint to help them continue.",
+          // Radhika said on 23 December 2026 that students chat with the
+          // assistant in the app. Homework help runs in the parent app: checked
+          // against the Eve Compass code the same day (ai/parentHomeworkHelp.ts).
+          // The code does not show who is typing, so the two stay separate.
+          text: "Students can chat with the assistant too, and homework help runs in the parent app. For homework requests, it is designed to encourage learning rather than supply completed answers. It asks students to try the problem themselves first. If they are stuck, it asks them to show their attempt, then offers a hint to help them continue.",
         },
       ],
       results:
@@ -106,7 +185,7 @@ export const projects: Project[] = [
       // Checked against the Eve Compass code and its privacy policy on
       // 31 October 2026 (ai.routes.ts, ai/audit.ts, ai/quota.ts, legalPages.ts).
       privacyAndSafety: [
-        "Only signed-in teachers, parents and office staff can use the assistant, and it works inside each person's role: a request for information that role cannot see is refused. Parents only ever get answers about their own children, and the server checks that on every request rather than trusting the app.",
+        "Only signed-in teachers, parents and office staff can use the assistant, and it works inside each person’s role: a request for information that role cannot see is refused. Parents only ever get answers about their own children, and the server checks that on every request rather than trusting the app.",
         "The assistant drafts; people decide. When it prepares attendance, homework or a notice, the teacher sees the draft and nothing is saved or sent until they review it and tap Save or Post. A draft with a name it could not match cannot be saved at all.",
         "Every action taken through the assistant is logged with who did it, their role and the outcome, and each school has a daily allowance of AI calls. To write a reply, the question and the records needed to answer it go to Google Gemini; report-card drafts identify students by number, not by name. Parents can delete their own account from the app, as the privacy policy describes.",
       ].join("\n\n"),
@@ -118,10 +197,70 @@ export const projects: Project[] = [
       portrait: true,
       src: "/media/eve-compass-demo.mp4",
       poster: "/media/eve-compass-demo-poster.jpg",
-      alt: "Eve Compass on an iPhone: a teacher's home screen with today's classes, the day's timetable, quick actions and the AI assistant greeting the teacher.",
+      alt: "Eve Compass on an iPhone: a teacher’s home screen with today’s classes, the day’s timetable, quick actions and the AI assistant greeting the teacher.",
       caption:
-        "A teacher's day in Eve Compass, shown with a demo school and made-up names.",
+        "A teacher’s day in Eve Compass, shown with a demo school and made-up names.",
     },
+    // Copied on 23 December 2026 from https://evaradh.com/eve-compass/screens/.
+    // From the same set as the two home screens: see docs/eve-app-screens.md.
+    screens: [
+      {
+        // A frame of the demo video, at 0:39 of the original recording, with
+        // the phone's status bar removed.
+        src: "/images/eve/teacher-assistant.webp",
+        who: "Teacher",
+        title: "AI assistant",
+        alt: "The AI assistant greeting a teacher, with suggested questions such as Explain photosynthesis simply.",
+      },
+      {
+        src: "/images/eve/teacher-attendance.webp",
+        who: "Teacher",
+        title: "Attendance",
+        alt: "Class attendance, with present, absent and leave for each student.",
+      },
+      {
+        src: "/images/eve/parent-homework.webp",
+        who: "Parent",
+        title: "Homework",
+        alt: "A child's homework, by subject and due date.",
+      },
+      {
+        src: "/images/eve/teacher-homework.webp",
+        who: "Teacher",
+        title: "Homework set",
+        alt: "Homework set for the class, by subject and due date.",
+      },
+      {
+        src: "/images/eve/parent-timetable.webp",
+        who: "Parent",
+        title: "Timetable",
+        alt: "The child's class timetable for the week.",
+      },
+      {
+        src: "/images/eve/teacher-notice.webp",
+        who: "Teacher",
+        title: "Notices",
+        alt: "Sending a notice or a behaviour update to a parent or the whole class.",
+      },
+      {
+        src: "/images/eve/parent-report-card.webp",
+        who: "Parent",
+        title: "Report card",
+        alt: "Report card with marks, grade and the teacher's remarks.",
+      },
+      {
+        src: "/images/eve/teacher-students.webp",
+        who: "Teacher",
+        title: "Students",
+        alt: "The class teacher's list of students.",
+      },
+      {
+        src: "/images/eve/parent-calendar.webp",
+        who: "Parent",
+        title: "Calendar",
+        alt: "The school calendar with holidays, events and exams.",
+      },
+    ],
     scope: [
       "Public school website",
       "Role-based management app",
@@ -131,12 +270,12 @@ export const projects: Project[] = [
     ],
     delivery: {
       title: "In use at Chintamani",
-      text: "The school website and Eve Compass are both live. Together, they cover how families first learn about the school and how staff and parents manage the school day. Eve Compass is Evaradh's first product, in use at Chintamani International School in Parbhani.",
+      text: "The school website and Eve Compass are both live. Together, they cover how families first learn about the school and how staff and parents manage the school day. Eve Compass is Evaradh’s first product, in use at Chintamani International School in Parbhani.",
     },
     details: [
       {
         title: "A view for each role",
-        text: "Teachers, parents and operations staff use separate experiences within one platform. Access is organised around each role's responsibilities.",
+        text: "Teachers, parents and office staff use separate experiences within one platform. Access is organised around each role’s responsibilities.",
       },
       {
         title: "Teacher check-in on campus",
@@ -151,8 +290,8 @@ export const projects: Project[] = [
         text: "Teachers publish when they are free and parents reserve one of those slots, so a conversation happens at an agreed time rather than interrupting a lesson.",
       },
       {
-        title: "How it's built",
-        text: "The teacher and parent apps are written in Flutter for Android and iOS. A TypeScript, Node.js and Express API with Prisma and PostgreSQL serves them and a React admin dashboard. Firebase Cloud Messaging delivers notifications, and the AI assistant runs on Google's Gemini API. The public school website is built with React and Vite and served from Cloudflare.",
+        title: "How it’s built",
+        text: "The teacher and parent apps are written in Flutter for Android and iOS. A TypeScript, Node.js and Express API with Prisma and PostgreSQL serves them and a React admin dashboard. Firebase Cloud Messaging delivers notifications, and the AI assistant runs on Google’s Gemini API. The public school website is built with React and Vite and served from Cloudflare.",
       },
       {
         title: "The rest of the school day",
@@ -169,88 +308,79 @@ export const projects: Project[] = [
   },
   {
     slug: "panda-manipulator",
-    collection: "Featured",
-    number: "02",
-    title: "Cartesian motion for a Panda robot",
-    shortTitle: "Panda robot motion planning",
+    title: "Panda robot motion planning",
     category: "Robotics",
     discipline: "Robotics · Motion planning",
     summary:
-      "Cartesian motion and an autonomous drawing routine for a Panda robot arm, packaged in ROS.",
+      "Cartesian motion and an autonomous drawing routine for a simulated Panda robot arm, packaged in ROS.",
     contribution:
-      "I independently developed the ROS package for Cartesian movement and autonomous geometric drawing with the Panda robot.",
+      "I independently developed the ROS package for Cartesian movement and autonomous geometric drawing with a simulated Panda robot.",
     question:
       "How do you turn a geometric shape into a path a robot arm can follow?",
     approach:
-      "I built a ROS package for a Panda manipulator with Cartesian control of the end-effector. A planning routine lets the arm draw a geometric shape autonomously.",
-    context: "Independent robotics project",
+      "I built a ROS package for a Panda manipulator with Cartesian control of the end-effector, and ran it in simulation on Linux. A planning routine lets the simulated arm draw a square on its own.",
+    context: "Independent robotics project · Simulation",
     scope: [
       "ROS package development",
       "Cartesian end-effector control",
-      "Autonomous geometric drawing",
+      "A square drawn autonomously in simulation",
     ],
     delivery: {
       title: "From geometry to a drawing routine",
-      text: "The deliverable is a ROS package that combines Cartesian movement with an autonomous drawing routine for the Panda manipulator. I developed both the movement control and the routine that translates a geometric shape into positions for the end-effector.",
+      text: "The deliverable is a ROS package that combines Cartesian movement with an autonomous drawing routine for the Panda manipulator. I developed both the movement control and the routine that translates a geometric shape into positions for the end-effector. It ran in simulation, where the arm drew a square.",
     },
     details: [
       {
         title: "Plan the path",
-        text: "The drawing routine describes the end-effector's movement in Cartesian space, translating a shape into a sequence of positions.",
+        text: "The drawing routine describes the end-effector’s movement in Cartesian space, translating a shape into a sequence of positions.",
       },
       {
         title: "Move the arm",
-        text: "The ROS package connects motion planning with the Panda manipulator so the arm can follow the drawing routine.",
+        text: "The ROS package connects motion planning with the simulated Panda manipulator so the arm can follow the drawing routine.",
       },
     ],
-    tools: ["ROS", "Panda manipulator", "Motion planning"],
+    tools: ["ROS", "Panda manipulator", "Motion planning", "Simulation"],
     visual: "robot",
   },
   {
     slug: "gesture-wheelchair",
-    collection: "Featured",
-    number: "03",
     title: "Gesture-controlled wheelchair",
-    shortTitle: "Gesture-controlled wheelchair",
     category: "Robotics",
-    discipline: "Embedded ML · Assistive technology",
+    discipline: "IoT · Assistive technology",
     summary:
-      "Hand gestures translated into wheelchair motor commands using sensors, machine learning and Arduino.",
+      "Hand gestures translated into motor commands for a real wheelchair, using sensors, Arduino and Bluetooth. A team IoT project.",
     contribution:
-      "I independently designed and built the Arduino-based gesture-control system, applying machine learning and embedded systems concepts.",
+      "I worked in the team that designed and built the Arduino-based gesture-control system for a real wheelchair.",
     question:
       "How can a hand gesture become a control signal for a wheelchair?",
     approach:
-      "I connected sensor input, a machine-learning classifier and motor control in an Arduino-based wheelchair system. The classified hand gesture is mapped to a motor command.",
-    context: "Independent embedded systems project",
+      "The system connects sensor input and motor control with Arduino, for a real wheelchair. The sensors used Arduino and Bluetooth, and each hand gesture is mapped to a motor command.",
+    context: "Team IoT project · Real wheelchair",
     scope: [
-      "Sensor-based gesture input",
-      "Machine learning classification",
-      "Arduino motor-command integration",
+      "Gesture sensing with Arduino and Bluetooth",
+      "Hand gestures mapped to motor commands",
+      "Built for a real wheelchair",
     ],
     delivery: {
       title: "A complete control path",
-      text: "My work connected the input and output sides of the system: reading a hand gesture, classifying it and mapping it to a wheelchair motor command. The project brought machine learning and embedded control together in one Arduino-based build.",
+      text: "The team’s build connected the input and output sides of the system: reading a hand gesture and mapping it to a wheelchair motor command. It brought sensing and embedded control together in one Arduino-based build, on a real wheelchair.",
     },
     details: [
       {
         title: "Read the gesture",
-        text: "Sensors provide the input for a machine-learning model that classifies the hand gesture.",
+        text: "Sensors, using Arduino and Bluetooth, read the hand gesture.",
       },
       {
         title: "Translate it into motion",
-        text: "The classified gesture maps to motor commands in the Arduino-based wheelchair system, connecting the model's output with physical movement.",
+        text: "Each gesture maps to motor commands in the Arduino-based system, built for a real wheelchair, connecting the hand’s movement with physical movement.",
       },
     ],
-    tools: ["Arduino", "Machine learning", "Embedded systems"],
+    tools: ["Arduino", "Bluetooth", "IoT", "Embedded systems"],
     visual: "gesture",
   },
   {
     slug: "image-classification",
-    collection: "Academic experiments",
-    number: "04",
-    title: "ResNet18 & VGG13",
-    shortTitle: "Image classification with ResNet18 & VGG13",
+    title: "Image classification with ResNet18 & VGG13",
     category: "AI & ML",
     discipline: "Computer vision · Deep learning",
     summary:
@@ -260,7 +390,7 @@ export const projects: Project[] = [
     question:
       "How do two different network architectures approach the same image classification task?",
     approach:
-      "I trained ResNet18 and VGG13 on MNIST using PyTorch. Keeping the dataset the same focuses the comparison on the architectures, including ResNet's residual connections and VGG's sequential layers.",
+      "I trained ResNet18 and VGG13 on MNIST using PyTorch. Keeping the dataset the same focuses the comparison on the architectures, including ResNet’s residual connections and VGG’s sequential layers.",
     context: "Academic experiment · Computer vision",
     scope: [
       "MNIST image classification",
@@ -290,10 +420,7 @@ export const projects: Project[] = [
   },
   {
     slug: "generative-networks",
-    collection: "Academic experiments",
-    number: "05",
     title: "Generative adversarial networks",
-    shortTitle: "Generative adversarial networks",
     category: "AI & ML",
     discipline: "Generative models · Unsupervised learning",
     summary:
@@ -327,7 +454,7 @@ export const projects: Project[] = [
       },
       {
         title: "Watch the training process",
-        text: "MNIST images are normalised before training. The loop records each network's loss and the time per epoch, while the sample-grid helper makes it possible to inspect the generated images as training progresses.",
+        text: "MNIST images are normalised before training. The loop records each network’s loss and the time per epoch, while the sample-grid helper makes it possible to inspect the generated images as training progresses.",
       },
     ],
     tools: ["PyTorch", "MNIST", "Adam", "Matplotlib"],
@@ -335,9 +462,24 @@ export const projects: Project[] = [
   },
 ];
 
-// Public academic notebooks reviewed on 29 September 2026. These are
-// coursework experiments, not claims of production-ready implementations.
-export const notebooks = [
+// Other public code. The first two are described in the words of their own
+// READMEs, read on 23 December 2026. The notebooks are coursework experiments,
+// reviewed on 29 September 2026, not claims of production-ready work.
+export const moreCode = [
+  {
+    title: "Atlas",
+    description:
+      "A local retrieval-augmented assistant. It ingests PDF, text and Markdown, stores chunks in Postgres with pgvector, and answers from retrieved passages with citations.",
+    tools: ["Python", "FastAPI", "PostgreSQL & pgvector"],
+    url: "https://github.com/radhikadaithankar/atlas-rag-assistant",
+  },
+  {
+    title: "VisionTrack",
+    description:
+      "Object detection and multi-object tracking: YOLO11n detection, ByteTrack tracking and line-crossing counting, behind a command line, a FastAPI service and a Gradio demo.",
+    tools: ["Python", "YOLO11n", "ByteTrack"],
+    url: "https://github.com/radhikadaithankar/visiontrack",
+  },
   {
     title: "Regression & regularisation",
     description:

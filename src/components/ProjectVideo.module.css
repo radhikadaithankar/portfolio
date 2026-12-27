@@ -1,0 +1,13 @@
+.figure video {
+  width: 100%;
+  aspect-ratio: 540 / 1174;
+  /* Fills the frame to its rounded corners. */
+  object-fit: cover;
+  border: 0.5rem solid #0d1514;
+  border-radius: 2.6rem;
+  background: #0d1514;
+}
+
+.figure figcaption {
+  margin-top: 1rem;
+}

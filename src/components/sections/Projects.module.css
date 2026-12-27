@@ -1,0 +1,424 @@
+.work {
+  overflow: clip;
+  padding: var(--chapter) var(--gutter);
+}
+
+.intro h2 {
+  font-size: var(--text-section);
+}
+
+.intro p {
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.about h3 {
+  font-size: var(--text-title);
+}
+
+.about h3 a {
+  text-decoration-color: transparent;
+}
+
+.about h3 a:hover {
+  text-decoration-color: currentColor;
+}
+
+.result {
+  margin-top: 0.9rem;
+  font-weight: 560;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.6rem;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 540;
+}
+
+.compass {
+  margin-top: clamp(3.5rem, 6vw, 6rem);
+}
+
+.compassTop {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 3rem clamp(2rem, 4vw, 4rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.compassTop .about h3 {
+  margin-bottom: 1.1rem;
+  font-size: var(--text-section);
+}
+
+.numbers {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  border-radius: var(--radius);
+  background: radial-gradient(
+    80% 130% at 18% 0%,
+    var(--stage-a),
+    var(--stage-b) 45%,
+    var(--field)
+  );
+}
+
+.numbers dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.numbers dt {
+  color: var(--ink-mid);
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.activity dd {
+  width: fit-content;
+  font-size: clamp(3.25rem, 1rem + 9vw, 9rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.people dd {
+  font-size: var(--text-title);
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.numbers > p {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.wide {
+  margin-top: var(--chapter);
+}
+
+.wide .about h3 {
+  font-size: var(--text-section);
+}
+
+.wide .about {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1rem 3rem;
+  margin-bottom: 2.25rem;
+}
+
+/* Level with the first line of the title beside it. */
+.wide .about > div {
+  padding-top: 0.75rem;
+}
+
+.compass > .more {
+  margin-top: 1.1rem;
+}
+
+.github {
+  margin-top: var(--chapter);
+}
+
+.github h3 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: var(--text-section);
+}
+
+.github ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.github li {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.github li > a {
+  font-size: var(--text-lead);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+
+.github li p {
+  margin-top: 0.4rem;
+}
+
+.tools {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.github > p {
+  padding-top: 1rem;
+}
+
+.github > p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 540;
+}
+
+/* Tablets: a title needs the full width, with its summary beneath. */
+@media (max-width: 1000px) {
+  .compassTop {
+    grid-template-columns: 1fr;
+  }
+
+  .wide .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide .about > div {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .github ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .activity {
+    grid-template-columns: 1fr;
+  }
+
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A school day, told beside the phone. */
+.day {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+}
+
+.day h4 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.2;
+}
+
+.day p:first-child {
+  font-size: var(--text-small);
+  color: var(--accent);
+}
+
+/* With motion on and a window tall enough, the phone stays while the day
+   scrolls past, and PhoneSeam.tsx changes its screen. */
+@media screen and (min-height: 640px) {
+  :global(html[data-motion="full"]) .compassTop {
+    --pinned: block;
+    grid-template-rows: repeat(5, auto);
+    row-gap: 0;
+    align-items: start;
+  }
+
+  :global(html[data-motion="full"]) .phone {
+    position: sticky;
+    top: 4.25rem;
+    grid-area: 1 / 2 / -1;
+    display: grid;
+    align-content: center;
+    height: calc(100svh - 4.25rem);
+  }
+
+  /* No taller than the window with its caption. */
+  :global(html[data-motion="full"]) .phone > figure > div:first-child {
+    grid-template-columns:
+      minmax(0, 1fr) min(21.5rem, 46%, (100svh - 11.5rem) / 2.28)
+      minmax(0, 1fr);
+  }
+
+  :global(html[data-motion="full"]) .phone figcaption {
+    margin-top: 1.5rem;
+  }
+
+  :global(html[data-motion="full"]) .day {
+    display: contents;
+  }
+
+  :global(html[data-motion="full"]) :is(.first, .day li) {
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - 4.25rem);
+  }
+
+  :global(html[data-motion="full"]) .day li {
+    grid-area: var(--row) / 1;
+  }
+
+  :global(html[data-motion="full"]) .day h4 {
+    margin-bottom: 0.9rem;
+    font-size: var(--text-title);
+    line-height: 1.08;
+  }
+
+  /* The arm stays too, for as long as its drawing takes. */
+  :global(html[data-motion="full"]) .arm {
+    height: calc(100svh + 75svh);
+  }
+
+  :global(html[data-motion="full"]) .arm > figure {
+    position: sticky;
+    top: 5.25rem;
+  }
+
+  :global(html[data-motion="full"]) .arm canvas {
+    aspect-ratio: auto;
+    height: min((100vw - 2 * var(--gutter)) / 1.905, 100svh - 13rem);
+  }
+}
+
+/* On a phone the words pass under the pinned one. */
+@media screen and (min-height: 640px) and (max-width: 900px) {
+  :global(html[data-motion="full"]) .compassTop {
+    --tall: 47svh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(html[data-motion="full"]) .first {
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
+
+  :global(html[data-motion="full"]) .phone {
+    z-index: 1;
+    grid-area: 2 / 1 / -1;
+    height: auto;
+    padding: 1rem 0 0.5rem;
+    background: var(--paper);
+  }
+
+  :global(html[data-motion="full"]) .phone::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 2rem;
+    background: linear-gradient(var(--paper), transparent);
+  }
+
+  /* The two names stand either side of the phone. What they do is in the
+     words below. */
+  :global(html[data-motion="full"]) .phone > figure > div:first-child {
+    grid-template-columns: minmax(0, 1fr) calc(var(--tall) / 2.28) minmax(
+        0,
+        1fr
+      );
+    gap: 0.75rem;
+  }
+
+  :global(html[data-motion="full"]) .phone > figure > div:first-child > div {
+    grid-row: 1;
+    grid-column: 2;
+    width: 100%;
+  }
+
+  :global(html[data-motion="full"])
+    .phone
+    > figure
+    > div:first-child
+    > div:nth-child(1) {
+    grid-column: 1;
+    text-align: right;
+  }
+
+  :global(html[data-motion="full"])
+    .phone
+    > figure
+    > div:first-child
+    > div:nth-child(2) {
+    grid-column: 3;
+    text-align: left;
+  }
+
+  :global(html[data-motion="full"])
+    .phone
+    > figure
+    > div:first-child
+    > div
+    > strong {
+    margin-top: 1rem;
+    font-size: var(--text-small);
+  }
+
+  :global(html[data-motion="full"])
+    .phone
+    > figure
+    > div:first-child
+    > div
+    > strong
+    + span {
+    display: none;
+  }
+
+  :global(html[data-motion="full"]) .phone figcaption {
+    margin-top: 0.75rem;
+  }
+
+  :global(html[data-motion="full"]) .day li {
+    grid-area: var(--row) / 1;
+    align-content: start;
+    min-height: 0;
+    padding-bottom: 44svh;
+  }
+
+  /* Room for the phone over the first step. */
+  :global(html[data-motion="full"]) .day li:first-child {
+    padding-top: calc(var(--tall) + 7.5rem);
+  }
+
+  :global(html[data-motion="full"]) .day li:last-child {
+    padding-bottom: 10svh;
+  }
+
+  :global(html[data-motion="full"]) .arm {
+    height: calc(100svh + 30svh);
+  }
+
+  :global(html[data-motion="full"]) .arm > figure {
+    top: max(5.25rem, 50svh - 45vw);
+  }
+
+  :global(html[data-motion="full"]) .arm canvas {
+    height: calc((100vw - 2 * var(--gutter)) * 0.9);
+  }
+}

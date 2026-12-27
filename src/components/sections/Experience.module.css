@@ -1,0 +1,138 @@
+.section {
+  padding: 0 var(--gutter) var(--chapter);
+}
+
+.section h2 {
+  margin-bottom: 2.25rem;
+  font-size: var(--text-section);
+}
+
+.section > h2:not(:first-child) {
+  margin-top: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 4fr) minmax(0, 7fr);
+  gap: 0.5rem 2rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+/* The rule over each row is drawn from the left as the row scrolls in. */
+@media screen {
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    :global(html[data-motion="full"]) .row {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    :global(html[data-motion="full"]) .row::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--line);
+      transform-origin: 0 50%;
+      animation: draw var(--glide) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 44svh;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+.row h3 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.period,
+.place {
+  color: var(--ink-soft);
+}
+
+.period {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.text > p:first-child {
+  font-weight: 540;
+}
+
+.text ul {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.text li::marker {
+  color: var(--accent);
+}
+
+.text a {
+  color: var(--accent);
+  font-weight: 540;
+}
+
+/* Tablets: when and where on the left, what on the right. */
+@media (max-width: 1000px) {
+  .row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    /* The second row takes the slack, so the title stays under its dates. */
+    grid-template-rows: auto 1fr;
+  }
+
+  .row > * {
+    grid-column: 1;
+  }
+
+  .row > .text,
+  .school > h3,
+  .school > .place {
+    grid-column: 2;
+  }
+
+  .row > .text {
+    grid-row: 1 / span 2;
+  }
+
+  .school > .period {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .row > .text,
+  .school > h3,
+  .school > .place {
+    grid-column: 1;
+  }
+
+  .row > .text,
+  .school > .period {
+    grid-row: auto;
+  }
+
+  .text {
+    margin-top: 0.5rem;
+  }
+}
