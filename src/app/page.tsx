@@ -7,10 +7,10 @@ import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Story } from "@/components/sections/Story";
-import { profileStructuredData } from "@/lib/seo";
+import { absoluteUrl, profileStructuredData } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: absoluteUrl("/") },
 };
 
 export default function Home() {

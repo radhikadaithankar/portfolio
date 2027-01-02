@@ -2,7 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { identity } from "@/data/site";
-import { siteOrigin, siteTitle, siteDescription, socialImage } from "@/lib/seo";
+import {
+  absoluteUrl,
+  siteOrigin,
+  siteTitle,
+  siteDescription,
+  socialImage,
+} from "@/lib/seo";
 
 const geist = Geist({
   variable: "--font-body",
@@ -17,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: siteTitle,
   description: siteDescription,
-  authors: [{ name: identity.fullName, url: siteOrigin }],
+  authors: [{ name: identity.fullName, url: absoluteUrl("/") }],
   creator: identity.fullName,
   robots: {
     index: true,
@@ -38,7 +44,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     siteName: identity.fullName,
-    url: siteOrigin,
+    url: absoluteUrl("/"),
     locale: "en_IN",
     images: [socialImage],
     type: "website",

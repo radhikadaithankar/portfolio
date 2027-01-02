@@ -33,7 +33,7 @@ export const socialImage = socialImageFor();
 const personId = absoluteUrl("/#person");
 const websiteId = absoluteUrl("/#website");
 const evaradhId = `${company.url}#organization`;
-const schoolId = `${school.url}#organization`;
+const schoolId = `${school.url}#school`;
 
 export function profileStructuredData() {
   return {
@@ -43,6 +43,7 @@ export function profileStructuredData() {
         "@type": "WebSite",
         "@id": websiteId,
         name: identity.fullName,
+        alternateName: new URL(siteOrigin).hostname,
         url: absoluteUrl("/"),
         inLanguage: "en",
         publisher: { "@id": personId },

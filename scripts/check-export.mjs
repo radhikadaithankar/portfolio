@@ -190,6 +190,26 @@ assert(
     .equals(Buffer.from("%PDF-")),
   "CV download is not a PDF",
 );
+
+// Cross-site entity and canonical consistency: radhikakd.com, evaradh.com and
+// chintamani-school.org must share exact canonical origins and JSON-LD @ids.
+const homeHtml = readFileSync("out/index.html", "utf8");
+const homeCanonical = homeHtml.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/)?.[1];
+const homeOgUrl = homeHtml.match(/<meta[^>]*property=["']og:url["'][^>]*content=["']([^"']+)["']/)?.[1];
+assert.equal(new URL(homeCanonical).href, "https://radhikakd.com/", `Homepage canonical should resolve to https://radhikakd.com/, got ${homeCanonical}`);
+assert.equal(new URL(homeOgUrl).href, "https://radhikakd.com/", `Homepage og:url should resolve to https://radhikakd.com/, got ${homeOgUrl}`);
+const homeLd = JSON.parse(homeHtml.match(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/)[1])["@graph"];
+const nodeIds = new Set(homeLd.map((node) => node["@id"]));
+for (const expectedId of [
+  "https://radhikakd.com/#person",
+  "https://evaradh.com/#organization",
+  "https://chintamani-school.org/#school",
+]) {
+  assert.ok(nodeIds.has(expectedId), `Homepage JSON-LD missing shared @id ${expectedId}`);
+}
+const websiteNode = homeLd.find((node) => node["@type"] === "WebSite");
+assert.equal(websiteNode?.alternateName, "radhikakd.com", "WebSite JSON-LD should include hostname alternateName");
+
 assert(errors.length === 0, errors.join("\n"));
 console.log(
   `Validated ${pages} HTML pages: local links, anchors, assets, canonical metadata, structured data, sitemaps and CV download.`,
