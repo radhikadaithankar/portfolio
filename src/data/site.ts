@@ -26,7 +26,7 @@ export const positioning = {
   intro: { lead: "I turn everyday problems into", accent: "working software." },
   tagline: "Ideas, made useful.",
   description:
-    "Radhika Daithankar is an AI engineer and Evaradh founder who built Eve Compass, a school management app with teacher AI support, in use at Chintamani International School.",
+    "Radhika Daithankar is an AI engineer in Pune and the founder of Evaradh, a technology product company. Explore projects in apps, machine learning and robotics.",
 };
 
 export const education = [
@@ -183,6 +183,7 @@ export const company = {
   name: "Evaradh",
   url: "https://evaradh.com/",
   description: "A technology product company",
+  location: "Pune, India",
   firstProduct: "Eve Compass",
 };
 
