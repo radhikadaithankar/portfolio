@@ -1,4 +1,4 @@
-import { moreCode, projects } from "@/data/projects";
+import { moreCode, projects, schoolSite, visionTrack } from "@/data/projects";
 import { faq } from "@/data/faq";
 import {
   company,
@@ -28,11 +28,12 @@ export function GET() {
     `${identity.fullName} is an ${identity.discipline} based in ${identity.location}, founder of ${company.name} and ${currentRole.title} at ${school.name} (${school.shortName}).`,
     "",
     "## Key pages",
-    `- [Portfolio](${absoluteUrl("/")}): projects, experience, skills and story`,
+    `- [Portfolio](${absoluteUrl("/")}): projects, tools and story`,
     ...projects.map(
       (project) =>
         `- [${project.title}](${absoluteUrl(`/work/${project.slug}`)}): ${project.summary}`,
     ),
+    `- [Chintamani International School website](${school.url}): ${schoolSite.summary}`,
     "- [Web CV](https://cv.radhikakd.com/): experience, education, projects and skills",
     "",
     "## Experience",
@@ -51,6 +52,7 @@ export function GET() {
     ...toolkit.map((set) => `- ${set.group}: ${set.items.join(", ")}`),
     "",
     "## More code on GitHub",
+    `- [${visionTrack.title}](${visionTrack.url}): ${visionTrack.summary}`,
     ...moreCode.map(
       (repository) =>
         `- [${repository.title}](${repository.url}): ${repository.description}`,

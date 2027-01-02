@@ -17,6 +17,15 @@ export function Story() {
         <p>
           A computer science classroom. A move to London. Bakery and restaurant
           shifts. A school back home. Each gave me a different reason to build.
+          The dates and job titles are in{" "}
+          <a
+            href="https://cv.radhikakd.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            my CV
+          </a>
+          .
         </p>
       </header>
       <StoryTrack>

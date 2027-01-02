@@ -5,11 +5,16 @@ import {
   projects,
   schoolDay,
   schoolNumbers,
+  schoolSite,
+  visionTrack,
   type Project,
 } from "@/data/projects";
 import { company, contact, school } from "@/data/site";
 import { prose, tidy } from "@/lib/typography";
+import { SchoolHours } from "../demos/SchoolHours";
+import { TrafficWatch } from "../demos/TrafficWatch";
 import { ProjectDemo } from "../ProjectDemo";
+import { Toolbox } from "../Toolbox";
 import styles from "./Projects.module.css";
 
 const find = (slug: string) =>
@@ -19,7 +24,9 @@ function About({ project }: { project: Project }) {
   return (
     <div className={styles.about}>
       <h3>
-        <Link href={`/work/${project.slug}`}>{tidy(project.title)}</Link>
+        <Link href={`/work/${project.slug}`}>
+          {tidy(project.headline ?? project.title)}
+        </Link>
       </h3>
       <div>
         <p>{prose(project.summary)}</p>
@@ -46,6 +53,23 @@ function About({ project }: { project: Project }) {
   );
 }
 
+/** A title and summary over a demo as wide as the page. */
+function Wide({ project }: { project: Project }) {
+  const demo = <ProjectDemo kind={project.visual} />;
+  return (
+    <article id={project.slug} className={styles.wide}>
+      <About project={project} />
+      {project.visual === "robot" ? (
+        <div className={styles.arm} data-scrub>
+          {demo}
+        </div>
+      ) : (
+        demo
+      )}
+    </article>
+  );
+}
+
 export function Projects() {
   const compass = find("school-platform");
   return (
@@ -55,8 +79,8 @@ export function Projects() {
           Selected work
         </h2>
         <p>
-          Products, models and machines. Four I built on my own, one in a team.
-          Every project has a small demo you can try.
+          Products, models and machines. Most of them you can play with right
+          here.
         </p>
       </div>
 
@@ -102,30 +126,56 @@ export function Projects() {
           <p className="note">{schoolNumbers.period}</p>
         </div>
         <p className={styles.more}>
-          <a href={school.url} target="_blank" rel="noopener noreferrer">
-            Visit the school website
-          </a>
           <a href={company.url} target="_blank" rel="noopener noreferrer">
             Visit {company.name}
           </a>
         </p>
       </article>
 
-      {projects.slice(1).map((project) => (
-        <article key={project.slug} id={project.slug} className={styles.wide}>
-          <About project={project} />
-          {project.visual === "robot" ? (
-            <div className={styles.arm} data-scrub>
-              <ProjectDemo kind={project.visual} />
-            </div>
-          ) : (
-            <ProjectDemo kind={project.visual} />
-          )}
-        </article>
-      ))}
+      <article id="school-website" className={styles.wide}>
+        <div className={styles.about}>
+          <h3>
+            <a href={school.url} target="_blank" rel="noopener noreferrer">
+              {schoolSite.title}
+            </a>
+          </h3>
+          <div>
+            <p>{prose(schoolSite.summary)}</p>
+            <p className={styles.more}>
+              <a href={school.url} target="_blank" rel="noopener noreferrer">
+                Visit the school website
+              </a>
+            </p>
+          </div>
+        </div>
+        <SchoolHours />
+      </article>
+
+      <Wide project={find("panda-manipulator")} />
+
+      <article id="visiontrack" className={styles.beside}>
+        <div className={styles.about}>
+          <h3>
+            <a href={visionTrack.url} target="_blank" rel="noopener noreferrer">
+              {visionTrack.headline}
+            </a>
+          </h3>
+          <p>{prose(visionTrack.summary)}</p>
+          <p className={styles.more}>
+            <a href={visionTrack.url} target="_blank" rel="noopener noreferrer">
+              View the code on GitHub
+            </a>
+          </p>
+        </div>
+        <TrafficWatch />
+      </article>
+
+      <Wide project={find("gesture-wheelchair")} />
+      <Wide project={find("image-classification")} />
+      <Wide project={find("generative-networks")} />
 
       <div className={styles.github}>
-        <h3>More on GitHub</h3>
+        <h3>More code</h3>
         <ul>
           {moreCode.map((repository) => (
             <li key={repository.url}>
@@ -146,6 +196,11 @@ export function Projects() {
             Everything on GitHub
           </a>
         </p>
+      </div>
+
+      <div className={styles.made}>
+        <h3>What I work with</h3>
+        <Toolbox />
       </div>
     </section>
   );

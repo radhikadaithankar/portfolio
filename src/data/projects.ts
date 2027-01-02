@@ -30,6 +30,8 @@ export type SchoolCaseStudy = {
 export type Project = {
   slug: string;
   title: string;
+  /** What it does, in a few words. The home page shows this in place of the title. */
+  headline?: string;
   category: "Product" | "AI & ML" | "Robotics";
   discipline: string;
   summary: string;
@@ -309,6 +311,7 @@ export const projects: Project[] = [
   {
     slug: "panda-manipulator",
     title: "Panda robot motion planning",
+    headline: "A robot arm that draws",
     category: "Robotics",
     discipline: "Robotics · Motion planning",
     summary:
@@ -345,6 +348,7 @@ export const projects: Project[] = [
   {
     slug: "gesture-wheelchair",
     title: "Gesture-controlled wheelchair",
+    headline: "A wheelchair steered by hand gestures",
     category: "Robotics",
     discipline: "IoT · Assistive technology",
     summary:
@@ -381,6 +385,7 @@ export const projects: Project[] = [
   {
     slug: "image-classification",
     title: "Image classification with ResNet18 & VGG13",
+    headline: "Two networks, one handwriting test",
     category: "AI & ML",
     discipline: "Computer vision · Deep learning",
     summary:
@@ -421,6 +426,7 @@ export const projects: Project[] = [
   {
     slug: "generative-networks",
     title: "Generative adversarial networks",
+    headline: "Digits out of pure noise",
     category: "AI & ML",
     discipline: "Generative models · Unsupervised learning",
     summary:
@@ -462,8 +468,24 @@ export const projects: Project[] = [
   },
 ];
 
-// Other public code. The first two are described in the words of their own
-// READMEs, read on 23 December 2026. The notebooks are coursework experiments,
+/** The school's public website. Its clock was read on the live site on 2 January 2027. */
+export const schoolSite = {
+  title: "A school website that keeps time",
+  summary:
+    "I built the website for Chintamani International School, in English and Marathi. Its first screen follows the clock in Parbhani: lights on before dawn, full sun at noon, lights on again after dark.",
+};
+
+/** Described from its README. The home page shows its real results. */
+export const visionTrack = {
+  title: "VisionTrack",
+  headline: "Keeping an eye on traffic",
+  summary:
+    "VisionTrack finds the cars in a street video, gives each one a number and follows it from frame to frame. Built with YOLO11n and ByteTrack.",
+  url: "https://github.com/radhikadaithankar/visiontrack",
+};
+
+// Other public code. Atlas is described in the words of its own README, read
+// on 23 December 2026. The notebooks are coursework experiments,
 // reviewed on 29 September 2026, not claims of production-ready work.
 export const moreCode = [
   {
@@ -472,13 +494,6 @@ export const moreCode = [
       "A local retrieval-augmented assistant. It ingests PDF, text and Markdown, stores chunks in Postgres with pgvector, and answers from retrieved passages with citations.",
     tools: ["Python", "FastAPI", "PostgreSQL & pgvector"],
     url: "https://github.com/radhikadaithankar/atlas-rag-assistant",
-  },
-  {
-    title: "VisionTrack",
-    description:
-      "Object detection and multi-object tracking: YOLO11n detection, ByteTrack tracking and line-crossing counting, behind a command line, a FastAPI service and a Gradio demo.",
-    tools: ["Python", "YOLO11n", "ByteTrack"],
-    url: "https://github.com/radhikadaithankar/visiontrack",
   },
   {
     title: "Regression & regularisation",

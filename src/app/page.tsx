@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StructuredData } from "@/components/StructuredData";
 import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/sections/Experience";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
@@ -24,7 +23,6 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
-        <Experience />
         <Story />
         <Faq />
         <Contact />

@@ -30,9 +30,9 @@ Content, in `src/data/`:
 Interface, in `src/components/`:
 
 - `HeroScreens.tsx`: the opening scene. The robot arm and the generated digits are the real demos in `backdrop` mode, and the screens lean towards the pointer. On phones the two sit under the app screens.
-- `demos/`: one interactive piece per project, chosen in `ProjectDemo.tsx`. The same ones appear on the homepage and the project pages.
+- `demos/`: one interactive piece per project, chosen in `ProjectDemo.tsx`. The same ones appear on the homepage and the project pages. `SchoolHours.tsx` and `TrafficWatch.tsx` are on the homepage only. The homepage has no job history: that is the CV’s part.
 - `StoryScene.tsx`: the six illustrations in My story, drawn as SVG layers that drift apart on scroll.
-- `Skills.tsx`: the tool tiles. Give each new toolkit item an entry in `src/data/skill-icons.ts`.
+- `Toolbox.tsx`: the row of tools and methods. Give each new toolkit item an entry in `src/data/skill-icons.ts`.
 - `sections/`: the homepage, top to bottom.
 
 Colours, type sizes and spacing are tokens at the top of `src/app/globals.css`. `--second` and `--third` are only for demos that need to tell groups apart, and `--glow` is the stage light.
@@ -62,9 +62,15 @@ python scripts/train/gan.py <mnist folder> <output folder>
 
 `gan.py` uses the same networks and settings as the public notebook. Copy `digits.bin`, `digits.json` and `gan-epochs.webp` to `public/models/`, and `gan-epochs.json` to `src/data/`.
 
+### The school website and the traffic clip
+
+`public/images/school/` holds the first screen of chintamani-school.org at 15 times of day, wide and tall. The number in each name is minutes past midnight, and matches `hours` in `SchoolHours.tsx`. Take them again when that website changes.
+
+`src/data/traffic-boxes.json` is VisionTrack's output for `public/media/traffic.mp4`. `scripts/traffic-boxes.py` makes it again and names the clip and its licence.
+
 ## Updating project evidence
 
-Projects accept optional `year`, `resultLine` and `media` fields, and roles accept an optional `impact` line. Leave unknown values undefined and the page omits them. Use verified outcomes, and include a baseline, period and source with any measured result. `schoolNumbers` in `projects.ts` must match the totals in Eve Compass's `resultLine` and `measurableResult`.
+Projects accept optional `year`, `resultLine` and `media` fields. Leave unknown values undefined and the page omits them. Use verified outcomes, and include a baseline, period and source with any measured result. `schoolNumbers` in `projects.ts` must match the totals in Eve Compass's `resultLine` and `measurableResult`.
 
 Comments marked `TODO(...)` identify content awaiting confirmation. Keep drafting notes in comments; the export check rejects visible TODO text.
 
@@ -146,11 +152,11 @@ Project facts, in `src/data/projects.ts`:
 - [ ] Gesture-controlled wheelchair: whether a trained model was part of it. Her CV said machine learning. Asked twice, she named no model and called it an IoT project, so the site and CV no longer say machine learning.
 - [ ] Code or photos for the three projects above. Only the GAN links to its code.
 - [ ] Eve Compass: why 7,162 attendance marks over 59 days is fewer than 290 students a day would give. Radhika does not know. The production database would answer it.
-- [ ] Whether Atlas and VisionTrack should become full projects, and in what words. They are listed under More on GitHub in the words of their own READMEs.
+- [ ] Whether Atlas and VisionTrack should become full projects, and in what words. VisionTrack has a demo on the homepage. Atlas is listed under More code in the words of its own README.
 
 Roles, in `src/data/site.ts`:
 
-- [ ] YORI hours saved or forecast accuracy, with baseline, period and method: `TODO(yori-impact)`.
+- [ ] YORI hours saved or forecast accuracy, with baseline, period and method, for the CV.
 
 Media:
 
