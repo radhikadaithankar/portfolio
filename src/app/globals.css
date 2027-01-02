@@ -39,11 +39,8 @@
   --stage-b: #11292b;
   --floor: #1a2a31;
 
-  /* Skill tiles and the light that follows the pointer across them. */
+  /* Small raised tiles. */
   --tile: linear-gradient(160deg, #18252b, #0d1519 70%);
-  --tile-icon: #dbe7e3;
-  --spot-edge: rgb(116 211 172 / 0.95);
-  --spot-fill: rgb(58 160 124 / 0.32);
 
   /* Read by the canvas demos. */
   --prop: #24363d;
@@ -105,9 +102,6 @@
   --floor: #e6efeb;
 
   --tile: linear-gradient(160deg, #ffffff, #f3f8f5 70%);
-  --tile-icon: #1d3238;
-  --spot-edge: rgb(18 112 90 / 0.9);
-  --spot-fill: rgb(84 200 154 / 0.3);
 
   --prop: #ffffff;
   --shade: rgb(13 40 34 / 0.14);
@@ -382,7 +376,6 @@ main {
     --stage-b: #fff;
     --floor: #fff;
     --tile: none;
-    --tile-icon: #111;
     --shadow: transparent;
     --lift: none;
   }

@@ -22,7 +22,7 @@ export const contact = {
 export const positioning = {
   statement: "AI engineer building software that people actually use.",
   supporting:
-    "From a school app teachers and parents use every day to a simulated robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, starting with problems I can see up close.",
+    "From a school app teachers and parents use every day to a simulated robot arm that draws on its own, I build things end to end: the model, the interface and the workflow around it. Now I do it through Evaradh, the company I founded, starting with problems I can see up close.",
   intro: { lead: "I turn everyday problems into", accent: "working software." },
   tagline: "Ideas, made useful.",
   description:
@@ -88,7 +88,6 @@ export const toolkit = [
 ];
 
 export type Role = {
-  id?: string;
   title: string;
   company: string;
   location?: string;
@@ -97,7 +96,6 @@ export type Role = {
   contribution: string;
   highlights: string[];
   tags: string[];
-  impact?: string;
 };
 
 // On 23 December 2026 Radhika confirmed that both data science internships
@@ -131,10 +129,6 @@ export const roles: Role[] = [
     tags: ["Python", "Deep learning"],
   },
   {
-    id: "experience-yori",
-    // TODO(yori-impact): Add measured reporting hours saved or forecast accuracy,
-    // with the baseline, time period and method. Leave empty until verified.
-    impact: undefined,
     title: "Data Analyst",
     company: "JSYSC Holdings Ltd. · YORI",
     location: "London, UK",

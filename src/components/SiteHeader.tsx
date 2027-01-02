@@ -7,7 +7,6 @@ import styles from "./SiteHeader.module.css";
 
 const links = [
   { href: "/#projects", label: "Work" },
-  { href: "/#experience", label: "Experience" },
   { href: "/#about", label: "My story" },
   { href: "https://cv.radhikakd.com/", label: "CV", external: true },
   { href: "/#contact", label: "Get in touch", lead: true },

@@ -1,0 +1,59 @@
+.view {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1800 / 945;
+  /* The clock stays in the window with the title above it. */
+  max-height: max(24rem, 100svh - 18.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  background: #0c2420;
+}
+
+.view picture,
+.view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* The website is dark green in both themes, so the clock keeps its own colours. */
+.clock {
+  --accent: #ffdcb8;
+  --line-strong: rgb(255 255 255 / 0.38);
+  --field: #0c2420;
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 1.75rem;
+  padding: 4rem clamp(1.25rem, 3.4vw, 2.75rem) clamp(0.75rem, 1.6vw, 1.5rem);
+  background: linear-gradient(transparent, rgb(6 24 20 / 0.85));
+  color: #fff;
+}
+
+/* As wide as the longest time, so the line does not move. */
+.clock p {
+  min-width: 4.9em;
+  font-size: var(--text-title);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .view {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
+  .clock {
+    gap: 0.75rem;
+  }
+}

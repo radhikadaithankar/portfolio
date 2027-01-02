@@ -43,7 +43,7 @@ export const journey = [
     ],
     note: "I stood up for myself, and I built something.",
     link: {
-      href: "#experience-yori",
+      href: "https://cv.radhikakd.com/#experience",
       label: "See the YORI data-analysis work",
     },
   },

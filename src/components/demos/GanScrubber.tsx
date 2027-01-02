@@ -176,6 +176,7 @@ export function GanScrubber({ backdrop = false }: { backdrop?: boolean }) {
             />
           </svg>
           <input
+            className={styles.range}
             type="range"
             min={0}
             max={last}

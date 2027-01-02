@@ -1,0 +1,25 @@
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--tile);
+  box-shadow: var(--lift);
+  color: var(--ink-mid);
+  font-size: var(--text-small);
+}
+
+.tools svg {
+  flex: none;
+  width: 1.15rem;
+  color: var(--accent);
+}

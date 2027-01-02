@@ -1,13 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  company,
-  currentRole,
-  identity,
-  portrait,
-  positioning,
-  school,
-} from "@/data/site";
+import { currentRole, identity, portrait, positioning } from "@/data/site";
 import { lead } from "@/lib/typography";
 import { HeroScreens } from "../HeroScreens";
 import styles from "./Hero.module.css";
@@ -30,35 +23,16 @@ export function Hero() {
           height={portrait.size}
           sizes="(max-width: 900px) 5.5rem, 7.5rem"
         />
-        <p className={styles.supporting}>{lead(positioning.supporting)}</p>
-        <div className={styles.facts}>
-          <dl>
-            <div>
-              <dt>Founder</dt>
-              <dd>{company.name}</dd>
-            </div>
-            <div>
-              <dt>{currentRole.title}</dt>
-              <dd>{school.name}</dd>
-            </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>{identity.location}</dd>
-            </div>
-          </dl>
-          <div className={styles.actions}>
+        <div className={styles.words}>
+          <p className={styles.supporting}>{lead(positioning.supporting)}</p>
+          <p className={styles.actions}>
             <Link className="button primary" href="#projects">
               See my work
             </Link>
-            <a
-              className="button"
-              href="https://cv.radhikakd.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View CV
-            </a>
-          </div>
+            <Link className="button" href="#about">
+              Read my story
+            </Link>
+          </p>
         </div>
       </section>
     </>
